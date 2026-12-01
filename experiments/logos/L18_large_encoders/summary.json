@@ -1,0 +1,100 @@
+{
+  "experiment": "L18_large_encoders",
+  "domain": "logos",
+  "scenario": "large_encoders",
+  "created_at": "2026-11-20T12:04:32+00:00",
+  "seed": 7,
+  "exemplars": 5,
+  "top_k": 10,
+  "limit": 0,
+  "images": 600,
+  "classes": 56,
+  "scoring": "ранжирование по близости без порогов и правила оценки",
+  "manifest": {
+    "path": "data/raw/qmul_openlogo/subset_manifest.json",
+    "sha256": "70294055f318e971a711524f55ea2cd0c3ada15b67dc579ae307e66e8737bdac"
+  },
+  "by_model": {
+    "enc2_siglip_ft": {
+      "label": "SigLIP, дообучен без брендов (наш)",
+      "role": "main",
+      "run_id": "20261120T115051Z_enc2_siglip_ft",
+      "metrics": {
+        "mAP@0.5 (VOC)": 0.4198,
+        "precision": 0.2101,
+        "recall": 0.4975,
+        "FPR (1 - precision)": 0.7899,
+        "proposal_recall@0.5": 0.6395,
+        "classification_accuracy_on_hits": 0.8436,
+        "recognition_on_true_boxes": 0.7714,
+        "sec_per_image": 0.05
+      },
+      "metrics_brands": {
+        "mAP@0.5 (VOC)": 0.4856,
+        "brands": 47,
+        "variants": 62
+      }
+    },
+    "enc2_mobileclip": {
+      "label": "MobileCLIP-S1, zero-shot (быстрый)",
+      "role": "candidate",
+      "run_id": "20261120T115051Z_enc2_mobileclip",
+      "metrics": {
+        "mAP@0.5 (VOC)": 0.3844,
+        "precision": 0.2007,
+        "recall": 0.5067,
+        "FPR (1 - precision)": 0.7993,
+        "proposal_recall@0.5": 0.6395,
+        "classification_accuracy_on_hits": 0.8541,
+        "recognition_on_true_boxes": 0.7782,
+        "sec_per_image": 0.08
+      },
+      "metrics_brands": {
+        "mAP@0.5 (VOC)": 0.4615,
+        "brands": 47,
+        "variants": 62
+      }
+    },
+    "enc2_siglip2_so400m": {
+      "label": "SigLIP2 so400m, zero-shot",
+      "role": "candidate",
+      "run_id": "20261120T115051Z_enc2_siglip2_so400m",
+      "metrics": {
+        "mAP@0.5 (VOC)": 0.3388,
+        "precision": 0.1801,
+        "recall": 0.484,
+        "FPR (1 - precision)": 0.8199,
+        "proposal_recall@0.5": 0.6395,
+        "classification_accuracy_on_hits": 0.866,
+        "recognition_on_true_boxes": 0.7975,
+        "sec_per_image": 0.74
+      },
+      "metrics_brands": {
+        "mAP@0.5 (VOC)": 0.4125,
+        "brands": 47,
+        "variants": 62
+      }
+    },
+    "enc2_clip_large": {
+      "label": "CLIP ViT-L/14, zero-shot",
+      "role": "candidate",
+      "run_id": "20261120T115051Z_enc2_clip_large",
+      "metrics": {
+        "mAP@0.5 (VOC)": 0.3205,
+        "precision": 0.2075,
+        "recall": 0.4664,
+        "FPR (1 - precision)": 0.7925,
+        "proposal_recall@0.5": 0.6395,
+        "classification_accuracy_on_hits": 0.8068,
+        "recognition_on_true_boxes": 0.6924,
+        "sec_per_image": 0.46
+      },
+      "metrics_brands": {
+        "mAP@0.5 (VOC)": 0.3872,
+        "brands": 47,
+        "variants": 62
+      }
+    }
+  },
+  "note": "Сравнение моделей при прочих равных: один манифест, одни эталоны, один сид. Пороги не применяются, потому что они подбираются под конкретный кодировщик."
+}

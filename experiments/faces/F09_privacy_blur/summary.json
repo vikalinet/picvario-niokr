@@ -1,0 +1,51 @@
+{
+  "experiment": "F09_privacy_blur",
+  "domain": "faces",
+  "created_at": "2026-11-23T19:54:11+00:00",
+  "primary_metric": "TAR@FAR=1e-3",
+  "by_mode": {
+    "none": {
+      "label": "контроль",
+      "run_id": "privacy_none",
+      "TAR": 0.8975,
+      "gap_pp": 12.51,
+      "TAR_ci": [
+        0.8869,
+        0.9078
+      ],
+      "gap_ci": [
+        8.9942,
+        17.2085
+      ]
+    },
+    "background": {
+      "label": "блюр фона",
+      "run_id": "privacy_background",
+      "TAR": 0.7863,
+      "gap_pp": 14.37,
+      "TAR_ci": [
+        0.7747,
+        0.7977
+      ],
+      "gap_ci": [
+        10.2597,
+        19.0595
+      ]
+    },
+    "face": {
+      "label": "блюр лица",
+      "run_id": "privacy_face",
+      "TAR": 0.015,
+      "gap_pp": 1.98,
+      "TAR_ci": [
+        0.0133,
+        0.0168
+      ],
+      "gap_ci": [
+        1.6637,
+        2.8047
+      ]
+    }
+  },
+  "note": "Блюр фона не должен менять выровненный кроп; блюр лица делает верификацию нерешаемой."
+}

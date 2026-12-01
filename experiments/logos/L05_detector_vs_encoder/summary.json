@@ -1,0 +1,120 @@
+{
+  "experiment": "L05_detector_vs_encoder",
+  "domain": "logos",
+  "scenario": "detectors",
+  "created_at": "2026-11-20T10:53:09+00:00",
+  "seed": 7,
+  "exemplars": 5,
+  "top_k": 10,
+  "limit": 0,
+  "images": 600,
+  "classes": 56,
+  "scoring": "ранжирование по близости без порогов и правила оценки",
+  "manifest": {
+    "path": "data/raw/qmul_openlogo/subset_manifest.json",
+    "sha256": "70294055f318e971a711524f55ea2cd0c3ada15b67dc579ae307e66e8737bdac"
+  },
+  "by_model": {
+    "det_frcnn_known": {
+      "label": "Faster R-CNN, со всеми брендами",
+      "role": "reference",
+      "run_id": "20261120T103202Z_det_frcnn_known",
+      "metrics": {
+        "mAP@0.5 (VOC)": 0.4741,
+        "precision": 0.246,
+        "recall": 0.5521,
+        "FPR (1 - precision)": 0.754,
+        "proposal_recall@0.5": 0.7353,
+        "classification_accuracy_on_hits": 0.8446,
+        "recognition_on_true_boxes": 0.7714,
+        "sec_per_image": 0.1
+      },
+      "metrics_brands": {
+        "mAP@0.5 (VOC)": 0.5664,
+        "brands": 47,
+        "variants": 62
+      }
+    },
+    "det_frcnn_new": {
+      "label": "Faster R-CNN, без брендов зачёта",
+      "role": "main",
+      "run_id": "20261120T103202Z_det_frcnn_new",
+      "metrics": {
+        "mAP@0.5 (VOC)": 0.4198,
+        "precision": 0.2101,
+        "recall": 0.4975,
+        "FPR (1 - precision)": 0.7899,
+        "proposal_recall@0.5": 0.6395,
+        "classification_accuracy_on_hits": 0.8436,
+        "recognition_on_true_boxes": 0.7714,
+        "sec_per_image": 0.1
+      },
+      "metrics_brands": {
+        "mAP@0.5 (VOC)": 0.4856,
+        "brands": 47,
+        "variants": 62
+      }
+    },
+    "det_owlv2": {
+      "label": "OWLv2, открытый словарь",
+      "role": "candidate",
+      "run_id": "20261120T103202Z_det_owlv2",
+      "metrics": {
+        "mAP@0.5 (VOC)": 0.4046,
+        "precision": 0.1776,
+        "recall": 0.5034,
+        "FPR (1 - precision)": 0.8224,
+        "proposal_recall@0.5": 0.6815,
+        "classification_accuracy_on_hits": 0.8397,
+        "recognition_on_true_boxes": 0.7714,
+        "sec_per_image": 1.18
+      },
+      "metrics_brands": {
+        "mAP@0.5 (VOC)": 0.4783,
+        "brands": 47,
+        "variants": 62
+      }
+    },
+    "det_owlvit": {
+      "label": "OWL-ViT, открытый словарь",
+      "role": "candidate",
+      "run_id": "20261120T103202Z_det_owlvit",
+      "metrics": {
+        "mAP@0.5 (VOC)": 0.3878,
+        "precision": 0.1619,
+        "recall": 0.4571,
+        "FPR (1 - precision)": 0.8381,
+        "proposal_recall@0.5": 0.6361,
+        "classification_accuracy_on_hits": 0.8454,
+        "recognition_on_true_boxes": 0.7714,
+        "sec_per_image": 0.19
+      },
+      "metrics_brands": {
+        "mAP@0.5 (VOC)": 0.4505,
+        "brands": 47,
+        "variants": 62
+      }
+    },
+    "det_frcnn_coco": {
+      "label": "Faster R-CNN, только COCO (без дообучения)",
+      "role": "candidate",
+      "run_id": "20261120T105152Z_det_frcnn_coco",
+      "metrics": {
+        "mAP@0.5 (VOC)": 0.0751,
+        "precision": 0.0629,
+        "recall": 0.0933,
+        "FPR (1 - precision)": 0.9371,
+        "proposal_recall@0.5": 0.1126,
+        "classification_accuracy_on_hits": 0.9552,
+        "recognition_on_true_boxes": 0.7714,
+        "sec_per_image": 0.1
+      },
+      "metrics_brands": {
+        "mAP@0.5 (VOC)": 0.0919,
+        "brands": 47,
+        "variants": 62
+      }
+    }
+  },
+  "note": "Сравнение моделей при прочих равных: один манифест, одни эталоны, один сид. Пороги не применяются, потому что они подбираются под конкретный кодировщик."
+}

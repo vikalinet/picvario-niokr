@@ -1,0 +1,161 @@
+{
+  "experiment": "F06_cascade_gallery",
+  "domain": "faces",
+  "created_at": "2026-11-23T19:30:13+00:00",
+  "primary_metric": "Recall@5",
+  "light": "buffalo_s",
+  "k": 3,
+  "by_cascade": {
+    "buffalo_l": {
+      "identification": {
+        "n5": {
+          "recall@1": 0.949465909090909,
+          "recall@5": 0.9584772727272728,
+          "miss_rate_light": 0.041522727272727274,
+          "recall@5/asian_females": 0.9224545454545453,
+          "recall@5/asian_males": 0.9416363636363636,
+          "recall@5/black_females": 0.9701818181818181,
+          "recall@5/black_males": 0.944,
+          "recall@5/indian_females": 0.9585454545454546,
+          "recall@5/indian_males": 0.9620909090909091,
+          "recall@5/white_females": 0.9813636363636364,
+          "recall@5/white_males": 0.9875454545454545,
+          "recall@5_gap": 0.0650909090909092
+        },
+        "n10": {
+          "recall@1": 0.950465909090909,
+          "recall@5": 0.9606704545454546,
+          "miss_rate_light": 0.03488636363636363,
+          "recall@5/asian_females": 0.9251818181818182,
+          "recall@5/asian_males": 0.9449090909090909,
+          "recall@5/black_females": 0.9722727272727273,
+          "recall@5/black_males": 0.9461818181818181,
+          "recall@5/indian_females": 0.9603636363636363,
+          "recall@5/indian_males": 0.9643636363636364,
+          "recall@5/white_females": 0.984,
+          "recall@5/white_males": 0.9880909090909091,
+          "recall@5_gap": 0.06290909090909091
+        },
+        "n20": {
+          "recall@1": 0.9507386363636364,
+          "recall@5": 0.9611136363636363,
+          "miss_rate_light": 0.028625,
+          "recall@5/asian_females": 0.9269999999999999,
+          "recall@5/asian_males": 0.9469090909090909,
+          "recall@5/black_females": 0.9723636363636364,
+          "recall@5/black_males": 0.9465454545454545,
+          "recall@5/indian_females": 0.9603636363636363,
+          "recall@5/indian_males": 0.9635454545454547,
+          "recall@5/white_females": 0.984,
+          "recall@5/white_males": 0.988181818181818,
+          "recall@5_gap": 0.061181818181818115
+        },
+        "n50": {
+          "recall@1": 0.9507840909090909,
+          "recall@5": 0.9610795454545455,
+          "miss_rate_light": 0.020761363636363637,
+          "recall@5/asian_females": 0.9270909090909092,
+          "recall@5/asian_males": 0.9480000000000001,
+          "recall@5/black_females": 0.9719090909090908,
+          "recall@5/black_males": 0.9465454545454545,
+          "recall@5/indian_females": 0.9607272727272728,
+          "recall@5/indian_males": 0.9627272727272727,
+          "recall@5/white_females": 0.9839090909090908,
+          "recall@5/white_males": 0.9877272727272727,
+          "recall@5_gap": 0.06063636363636349
+        },
+        "n100": {
+          "recall@1": 0.9507954545454546,
+          "recall@5": 0.9609886363636363,
+          "miss_rate_light": 0.014488636363636365,
+          "recall@5/asian_females": 0.9274545454545453,
+          "recall@5/asian_males": 0.9479090909090908,
+          "recall@5/black_females": 0.9717272727272727,
+          "recall@5/black_males": 0.9465454545454545,
+          "recall@5/indian_females": 0.9608181818181818,
+          "recall@5/indian_males": 0.9620909090909091,
+          "recall@5/white_females": 0.984,
+          "recall@5/white_males": 0.9873636363636363,
+          "recall@5_gap": 0.05990909090909102
+        }
+      },
+      "latency_projection": {}
+    },
+    "antelopev2": {
+      "identification": {
+        "n5": {
+          "recall@1": 0.9499204545454545,
+          "recall@5": 0.9584772727272728,
+          "miss_rate_light": 0.041522727272727274,
+          "recall@5/asian_females": 0.9224545454545453,
+          "recall@5/asian_males": 0.9416363636363636,
+          "recall@5/black_females": 0.9701818181818181,
+          "recall@5/black_males": 0.944,
+          "recall@5/indian_females": 0.9585454545454546,
+          "recall@5/indian_males": 0.9620909090909091,
+          "recall@5/white_females": 0.9813636363636364,
+          "recall@5/white_males": 0.9875454545454545,
+          "recall@5_gap": 0.0650909090909092
+        },
+        "n10": {
+          "recall@1": 0.9511818181818181,
+          "recall@5": 0.9610795454545455,
+          "miss_rate_light": 0.03488636363636363,
+          "recall@5/asian_females": 0.9254545454545454,
+          "recall@5/asian_males": 0.945,
+          "recall@5/black_females": 0.9736363636363636,
+          "recall@5/black_males": 0.9469999999999998,
+          "recall@5/indian_females": 0.9609090909090909,
+          "recall@5/indian_males": 0.9639090909090908,
+          "recall@5/white_females": 0.9841818181818182,
+          "recall@5/white_males": 0.9885454545454545,
+          "recall@5_gap": 0.06309090909090909
+        },
+        "n20": {
+          "recall@1": 0.9515113636363637,
+          "recall@5": 0.9619090909090909,
+          "miss_rate_light": 0.028625,
+          "recall@5/asian_females": 0.9288181818181818,
+          "recall@5/asian_males": 0.9471818181818182,
+          "recall@5/black_females": 0.9743636363636362,
+          "recall@5/black_males": 0.9467272727272726,
+          "recall@5/indian_females": 0.961,
+          "recall@5/indian_males": 0.9645454545454545,
+          "recall@5/white_females": 0.983909090909091,
+          "recall@5/white_males": 0.9887272727272727,
+          "recall@5_gap": 0.05990909090909091
+        },
+        "n50": {
+          "recall@1": 0.95175,
+          "recall@5": 0.9619090909090909,
+          "miss_rate_light": 0.020761363636363637,
+          "recall@5/asian_females": 0.9304545454545454,
+          "recall@5/asian_males": 0.9470909090909091,
+          "recall@5/black_females": 0.9747272727272727,
+          "recall@5/black_males": 0.9454545454545455,
+          "recall@5/indian_females": 0.9613636363636363,
+          "recall@5/indian_males": 0.9636363636363636,
+          "recall@5/white_females": 0.9841818181818182,
+          "recall@5/white_males": 0.9883636363636363,
+          "recall@5_gap": 0.05790909090909091
+        },
+        "n100": {
+          "recall@1": 0.95175,
+          "recall@5": 0.9616250000000001,
+          "miss_rate_light": 0.014488636363636365,
+          "recall@5/asian_females": 0.930909090909091,
+          "recall@5/asian_males": 0.9470909090909091,
+          "recall@5/black_females": 0.9744545454545455,
+          "recall@5/black_males": 0.9440000000000002,
+          "recall@5/indian_females": 0.9613636363636363,
+          "recall@5/indian_males": 0.9629999999999999,
+          "recall@5/white_females": 0.9842727272727274,
+          "recall@5/white_males": 0.9879090909090908,
+          "recall@5_gap": 0.05699999999999983
+        }
+      },
+      "latency_projection": {}
+    }
+  },
+  "note": "N — сколько кандидатов берёт лёгкая модель; тяжёлая переранжирует только их. Галереи 10 тыс./100 тыс. — проекция по скорости, не реальная галерея."
+}

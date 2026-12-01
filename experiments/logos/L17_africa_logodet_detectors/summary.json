@@ -1,0 +1,160 @@
+{
+  "experiment": "L17_africa_logodet_detectors",
+  "domain": "logos",
+  "scenario": "africa_logodet",
+  "created_at": "2026-11-20T11:49:22+00:00",
+  "seed": 7,
+  "exemplars": 5,
+  "top_k": 10,
+  "limit": 0,
+  "images": 348,
+  "classes": 14,
+  "scoring": "ранжирование по близости без порогов и правила оценки",
+  "manifest": {
+    "path": "data/raw/logodet_africa/manifest.json",
+    "sha256": "eca9bcd8b66d82e79bd17a3b8d1238c9e885913505b03f10165dd223ecb4d35e"
+  },
+  "by_model": {
+    "af_frcnn_known": {
+      "label": "Faster R-CNN, все бренды QMUL (этих брендов не видел)",
+      "role": "candidate",
+      "run_id": "20261120T113817Z_af_frcnn_known",
+      "metrics": {
+        "mAP@0.5 (VOC)": 0.7326,
+        "precision": 0.3402,
+        "recall": 0.7309,
+        "FPR (1 - precision)": 0.6598,
+        "proposal_recall@0.5": 0.884,
+        "classification_accuracy_on_hits": 0.9162,
+        "recognition_on_true_boxes": 0.9136,
+        "sec_per_image": 0.09
+      },
+      "metrics_brands": {
+        "mAP@0.5 (VOC)": 0.7326,
+        "brands": 14,
+        "variants": 14
+      }
+    },
+    "af_owlv2": {
+      "label": "OWLv2, открытый словарь",
+      "role": "candidate",
+      "run_id": "20261120T113817Z_af_owlv2",
+      "metrics": {
+        "mAP@0.5 (VOC)": 0.6929,
+        "precision": 0.3318,
+        "recall": 0.716,
+        "FPR (1 - precision)": 0.6682,
+        "proposal_recall@0.5": 0.9037,
+        "classification_accuracy_on_hits": 0.9153,
+        "recognition_on_true_boxes": 0.9136,
+        "sec_per_image": 0.88
+      },
+      "metrics_brands": {
+        "mAP@0.5 (VOC)": 0.6929,
+        "brands": 14,
+        "variants": 14
+      }
+    },
+    "af_frcnn_new": {
+      "label": "Faster R-CNN без брендов зачёта (наш)",
+      "role": "main",
+      "run_id": "20261120T113817Z_af_frcnn_new",
+      "metrics": {
+        "mAP@0.5 (VOC)": 0.6644,
+        "precision": 0.3459,
+        "recall": 0.7012,
+        "FPR (1 - precision)": 0.6541,
+        "proposal_recall@0.5": 0.8444,
+        "classification_accuracy_on_hits": 0.9181,
+        "recognition_on_true_boxes": 0.9136,
+        "sec_per_image": 0.08
+      },
+      "metrics_brands": {
+        "mAP@0.5 (VOC)": 0.6644,
+        "brands": 14,
+        "variants": 14
+      }
+    },
+    "af_grounding_dino": {
+      "label": "Grounding DINO tiny (сторонний)",
+      "role": "candidate",
+      "run_id": "20261120T113817Z_af_grounding_dino",
+      "metrics": {
+        "mAP@0.5 (VOC)": 0.6643,
+        "precision": 0.4441,
+        "recall": 0.6667,
+        "FPR (1 - precision)": 0.5559,
+        "proposal_recall@0.5": 0.8074,
+        "classification_accuracy_on_hits": 0.9633,
+        "recognition_on_true_boxes": 0.9136,
+        "sec_per_image": 0.22
+      },
+      "metrics_brands": {
+        "mAP@0.5 (VOC)": 0.6643,
+        "brands": 14,
+        "variants": 14
+      }
+    },
+    "af_owlvit": {
+      "label": "OWL-ViT, открытый словарь",
+      "role": "candidate",
+      "run_id": "20261120T113817Z_af_owlvit",
+      "metrics": {
+        "mAP@0.5 (VOC)": 0.6639,
+        "precision": 0.2912,
+        "recall": 0.6593,
+        "FPR (1 - precision)": 0.7088,
+        "proposal_recall@0.5": 0.8543,
+        "classification_accuracy_on_hits": 0.9133,
+        "recognition_on_true_boxes": 0.9136,
+        "sec_per_image": 0.17
+      },
+      "metrics_brands": {
+        "mAP@0.5 (VOC)": 0.6639,
+        "brands": 14,
+        "variants": 14
+      }
+    },
+    "af_frcnn_coco": {
+      "label": "Faster R-CNN только COCO (без дообучения)",
+      "role": "candidate",
+      "run_id": "20261120T113817Z_af_frcnn_coco",
+      "metrics": {
+        "mAP@0.5 (VOC)": 0.1403,
+        "precision": 0.1345,
+        "recall": 0.1531,
+        "FPR (1 - precision)": 0.8655,
+        "proposal_recall@0.5": 0.1679,
+        "classification_accuracy_on_hits": 0.9853,
+        "recognition_on_true_boxes": 0.9136,
+        "sec_per_image": 0.08
+      },
+      "metrics_brands": {
+        "mAP@0.5 (VOC)": 0.1403,
+        "brands": 14,
+        "variants": 14
+      }
+    },
+    "af_yolo_world": {
+      "label": "YOLO-World v2 (сторонний)",
+      "role": "candidate",
+      "run_id": "20261120T113817Z_af_yolo_world",
+      "metrics": {
+        "mAP@0.5 (VOC)": 0.1136,
+        "precision": 0.2851,
+        "recall": 0.1556,
+        "FPR (1 - precision)": 0.7149,
+        "proposal_recall@0.5": 0.1728,
+        "classification_accuracy_on_hits": 0.9429,
+        "recognition_on_true_boxes": 0.9136,
+        "sec_per_image": 0.03
+      },
+      "metrics_brands": {
+        "mAP@0.5 (VOC)": 0.1136,
+        "brands": 14,
+        "variants": 14
+      }
+    }
+  },
+  "note": "Сравнение моделей при прочих равных: один манифест, одни эталоны, один сид. Пороги не применяются, потому что они подбираются под конкретный кодировщик."
+}

@@ -1,0 +1,62 @@
+{
+  "id": "L14",
+  "protocol_version": "v1",
+  "domain": "logos",
+  "slug": "external_detectors",
+  "status": "done",
+  "question": "Насколько сторонние открытые детекторы Grounding DINO и YOLO-World приближаются к нашему Faster R-CNN на новых брендах",
+  "hypotheses": [
+    "H1: дообученный Faster R-CNN без брендов зачёта выше Grounding DINO tiny и YOLO-World по полноте предложений@0,5",
+    "H1: разрыв в итоговом mAP@0,5 объясняется первой ступенью, а не второй",
+    "H0: различия не превышают 1,0 п.п."
+  ],
+  "estimand": "полнота предложений@0,5 и средний AP@0,5 (VOC) на 600 кадрах QMUL-P для 47 брендов; кодировщик фиксирован (SigLIP без брендов зачёта)",
+  "unit_of_analysis": "кадр (кластер), иерархически бренд",
+  "datasets": [
+    "qmul_p_new"
+  ],
+  "pipeline": {
+    "detector": "D2 наш Faster R-CNN | D5 Grounding DINO tiny | D6 YOLO-World v2",
+    "encoder": "E3 SigLIP без брендов зачёта",
+    "text": null,
+    "scoring": "S0, без порогов",
+    "calibration": null,
+    "synthetic": null,
+    "max_area_fraction": 0.9
+  },
+  "exemplars": [
+    5
+  ],
+  "shots": [],
+  "gallery_sizes": [],
+  "k_values": [],
+  "subgroups": [],
+  "seeds": [
+    7,
+    8,
+    9
+  ],
+  "metrics": [
+    "mAP@0.5 (VOC)",
+    "proposal recall@0.5",
+    "classification accuracy on hits",
+    "Recall@1 (GT)",
+    "sec_per_image"
+  ],
+  "statistics": {
+    "bootstrap_samples": 10000,
+    "ci": 0.95,
+    "cluster": "кадр"
+  },
+  "outputs": [
+    "summary.json",
+    "matrix.md",
+    "figures/"
+  ],
+  "notes": "Grounding DINO и YOLO-World работают по открытому словарю с запросом «logo» и не обучались на QMUL: это готовые модели, а не конкуренты после дообучения. Лицензия YOLO-World — AGPL-3.0, поэтому она годится как точка сравнения, но не как рекомендация к поставке без отдельной проверки. Пороги оценки не применяются.",
+  "models": [
+    "D5+E3+S0",
+    "D6+E3+S0",
+    "D2+E3+S0"
+  ]
+}

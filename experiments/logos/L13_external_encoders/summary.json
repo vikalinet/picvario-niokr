@@ -1,0 +1,80 @@
+{
+  "experiment": "L13_external_encoders",
+  "domain": "logos",
+  "scenario": "external_encoders",
+  "created_at": "2026-11-20T10:53:10+00:00",
+  "seed": 7,
+  "exemplars": 5,
+  "top_k": 10,
+  "limit": 0,
+  "images": 600,
+  "classes": 56,
+  "scoring": "ранжирование по близости без порогов и правила оценки",
+  "manifest": {
+    "path": "data/raw/qmul_openlogo/subset_manifest.json",
+    "sha256": "70294055f318e971a711524f55ea2cd0c3ada15b67dc579ae307e66e8737bdac"
+  },
+  "by_model": {
+    "enc_siglip_ft": {
+      "label": "SigLIP, дообучен без брендов зачёта (наш контур)",
+      "role": "main",
+      "run_id": "20261120T102113Z_enc_siglip_ft",
+      "metrics": {
+        "mAP@0.5 (VOC)": 0.4198,
+        "precision": 0.2101,
+        "recall": 0.4975,
+        "FPR (1 - precision)": 0.7899,
+        "proposal_recall@0.5": 0.6395,
+        "classification_accuracy_on_hits": 0.8436,
+        "recognition_on_true_boxes": 0.7714,
+        "sec_per_image": 0.05
+      },
+      "metrics_brands": {
+        "mAP@0.5 (VOC)": 0.4856,
+        "brands": 47,
+        "variants": 62
+      }
+    },
+    "enc_siglip2": {
+      "label": "SigLIP2 base, zero-shot (сторонний)",
+      "role": "candidate",
+      "run_id": "20261120T102113Z_enc_siglip2",
+      "metrics": {
+        "mAP@0.5 (VOC)": 0.3613,
+        "precision": 0.1934,
+        "recall": 0.4765,
+        "FPR (1 - precision)": 0.8066,
+        "proposal_recall@0.5": 0.6395,
+        "classification_accuracy_on_hits": 0.8226,
+        "recognition_on_true_boxes": 0.7176,
+        "sec_per_image": 0.11
+      },
+      "metrics_brands": {
+        "mAP@0.5 (VOC)": 0.4239,
+        "brands": 47,
+        "variants": 62
+      }
+    },
+    "enc_dinov2": {
+      "label": "DINOv2 base, zero-shot (только изображения)",
+      "role": "candidate",
+      "run_id": "20261120T102113Z_enc_dinov2",
+      "metrics": {
+        "mAP@0.5 (VOC)": 0.2105,
+        "precision": 0.1208,
+        "recall": 0.3521,
+        "FPR (1 - precision)": 0.8792,
+        "proposal_recall@0.5": 0.6395,
+        "classification_accuracy_on_hits": 0.5966,
+        "recognition_on_true_boxes": 0.5773,
+        "sec_per_image": 0.06
+      },
+      "metrics_brands": {
+        "mAP@0.5 (VOC)": 0.242,
+        "brands": 47,
+        "variants": 62
+      }
+    }
+  },
+  "note": "Сравнение моделей при прочих равных: один манифест, одни эталоны, один сид. Пороги не применяются, потому что они подбираются под конкретный кодировщик."
+}

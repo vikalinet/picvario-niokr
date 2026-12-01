@@ -1,0 +1,43 @@
+{
+  "id": "F07",
+  "protocol_version": "v1",
+  "domain": "faces",
+  "slug": "quantization",
+  "status": "draft",
+  "question": "Сколько качества теряет int8 и растёт ли при этом разрыв по подгруппам",
+  "hypotheses": [
+    "H7: int8 у M0 отнимает 4–6 п.п. TAR и увеличивает разрыв",
+    "H7: int8 у M1 теряет меньше 1 п.п. TAR"
+  ],
+  "estimand": "TAR@FAR=1e-3 и разрыв по подгруппам для fp32 и int8 вариантов",
+  "unit_of_analysis": "человек",
+  "datasets": [
+    "bfw"
+  ],
+  "models": [
+    "M0+DET0+A0+C0",
+    "M3 (int8 от M0)",
+    "M1+DET0+A0+C0",
+    "M3 (int8 от M1)"
+  ],
+  "metrics": [
+    "TAR@FAR=1e-3",
+    "subgroup_gap_pp",
+    "sec_per_image"
+  ],
+  "seeds": [
+    7,
+    8,
+    9
+  ],
+  "statistics": {
+    "bootstrap_samples": 10000,
+    "ci": 0.95,
+    "cluster": "человек"
+  },
+  "outputs": [
+    "summary.json",
+    "figures/"
+  ],
+  "notes": "Квантизация калибруется на 256 кропах, сид 7. Сравнение только парное: fp32 против int8 той же модели."
+}

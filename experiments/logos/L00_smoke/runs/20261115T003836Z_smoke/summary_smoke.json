@@ -1,0 +1,391 @@
+{
+  "tag": "smoke",
+  "dataset": "QMUL-OpenLogo (официальная загрузка VOC), реальные фотографии",
+  "exemplars_per_class": 1,
+  "margin_threshold": 0.0,
+  "exemplar_source": "кроп из обучающего кадра по разметке",
+  "images": 20,
+  "classes": 56,
+  "device": "cpu",
+  "detector": "owlvit",
+  "crop_margin": 0.0,
+  "rule": false,
+  "text_threshold": null,
+  "min_final_score": 0.0,
+  "suppress_contained": false,
+  "tta_scales": [],
+  "tta_agreement": null,
+  "logoness_threshold": null,
+  "top_k": 10,
+  "max_area_fraction": 0.9,
+  "proposal_recall@0.5": 0.6667,
+  "classification_accuracy_on_hits": 0.5556,
+  "synthetic_per_class": 0,
+  "resolution_loss": 0.0,
+  "degraded_per_class": 0,
+  "exemplar_set": null,
+  "text_mode": "name",
+  "text_weight": 0.0,
+  "degraded_max_height": 64,
+  "sec_per_image": 1.46,
+  "mAP@0.5": 0.2049,
+  "precision": 0.146,
+  "recall": 0.3704,
+  "FPR (1 - precision)": 0.854,
+  "objects_total": 54,
+  "predictions_total": 137,
+  "true_positives": 20,
+  "mAP@0.5 (VOC)": 0.2058,
+  "AP@0.75 (VOC)": 0.1741,
+  "mAP@[.5:.95] (COCO)": 0.1476,
+  "AP@0.5 мелкие (<32²)": 0.2,
+  "AP@0.5 средние (32²–96²)": 0.3262,
+  "AP@0.5 крупные (>96²)": 0.6667,
+  "mAP по изображениям": 0.3671,
+  "F1": 0.2094,
+  "ложных на изображение (FPPI)": 5.85,
+  "распознавание по истинным рамкам": 0.5,
+  "gallery_stats": {
+    "adidas": {
+      "exemplars": 1,
+      "synthetic": 0,
+      "degraded": 0
+    },
+    "adidas1": {
+      "exemplars": 1,
+      "synthetic": 0,
+      "degraded": 0
+    },
+    "aldi": {
+      "exemplars": 1,
+      "synthetic": 0,
+      "degraded": 0
+    },
+    "aldi_text": {
+      "exemplars": 1,
+      "synthetic": 0,
+      "degraded": 0
+    },
+    "apple": {
+      "exemplars": 1,
+      "synthetic": 0,
+      "degraded": 0
+    },
+    "becks": {
+      "exemplars": 1,
+      "synthetic": 0,
+      "degraded": 0
+    },
+    "bmw": {
+      "exemplars": 1,
+      "synthetic": 0,
+      "degraded": 0
+    },
+    "canon": {
+      "exemplars": 1,
+      "synthetic": 0,
+      "degraded": 0
+    },
+    "carlsberg": {
+      "exemplars": 1,
+      "synthetic": 0,
+      "degraded": 0
+    },
+    "caterpillar": {
+      "exemplars": 1,
+      "synthetic": 0,
+      "degraded": 0
+    },
+    "chanel": {
+      "exemplars": 1,
+      "synthetic": 0,
+      "degraded": 0
+    },
+    "chanel_text": {
+      "exemplars": 1,
+      "synthetic": 0,
+      "degraded": 0
+    },
+    "chimay": {
+      "exemplars": 1,
+      "synthetic": 0,
+      "degraded": 0
+    },
+    "cocacola": {
+      "exemplars": 1,
+      "synthetic": 0,
+      "degraded": 0
+    },
+    "colgate": {
+      "exemplars": 1,
+      "synthetic": 0,
+      "degraded": 0
+    },
+    "corona": {
+      "exemplars": 1,
+      "synthetic": 0,
+      "degraded": 0
+    },
+    "corona_text": {
+      "exemplars": 1,
+      "synthetic": 0,
+      "degraded": 0
+    },
+    "dhl": {
+      "exemplars": 1,
+      "synthetic": 0,
+      "degraded": 0
+    },
+    "erdinger": {
+      "exemplars": 1,
+      "synthetic": 0,
+      "degraded": 0
+    },
+    "esso": {
+      "exemplars": 1,
+      "synthetic": 0,
+      "degraded": 0
+    },
+    "esso_text": {
+      "exemplars": 1,
+      "synthetic": 0,
+      "degraded": 0
+    },
+    "fedex": {
+      "exemplars": 1,
+      "synthetic": 0,
+      "degraded": 0
+    },
+    "ferrari": {
+      "exemplars": 1,
+      "synthetic": 0,
+      "degraded": 0
+    },
+    "ford": {
+      "exemplars": 1,
+      "synthetic": 0,
+      "degraded": 0
+    },
+    "fosters": {
+      "exemplars": 1,
+      "synthetic": 0,
+      "degraded": 0
+    },
+    "google": {
+      "exemplars": 1,
+      "synthetic": 0,
+      "degraded": 0
+    },
+    "guinness": {
+      "exemplars": 1,
+      "synthetic": 0,
+      "degraded": 0
+    },
+    "heineken": {
+      "exemplars": 1,
+      "synthetic": 0,
+      "degraded": 0
+    },
+    "heineken_text": {
+      "exemplars": 1,
+      "synthetic": 0,
+      "degraded": 0
+    },
+    "hp": {
+      "exemplars": 1,
+      "synthetic": 0,
+      "degraded": 0
+    },
+    "hyundai": {
+      "exemplars": 1,
+      "synthetic": 0,
+      "degraded": 0
+    },
+    "intel": {
+      "exemplars": 1,
+      "synthetic": 0,
+      "degraded": 0
+    },
+    "kia": {
+      "exemplars": 1,
+      "synthetic": 0,
+      "degraded": 0
+    },
+    "lacoste": {
+      "exemplars": 1,
+      "synthetic": 0,
+      "degraded": 0
+    },
+    "lacoste_text": {
+      "exemplars": 1,
+      "synthetic": 0,
+      "degraded": 0
+    },
+    "mcdonalds": {
+      "exemplars": 1,
+      "synthetic": 0,
+      "degraded": 0
+    },
+    "mercedesbenz": {
+      "exemplars": 1,
+      "synthetic": 0,
+      "degraded": 0
+    },
+    "milka": {
+      "exemplars": 1,
+      "synthetic": 0,
+      "degraded": 0
+    },
+    "nike": {
+      "exemplars": 1,
+      "synthetic": 0,
+      "degraded": 0
+    },
+    "nivea": {
+      "exemplars": 1,
+      "synthetic": 0,
+      "degraded": 0
+    },
+    "nvidia": {
+      "exemplars": 1,
+      "synthetic": 0,
+      "degraded": 0
+    },
+    "paulaner": {
+      "exemplars": 1,
+      "synthetic": 0,
+      "degraded": 0
+    },
+    "pepsi": {
+      "exemplars": 1,
+      "synthetic": 0,
+      "degraded": 0
+    },
+    "puma": {
+      "exemplars": 1,
+      "synthetic": 0,
+      "degraded": 0
+    },
+    "puma_text": {
+      "exemplars": 1,
+      "synthetic": 0,
+      "degraded": 0
+    },
+    "rittersport": {
+      "exemplars": 1,
+      "synthetic": 0,
+      "degraded": 0
+    },
+    "shell": {
+      "exemplars": 1,
+      "synthetic": 0,
+      "degraded": 0
+    },
+    "shell_text": {
+      "exemplars": 1,
+      "synthetic": 0,
+      "degraded": 0
+    },
+    "singha": {
+      "exemplars": 1,
+      "synthetic": 0,
+      "degraded": 0
+    },
+    "starbucks": {
+      "exemplars": 1,
+      "synthetic": 0,
+      "degraded": 0
+    },
+    "stellaartois": {
+      "exemplars": 1,
+      "synthetic": 0,
+      "degraded": 0
+    },
+    "t-mobile": {
+      "exemplars": 1,
+      "synthetic": 0,
+      "degraded": 0
+    },
+    "texaco": {
+      "exemplars": 1,
+      "synthetic": 0,
+      "degraded": 0
+    },
+    "tsingtao": {
+      "exemplars": 1,
+      "synthetic": 0,
+      "degraded": 0
+    },
+    "ups": {
+      "exemplars": 1,
+      "synthetic": 0,
+      "degraded": 0
+    },
+    "volkswagen": {
+      "exemplars": 1,
+      "synthetic": 0,
+      "degraded": 0
+    },
+    "_background_prototypes": 40,
+    "_onboarding_seconds_total": 9.57,
+    "_classes": 56,
+    "_class_names": [
+      "adidas",
+      "adidas1",
+      "aldi",
+      "aldi_text",
+      "apple",
+      "becks",
+      "bmw",
+      "canon",
+      "carlsberg",
+      "caterpillar",
+      "chanel",
+      "chanel_text",
+      "chimay",
+      "cocacola",
+      "colgate",
+      "corona",
+      "corona_text",
+      "dhl",
+      "erdinger",
+      "esso",
+      "esso_text",
+      "fedex",
+      "ferrari",
+      "ford",
+      "fosters",
+      "google",
+      "guinness",
+      "heineken",
+      "heineken_text",
+      "hp",
+      "hyundai",
+      "intel",
+      "kia",
+      "lacoste",
+      "lacoste_text",
+      "mcdonalds",
+      "mercedesbenz",
+      "milka",
+      "nike",
+      "nivea",
+      "nvidia",
+      "paulaner",
+      "pepsi",
+      "puma",
+      "puma_text",
+      "rittersport",
+      "shell",
+      "shell_text",
+      "singha",
+      "starbucks",
+      "stellaartois",
+      "t-mobile",
+      "texaco",
+      "tsingtao",
+      "ups",
+      "volkswagen"
+    ]
+  }
+}

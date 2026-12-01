@@ -1,0 +1,49 @@
+{
+  "run_id": "20261118T142038Z_seed7",
+  "experiment": "F00_smoke",
+  "experiment_id": "F00",
+  "domain": "faces",
+  "started_at": "2026-11-18T14:20:39+00:00",
+  "note": "F00: smoke",
+  "command": [
+    "python",
+    "scripts/measure_faces.py",
+    "--experiment",
+    "experiments/faces/F00_smoke",
+    "--seed",
+    "7"
+  ],
+  "cwd": "D:\\luita\\Projects\\picvario-niokr",
+  "code_sha256": "e0a183bf2df64ddbb1208d770a606817647fd33d55802938115e8f42416124ce",
+  "experiment_sha256": "fc1b03a3598ba1da6bc4a40abb27558b54f62ab62e37588d6e1c9ec4e234f770",
+  "git": {
+    "git_commit": null,
+    "git_dirty": null,
+    "git_branch": null
+  },
+  "env": {
+    "python": "3.13.7",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "cuda_visible_devices": null,
+    "torch": null,
+    "transformers": null,
+    "numpy": "2.3.4",
+    "PIL": "12.0.0",
+    "torch_cuda": null,
+    "gpu": null
+  },
+  "weights": [],
+  "status": "done",
+  "finished_at": "2026-11-18T14:20:43+00:00",
+  "exit_code": 0,
+  "artifacts": [
+    {
+      "file": "summary_f00.json",
+      "bytes": 1366,
+      "sha256": "51e707dc7611c673e61ccfdd010a3d1cb4ac0a8bf32ef6a1cd6be2ef47ec8c78",
+      "source": "summary_f00.json"
+    }
+  ],
+  "log_sha256": "dba05384e13b367fe68a8660fb828938e39177be8d3ec09a6ede36a1d2715447"
+}

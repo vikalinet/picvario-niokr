@@ -1,0 +1,33 @@
+/* Сцена проигрывателя записи: на всю ширину раздела и на всю доступную высоту
+   окна. Высоту считает VideoDetect (usePlayerHeight) и передаёт переменной —
+   так запись крупная, но не уходит за нижний край экрана. Картинка вписывается
+   в сцену целиком (contain), а рамки поверх неё считает MediaBoxes: он же
+   учитывает поля по краям, которые появляются при вписывании. */
+.stage {
+  position: relative;
+  width: 100%;
+  height: var(--player-height, 60vh);
+  overflow: hidden;
+  border-radius: var(--mantine-radius-sm);
+  background: var(--mantine-color-default-hover);
+}
+
+/* На весь экран — на всю его высоту, а не на прежнюю высоту сцены. */
+.stage:fullscreen {
+  height: 100%;
+  border-radius: 0;
+}
+
+.media {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Пометка «идёт разбор…» поверх живого кадра. */
+.badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+}

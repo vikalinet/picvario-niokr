@@ -1,0 +1,65 @@
+{
+  "id": "L03",
+  "protocol_version": "v1",
+  "domain": "logos",
+  "slug": "encoder_transfer",
+  "status": "done",
+  "question": "Насколько качество сопоставления на новых брендах зависит от кодировщика при одном детекторе, одних эталонах и одном сиде",
+  "hypotheses": [
+    "H1: дообученный SigLIP выше zero-shot CLIP ViT-B/32 и SigLIP base по mAP@0,5 (VOC)",
+    "H1: разрыв между zero-shot и дообученным кодировщиком больше у CLIP, чем у SigLIP",
+    "H0: различия между кодировщиками не превышают 1,0 п.п. — выбор кодировщика не влияет"
+  ],
+  "estimand": "средний AP@0,5 (VOC) по 600 кадрам QMUL-P для 47 брендов зачёта при регистрации по 5 эталонам; детектор фиксирован (detector_new, обучен без брендов зачёта)",
+  "unit_of_analysis": "кадр (кластер), иерархически бренд",
+  "datasets": [
+    "qmul_p_new"
+  ],
+  "pipeline": {
+    "detector": "D2 (detector_new: Faster R-CNN без брендов зачёта)",
+    "encoder": "E0 CLIP ViT-B/32 | E1 SigLIP base | E3 SigLIP без брендов зачёта",
+    "text": null,
+    "scoring": "S1, без порогов",
+    "calibration": null,
+    "synthetic": null,
+    "max_area_fraction": 0.9
+  },
+  "exemplars": [
+    5
+  ],
+  "shots": [],
+  "gallery_sizes": [],
+  "k_values": [],
+  "subgroups": [],
+  "seeds": [
+    7,
+    8,
+    9
+  ],
+  "metrics": [
+    "mAP@0.5 (VOC)",
+    "precision",
+    "recall",
+    "proposal recall@0.5",
+    "classification accuracy on hits",
+    "Recall@1 (GT)",
+    "sec_per_image"
+  ],
+  "statistics": {
+    "bootstrap_samples": 10000,
+    "ci": 0.95,
+    "cluster": "кадр"
+  },
+  "outputs": [
+    "summary.json",
+    "matrix.md",
+    "figures/"
+  ],
+  "notes": "Сравнение при прочих равных: пороги оценки не применяются, потому что подбираются под конкретный кодировщик. Строка SigLIP с брендами зачёта — верхняя граница, а не результат на новых брендах. CLIP ViT-L/14 в матрицу не включён: его код в замороженном реестре моделей отсутствует, а прежние замеры уже показали проигрыш SigLIP по стоимости при том же качестве.",
+  "models": [
+    "D2+E0+S0",
+    "D2+E1+S0",
+    "D2+E3+S0",
+    "D2+E2+S0"
+  ]
+}

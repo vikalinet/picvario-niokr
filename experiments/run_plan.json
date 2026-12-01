@@ -1,0 +1,408 @@
+{
+  "version": 1,
+  "note": "Очередь пакетного прогона на A10. Порядок: сначала новые ответы (L19), затем лица (F11/F12), затем пересборка отчёта. L06/L08 выключены: у них ещё нет рабочей спеки и обвязки.",
+  "steps": [
+    {
+      "id": "qmul_manifest",
+      "title": "QMUL-P: манифест dev/test, если его ещё нет",
+      "cmd": [
+        "python",
+        "scripts/prepare_qmul_data.py",
+        "--qmul-root",
+        "data/raw/qmul_openlogo",
+        "--split-mode",
+        "finetune",
+        "--brand-set",
+        "data/brand_descriptions.json",
+        "--eval-size",
+        "600",
+        "--exemplars",
+        "5",
+        "--dev-size",
+        "200",
+        "--seed",
+        "7"
+      ],
+      "requires": [
+        "data/raw/qmul_openlogo/JPEGImages",
+        "data/raw/qmul_openlogo/Annotations",
+        "data/raw/qmul_openlogo/ImageSets",
+        "data/brand_descriptions.json"
+      ],
+      "outputs": [
+        "data/raw/qmul_openlogo/subset_manifest.json",
+        "data/raw/qmul_openlogo/samples.json"
+      ],
+      "modules": [
+        "numpy",
+        "PIL"
+      ],
+      "gpu": false,
+      "timeout": 1800,
+      "enabled": true
+    },
+    {
+      "id": "l19",
+      "title": "L19: WBF и альтернативы слияния после калибровки на dev",
+      "cmd": [
+        "bash",
+        "experiments/logos/L19_detector_ensemble/run.sh"
+      ],
+      "requires": [
+        "data/raw/qmul_openlogo/subset_manifest.json",
+        "data/raw/qmul_openlogo/JPEGImages"
+      ],
+      "requires_any": [
+        [
+          "models/detector_new.pt",
+          "work/L01_known_vs_new/seed7/detector_new.pt"
+        ],
+        [
+          "models/siglip_ft_itii",
+          "work/L01_known_vs_new/seed7/siglip_broad"
+        ]
+      ],
+      "outputs": [
+        "experiments/logos/L19_detector_ensemble/summary.json"
+      ],
+      "gpu": true,
+      "timeout": 10800,
+      "enabled": true,
+      "modules": [
+        "torch",
+        "transformers",
+        "numpy"
+      ]
+    },
+    {
+      "id": "l20",
+      "title": "L20: слияние детекторов при правиле оценки, как в прежнем проекте",
+      "cmd": [
+        "bash",
+        "experiments/logos/L20_detector_ensemble_rule/run.sh"
+      ],
+      "requires": [
+        "data/raw/qmul_openlogo/subset_manifest.json",
+        "data/raw/qmul_openlogo/JPEGImages",
+        "data/negatives/siglip",
+        "work/L19_detector_ensemble/seed7/calibration/calibration_owlvit.json",
+        "work/L19_detector_ensemble/seed7/calibration/calibration_finetuned.json"
+      ],
+      "requires_any": [
+        [
+          "models/detector_new.pt",
+          "work/L01_known_vs_new/seed7/detector_new.pt"
+        ],
+        [
+          "models/siglip_ft_itii",
+          "work/L01_known_vs_new/seed7/siglip_broad"
+        ]
+      ],
+      "outputs": [
+        "experiments/logos/L20_detector_ensemble_rule/summary.json"
+      ],
+      "modules": [
+        "torch",
+        "transformers",
+        "numpy"
+      ],
+      "gpu": true,
+      "timeout": 7200,
+      "enabled": true
+    },
+    {
+      "id": "l12",
+      "title": "L12: южноафриканские бренды на синтетических улицах",
+      "cmd": [
+        "bash",
+        "experiments/logos/L12_za_local/run.sh"
+      ],
+      "requires": [
+        "data/raw/za_synth/subset_manifest.json",
+        "data/raw/za_synth/images",
+        "data/raw/za_synth/negatives",
+        "data/raw/za_logos"
+      ],
+      "requires_any": [
+        [
+          "models/detector_new.pt",
+          "work/L01_known_vs_new/seed7/detector_new.pt"
+        ],
+        [
+          "models/siglip_ft_itii",
+          "work/L01_known_vs_new/seed7/siglip_broad"
+        ]
+      ],
+      "outputs": [
+        "experiments/logos/L12_za_local/summary.json"
+      ],
+      "modules": [
+        "torch",
+        "transformers",
+        "numpy"
+      ],
+      "gpu": true,
+      "timeout": 10800,
+      "enabled": true
+    },
+    {
+      "id": "f11_landmarks",
+      "title": "F11: детекция landmarks на полном BFW",
+      "cmd": [
+        "python",
+        "scripts/detect_bfw.py",
+        "--device",
+        "cuda"
+      ],
+      "requires": [
+        "data/raw/bfw/noncrop",
+        "data/raw/bfw/bfw-datatable.csv"
+      ],
+      "outputs": [
+        "work/bfw/landmarks.npz"
+      ],
+      "gpu": true,
+      "timeout": 3600,
+      "enabled": true,
+      "modules": [
+        "insightface",
+        "onnxruntime",
+        "cv2"
+      ],
+      "python": "/root/face_recognition/.venv/bin/python"
+    },
+    {
+      "id": "f11",
+      "title": "F11: аугментация освещения и метрики",
+      "cmd": [
+        "bash",
+        "experiments/faces/F11_illumination_aug/run.sh"
+      ],
+      "requires": [
+        "work/bfw/landmarks.npz",
+        "data/raw/bfw/bfw-datatable.csv"
+      ],
+      "outputs": [
+        "experiments/faces/F11_illumination_aug/summary.json"
+      ],
+      "gpu": true,
+      "timeout": 7200,
+      "enabled": true,
+      "modules": [
+        "insightface",
+        "onnxruntime",
+        "cv2",
+        "numpy"
+      ],
+      "python": "/root/face_recognition/.venv/bin/python"
+    },
+    {
+      "id": "f12_ita",
+      "title": "F12: ITA на полном BFW",
+      "cmd": [
+        "python",
+        "scripts/compute_ita.py",
+        "--landmarks",
+        "work/bfw/landmarks.npz"
+      ],
+      "requires": [
+        "work/bfw/landmarks.npz"
+      ],
+      "outputs": [
+        "work/bfw/ita.npz"
+      ],
+      "gpu": false,
+      "timeout": 3600,
+      "enabled": true,
+      "modules": [
+        "insightface",
+        "cv2",
+        "numpy"
+      ],
+      "python": "/root/face_recognition/.venv/bin/python"
+    },
+    {
+      "id": "f12",
+      "title": "F12: согласие моделей и разрыв",
+      "cmd": [
+        "bash",
+        "experiments/faces/F12_ensemble_agreement/run.sh"
+      ],
+      "requires": [
+        "work/bfw/ita.npz",
+        "data/raw/bfw/bfw-datatable.csv",
+        "work/bfw/emb_buffalo_s.npz",
+        "work/bfw/emb_buffalo_l.npz",
+        "work/bfw/emb_antelopev2.npz"
+      ],
+      "outputs": [
+        "experiments/faces/F12_ensemble_agreement/results/disagreement_bs_vs_bl.json",
+        "experiments/faces/F12_ensemble_agreement/summary.json"
+      ],
+      "gpu": true,
+      "timeout": 7200,
+      "enabled": true,
+      "modules": [
+        "insightface",
+        "onnxruntime",
+        "numpy"
+      ],
+      "python": "/root/face_recognition/.venv/bin/python"
+    },
+    {
+      "id": "report_sync",
+      "title": "Отчёт: снимок фактов",
+      "cmd": [
+        "python",
+        "scripts/report/sync.py"
+      ],
+      "requires": [],
+      "outputs": [],
+      "gpu": false,
+      "timeout": 600,
+      "enabled": true
+    },
+    {
+      "id": "report_render",
+      "title": "Отчёт: подстановка чисел",
+      "cmd": [
+        "python",
+        "scripts/report/render.py"
+      ],
+      "requires": [],
+      "outputs": [],
+      "gpu": false,
+      "timeout": 600,
+      "enabled": true
+    },
+    {
+      "id": "report_check",
+      "title": "Отчёт: проверка чисел без источника",
+      "cmd": [
+        "python",
+        "scripts/report/check_report.py"
+      ],
+      "requires": [],
+      "outputs": [],
+      "gpu": false,
+      "timeout": 600,
+      "enabled": true
+    },
+    {
+      "id": "report_docx",
+      "title": "Отчёт: сборка DOCX и приложений",
+      "cmd": [
+        "python",
+        "scripts/report/assemble_docx.py",
+        "--strict"
+      ],
+      "requires": [],
+      "outputs": [
+        "docs/report/_docx/NTO.docx",
+        "docs/report/_docx/PROGRAM_AND_METHOD.docx",
+        "docs/report/_docx/PROTOCOL_TESTS.docx",
+        "docs/report/_docx/ACT_TESTS.docx"
+      ],
+      "gpu": false,
+      "timeout": 1800,
+      "enabled": true,
+      "modules": [
+        "docx"
+      ]
+    },
+    {
+      "id": "l06",
+      "title": "L06: внешние наборы FlickrLogos-47 и LogoDet-3K",
+      "cmd": [
+        "bash",
+        "experiments/logos/L06_external_datasets/run.sh"
+      ],
+      "requires": [
+        "data/raw/flickrlogos_32/FlickrLogos_47",
+        "data/raw/logodet_3k/LogoDet-3K",
+        "data/negatives_fpr/picsum"
+      ],
+      "requires_any": [
+        [
+          "models/detector_new.pt",
+          "work/L01_known_vs_new/seed7/detector_new.pt"
+        ],
+        [
+          "models/siglip_ft_itii",
+          "work/L01_known_vs_new/seed7/siglip_broad"
+        ]
+      ],
+      "outputs": [
+        "experiments/logos/L06_external_datasets/summary.json"
+      ],
+      "modules": [
+        "torch",
+        "transformers",
+        "numpy"
+      ],
+      "gpu": true,
+      "timeout": 10800,
+      "enabled": true
+    },
+    {
+      "id": "l08",
+      "title": "L08: FPR, max_area и скорость",
+      "cmd": [
+        "bash",
+        "experiments/logos/L08_operations/run.sh"
+      ],
+      "requires": [
+        "data/raw/qmul_openlogo/subset_manifest.json",
+        "data/raw/qmul_openlogo/JPEGImages",
+        "data/negatives_fpr/picsum"
+      ],
+      "requires_any": [
+        [
+          "models/detector_new.pt",
+          "work/L01_known_vs_new/seed7/detector_new.pt"
+        ],
+        [
+          "models/siglip_ft_itii",
+          "work/L01_known_vs_new/seed7/siglip_broad"
+        ]
+      ],
+      "outputs": [
+        "experiments/logos/L08_operations/summary.json"
+      ],
+      "modules": [
+        "torch",
+        "transformers",
+        "numpy"
+      ],
+      "gpu": true,
+      "timeout": 7200,
+      "enabled": true
+    },
+    {
+      "id": "f09",
+      "title": "F09: приватность — блюр фона и лица",
+      "cmd": [
+        "bash",
+        "experiments/faces/F09_privacy_blur/run.sh"
+      ],
+      "python": "/root/face_recognition/.venv/bin/python",
+      "requires": [
+        "data/raw/bfw/noncrop",
+        "data/raw/bfw/bfw-datatable.csv",
+        "work/bfw/landmarks.npz"
+      ],
+      "outputs": [
+        "experiments/faces/F09_privacy_blur/summary.json"
+      ],
+      "modules": [
+        "insightface",
+        "onnxruntime",
+        "cv2",
+        "numpy"
+      ],
+      "gpu": true,
+      "timeout": 10800,
+      "enabled": true
+    }
+  ]
+}

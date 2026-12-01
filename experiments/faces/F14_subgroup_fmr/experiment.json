@@ -1,0 +1,47 @@
+{
+  "id": "F14",
+  "protocol_version": "v1",
+  "domain": "faces",
+  "slug": "subgroup_fmr",
+  "status": "draft",
+  "question": "Кто именно создаёт межгрупповой разрыв и как при этом меняется доля ложных совпадений (FMR)",
+  "hypotheses": [
+    "H: подгруппы с низким TAR имеют повышенный FMR при общем пороге",
+    "H: при выравнивании FNMR расхождение FMR сильнее, чем расхождение TAR",
+    "H: FMR различает подгруппы там, где различие TAR после поправки Холма не значимо"
+  ],
+  "estimand": "TAR, FNMR и FMR по каждой из 8 подгрупп BFW при пороге FAR=1e-3; FMR при фиксированном FNMR 5, 10 и 20 %",
+  "unit_of_analysis": "пара; кластер интервала TAR — человек",
+  "datasets": [
+    "bfw"
+  ],
+  "models": [
+    "M0+DET0+A0+C0",
+    "M1+DET0+A0+C0",
+    "M2+DET0+A0+C0"
+  ],
+  "metrics": [
+    "TAR@FAR=1e-3",
+    "FMR",
+    "FNMR",
+    "FMR@FNMR"
+  ],
+  "seeds": [
+    7
+  ],
+  "statistics": {
+    "bootstrap_samples": 10000,
+    "ci": 0.95,
+    "cluster": "человек для TAR; пара для FMR",
+    "multiple_comparisons": "Holm-Bonferroni, сравнение с лучшей подгруппой"
+  },
+  "outputs": [
+    "summary.json"
+  ],
+  "notes": "F13 в плане зарезервирован под дообучение с учётом групп; этот прогон — пересчёт по сохранённым эмбеддингам BFW без GPU. FMR считается по импостерным парам внутри подгруппы; fmr_all_pairs — диагностическое понятие по всем парам с участием группы.",
+  "code_include": [
+    "scripts/measure_faces_subgroups.py",
+    "scripts/measure_faces.py",
+    "src/face_service/metrics.py"
+  ]
+}

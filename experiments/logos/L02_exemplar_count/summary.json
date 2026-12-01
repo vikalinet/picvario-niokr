@@ -1,0 +1,136 @@
+{
+  "experiment": "L02_exemplar_count",
+  "domain": "logos",
+  "seed": 8,
+  "created_at": "2026-11-23T23:55:39+00:00",
+  "scenario": "new",
+  "by_k": {
+    "0": {
+      "mAP_frame": 0.3068,
+      "mAP_brand": 0.4161,
+      "R@1_true_boxes": 0.8166,
+      "precision": 0.1758,
+      "recall": 0.481,
+      "proposal_recall": 0.65,
+      "sec_per_image": 0.13,
+      "images": 600
+    },
+    "1": {
+      "mAP_frame": 0.4167,
+      "mAP_brand": 0.4952,
+      "R@1_true_boxes": 0.8521,
+      "precision": 0.3951,
+      "recall": 0.5317,
+      "proposal_recall": 0.65,
+      "sec_per_image": 0.13,
+      "images": 600
+    },
+    "3": {
+      "mAP_frame": 0.4238,
+      "mAP_brand": 0.5002,
+      "R@1_true_boxes": 0.8732,
+      "precision": 0.3468,
+      "recall": 0.5376,
+      "proposal_recall": 0.65,
+      "sec_per_image": 0.13,
+      "images": 600
+    },
+    "5": {
+      "mAP_frame": 0.4255,
+      "mAP_brand": 0.5021,
+      "R@1_true_boxes": 0.88,
+      "precision": 0.3375,
+      "recall": 0.5418,
+      "proposal_recall": 0.65,
+      "sec_per_image": 0.13,
+      "images": 600
+    }
+  },
+  "note": "k — число визуальных эталонов на бренд; k=0 — только текст. mAP@0,5 на уровне брендов. by_k — сценарий new (совместимость), scenarios — оба сценария.",
+  "scenarios": {
+    "new": {
+      "0": {
+        "mAP_frame": 0.3068,
+        "mAP_brand": 0.4161,
+        "R@1_true_boxes": 0.8166,
+        "precision": 0.1758,
+        "recall": 0.481,
+        "proposal_recall": 0.65,
+        "sec_per_image": 0.13,
+        "images": 600
+      },
+      "1": {
+        "mAP_frame": 0.4167,
+        "mAP_brand": 0.4952,
+        "R@1_true_boxes": 0.8521,
+        "precision": 0.3951,
+        "recall": 0.5317,
+        "proposal_recall": 0.65,
+        "sec_per_image": 0.13,
+        "images": 600
+      },
+      "3": {
+        "mAP_frame": 0.4238,
+        "mAP_brand": 0.5002,
+        "R@1_true_boxes": 0.8732,
+        "precision": 0.3468,
+        "recall": 0.5376,
+        "proposal_recall": 0.65,
+        "sec_per_image": 0.13,
+        "images": 600
+      },
+      "5": {
+        "mAP_frame": 0.4255,
+        "mAP_brand": 0.5021,
+        "R@1_true_boxes": 0.88,
+        "precision": 0.3375,
+        "recall": 0.5418,
+        "proposal_recall": 0.65,
+        "sec_per_image": 0.13,
+        "images": 600
+      }
+    },
+    "known": {
+      "0": {
+        "mAP_frame": 0.5137,
+        "mAP_brand": 0.6727,
+        "R@1_true_boxes": 0.8546,
+        "precision": 0.2314,
+        "recall": 0.6272,
+        "proposal_recall": 0.765,
+        "sec_per_image": 0.13,
+        "images": 600
+      },
+      "1": {
+        "mAP_frame": 0.5974,
+        "mAP_brand": 0.7122,
+        "R@1_true_boxes": 0.9239,
+        "precision": 0.4651,
+        "recall": 0.6864,
+        "proposal_recall": 0.765,
+        "sec_per_image": 0.13,
+        "images": 600
+      },
+      "3": {
+        "mAP_frame": 0.5981,
+        "mAP_brand": 0.7129,
+        "R@1_true_boxes": 0.9265,
+        "precision": 0.4543,
+        "recall": 0.6889,
+        "proposal_recall": 0.765,
+        "sec_per_image": 0.13,
+        "images": 600
+      },
+      "5": {
+        "mAP_frame": 0.5984,
+        "mAP_brand": 0.7133,
+        "R@1_true_boxes": 0.9265,
+        "precision": 0.4515,
+        "recall": 0.6889,
+        "proposal_recall": 0.765,
+        "sec_per_image": 0.13,
+        "images": 600
+      }
+    }
+  }
+}

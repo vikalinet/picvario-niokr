@@ -1,0 +1,128 @@
+{
+  "created": "2026-11-18T17:52:10+00:00",
+  "domain": "logos",
+  "pairs": {
+    "flickr47|logodet3k": {
+      "common_brands": [],
+      "common_brand_count": 0,
+      "common_frames": 0,
+      "frames_a": 1402,
+      "frames_b": 1000
+    },
+    "flickr47|osld": {
+      "common_brands": [
+        "adidas",
+        "aldi",
+        "apple",
+        "bmw",
+        "dhl",
+        "esso",
+        "fedex",
+        "ferrari",
+        "ford",
+        "fosters",
+        "google",
+        "hp",
+        "milka",
+        "nvidia",
+        "pepsi",
+        "shell",
+        "starbucks",
+        "texaco",
+        "ups"
+      ],
+      "common_brand_count": 19,
+      "common_frames": 0,
+      "frames_a": 1402,
+      "frames_b": 2433
+    },
+    "flickr47|qmul_p": {
+      "common_brands": [
+        "adidas",
+        "aldi",
+        "apple",
+        "becks",
+        "bmw",
+        "carlsberg",
+        "chimay",
+        "cocacola",
+        "corona",
+        "dhl",
+        "erdinger",
+        "esso",
+        "fedex",
+        "ferrari",
+        "ford",
+        "fosters",
+        "google",
+        "guinness",
+        "heineken",
+        "hp",
+        "milka",
+        "nvidia",
+        "paulaner",
+        "pepsi",
+        "rittersport",
+        "shell",
+        "singha",
+        "starbucks",
+        "stellaartois",
+        "texaco",
+        "tsingtao",
+        "ups"
+      ],
+      "common_brand_count": 32,
+      "common_frames": 0,
+      "frames_a": 1402,
+      "frames_b": 600
+    },
+    "logodet3k|osld": {
+      "common_brands": [
+        "barbie"
+      ],
+      "common_brand_count": 1,
+      "common_frames": 0,
+      "frames_a": 1000,
+      "frames_b": 2433
+    },
+    "logodet3k|qmul_p": {
+      "common_brands": [],
+      "common_brand_count": 0,
+      "common_frames": 0,
+      "frames_a": 1000,
+      "frames_b": 600
+    },
+    "osld|qmul_p": {
+      "common_brands": [
+        "adidas",
+        "aldi",
+        "apple",
+        "bmw",
+        "canon",
+        "dhl",
+        "esso",
+        "fedex",
+        "ferrari",
+        "ford",
+        "fosters",
+        "google",
+        "hp",
+        "intel",
+        "milka",
+        "nike",
+        "nvidia",
+        "pepsi",
+        "puma",
+        "shell",
+        "starbucks",
+        "texaco",
+        "ups",
+        "volkswagen"
+      ],
+      "common_brand_count": 24,
+      "common_frames": 0,
+      "frames_a": 2433,
+      "frames_b": 600
+    }
+  }
+}

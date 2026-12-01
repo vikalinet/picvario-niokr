@@ -1,0 +1,80 @@
+{
+  "experiment": "L14_external_detectors",
+  "domain": "logos",
+  "scenario": "external_detectors",
+  "created_at": "2026-11-20T10:53:10+00:00",
+  "seed": 7,
+  "exemplars": 5,
+  "top_k": 10,
+  "limit": 0,
+  "images": 600,
+  "classes": 56,
+  "scoring": "ранжирование по близости без порогов и правила оценки",
+  "manifest": {
+    "path": "data/raw/qmul_openlogo/subset_manifest.json",
+    "sha256": "70294055f318e971a711524f55ea2cd0c3ada15b67dc579ae307e66e8737bdac"
+  },
+  "by_model": {
+    "det_frcnn_new": {
+      "label": "Faster R-CNN без брендов зачёта (наш контур)",
+      "role": "main",
+      "run_id": "20261120T102631Z_det_frcnn_new",
+      "metrics": {
+        "mAP@0.5 (VOC)": 0.4198,
+        "precision": 0.2101,
+        "recall": 0.4975,
+        "FPR (1 - precision)": 0.7899,
+        "proposal_recall@0.5": 0.6395,
+        "classification_accuracy_on_hits": 0.8436,
+        "recognition_on_true_boxes": 0.7714,
+        "sec_per_image": 0.1
+      },
+      "metrics_brands": {
+        "mAP@0.5 (VOC)": 0.4856,
+        "brands": 47,
+        "variants": 62
+      }
+    },
+    "det_grounding_dino": {
+      "label": "Grounding DINO tiny (сторонний)",
+      "role": "candidate",
+      "run_id": "20261120T102631Z_det_grounding_dino",
+      "metrics": {
+        "mAP@0.5 (VOC)": 0.3837,
+        "precision": 0.2915,
+        "recall": 0.4193,
+        "FPR (1 - precision)": 0.7085,
+        "proposal_recall@0.5": 0.5647,
+        "classification_accuracy_on_hits": 0.9077,
+        "recognition_on_true_boxes": 0.7714,
+        "sec_per_image": 0.24
+      },
+      "metrics_brands": {
+        "mAP@0.5 (VOC)": 0.4312,
+        "brands": 47,
+        "variants": 62
+      }
+    },
+    "det_yolo_world": {
+      "label": "YOLO-World v2 (сторонний)",
+      "role": "candidate",
+      "run_id": "20261120T102631Z_det_yolo_world",
+      "metrics": {
+        "mAP@0.5 (VOC)": 0.1437,
+        "precision": 0.2969,
+        "recall": 0.1689,
+        "FPR (1 - precision)": 0.7031,
+        "proposal_recall@0.5": 0.1849,
+        "classification_accuracy_on_hits": 0.9364,
+        "recognition_on_true_boxes": 0.7714,
+        "sec_per_image": 0.04
+      },
+      "metrics_brands": {
+        "mAP@0.5 (VOC)": 0.1814,
+        "brands": 47,
+        "variants": 62
+      }
+    }
+  },
+  "note": "Сравнение моделей при прочих равных: один манифест, одни эталоны, один сид. Пороги не применяются, потому что они подбираются под конкретный кодировщик."
+}

@@ -1,0 +1,215 @@
+{
+  "_description": "Запросы для L15. visual — описание внешнего вида без названия бренда; name — только название как верхняя граница текстового поиска. Запросы написаны независимо от data/brand_descriptions.json: совпадение формулировок проверяется скриптом и фиксируется в сводке.",
+  "queries": [
+    {
+      "id": "v_adidas",
+      "brand": "adidas",
+      "type": "visual",
+      "text": "three parallel diagonal stripes on a shirt or shoe"
+    },
+    {
+      "id": "v_apple",
+      "brand": "apple",
+      "type": "visual",
+      "text": "a bitten fruit silhouette with a small leaf on top"
+    },
+    {
+      "id": "v_bmw",
+      "brand": "bmw",
+      "type": "visual",
+      "text": "a car front grille with a small round emblem in the centre"
+    },
+    {
+      "id": "v_cocacola",
+      "brand": "cocacola",
+      "type": "visual",
+      "text": "white flowing script on a red can or bottle"
+    },
+    {
+      "id": "v_pepsi",
+      "brand": "pepsi",
+      "type": "visual",
+      "text": "a red, white and blue circle with a wavy band"
+    },
+    {
+      "id": "v_mcdonalds",
+      "brand": "mcdonalds",
+      "type": "visual",
+      "text": "two golden arches forming a large letter M"
+    },
+    {
+      "id": "v_starbucks",
+      "brand": "starbucks",
+      "type": "visual",
+      "text": "a green circle with a crowned woman with long hair"
+    },
+    {
+      "id": "v_shell",
+      "brand": "shell",
+      "type": "visual",
+      "text": "a petrol station sign shaped like a sea shell"
+    },
+    {
+      "id": "v_dhl",
+      "brand": "dhl",
+      "type": "visual",
+      "text": "a yellow delivery van with large red lettering"
+    },
+    {
+      "id": "v_fedex",
+      "brand": "fedex",
+      "type": "visual",
+      "text": "purple and orange letters with a hidden arrow between them"
+    },
+    {
+      "id": "v_ups",
+      "brand": "ups",
+      "type": "visual",
+      "text": "a brown delivery van with a shield-shaped badge"
+    },
+    {
+      "id": "v_ferrari",
+      "brand": "ferrari",
+      "type": "visual",
+      "text": "a red racing car with a small yellow badge on the side"
+    },
+    {
+      "id": "v_lacoste",
+      "brand": "lacoste",
+      "type": "visual",
+      "text": "a small green crocodile on a shirt"
+    },
+    {
+      "id": "v_chanel",
+      "brand": "chanel",
+      "type": "visual",
+      "text": "a black and white fashion label with interlocking curved letters"
+    },
+    {
+      "id": "v_guinness",
+      "brand": "guinness",
+      "type": "visual",
+      "text": "a glass of dark beer with a thick white head and a harp"
+    },
+    {
+      "id": "v_heineken",
+      "brand": "heineken",
+      "type": "visual",
+      "text": "a green bottle with a red star"
+    },
+    {
+      "id": "v_corona",
+      "brand": "corona",
+      "type": "visual",
+      "text": "a clear bottle with a crown and a lime wedge"
+    },
+    {
+      "id": "v_stellaartois",
+      "brand": "stellaartois",
+      "type": "visual",
+      "text": "a red horn emblem above white letters on a beer glass"
+    },
+    {
+      "id": "v_paulaner",
+      "brand": "paulaner",
+      "type": "visual",
+      "text": "a monk's face inside a circle on a beer label"
+    },
+    {
+      "id": "v_milka",
+      "brand": "milka",
+      "type": "visual",
+      "text": "a purple wrapper with a lilac cow"
+    },
+    {
+      "id": "v_rittersport",
+      "brand": "rittersport",
+      "type": "visual",
+      "text": "a square chocolate bar wrapper with a blue and white design"
+    },
+    {
+      "id": "v_aldi",
+      "brand": "aldi",
+      "type": "visual",
+      "text": "a discount grocery store facade with a square blue sign"
+    },
+    {
+      "id": "v_texaco",
+      "brand": "texaco",
+      "type": "visual",
+      "text": "a red star with a green letter T"
+    },
+    {
+      "id": "v_kia",
+      "brand": "kia",
+      "type": "visual",
+      "text": "red oval letters on a car grille"
+    },
+    {
+      "id": "v_hyundai",
+      "brand": "hyundai",
+      "type": "visual",
+      "text": "a car grille with a slanted oval badge"
+    },
+    {
+      "id": "v_colgate",
+      "brand": "colgate",
+      "type": "visual",
+      "text": "a red and white toothpaste box with bold lettering"
+    },
+    {
+      "id": "v_fosters",
+      "brand": "fosters",
+      "type": "visual",
+      "text": "a blue and white beer can with large lettering"
+    },
+    {
+      "id": "n_cocacola",
+      "brand": "cocacola",
+      "type": "name",
+      "text": "cocacola"
+    },
+    {
+      "id": "n_bmw",
+      "brand": "bmw",
+      "type": "name",
+      "text": "bmw"
+    },
+    {
+      "id": "n_starbucks",
+      "brand": "starbucks",
+      "type": "name",
+      "text": "starbucks"
+    },
+    {
+      "id": "n_adidas",
+      "brand": "adidas",
+      "type": "name",
+      "text": "adidas"
+    },
+    {
+      "id": "n_shell",
+      "brand": "shell",
+      "type": "name",
+      "text": "shell"
+    },
+    {
+      "id": "n_ferrari",
+      "brand": "ferrari",
+      "type": "name",
+      "text": "ferrari"
+    },
+    {
+      "id": "n_pepsi",
+      "brand": "pepsi",
+      "type": "name",
+      "text": "pepsi"
+    },
+    {
+      "id": "n_dhl",
+      "brand": "dhl",
+      "type": "name",
+      "text": "dhl"
+    }
+  ]
+}

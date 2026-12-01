@@ -1,0 +1,37 @@
+{
+  "id": "F08",
+  "protocol_version": "v1",
+  "domain": "faces",
+  "slug": "video_tracking",
+  "status": "draft",
+  "question": "Даёт ли трекинг лиц в видео устойчивую галерею без ручного отбора кадров",
+  "hypotheses": [
+    "H8: трекер снижает долю дублей в галерее",
+    "H8: Recall@5 на галерее из треков не ниже, чем на галерее из ручных кадров"
+  ],
+  "estimand": "Recall@5 по людям, чьи треки собраны из видео",
+  "unit_of_analysis": "человек, затем трек",
+  "datasets": [
+    "customer_video"
+  ],
+  "models": [
+    "M1+DET0+A0+C0 + трекер"
+  ],
+  "metrics": [
+    "Recall@5",
+    "sec_per_image"
+  ],
+  "seeds": [
+    7
+  ],
+  "statistics": {
+    "bootstrap_samples": 10000,
+    "ci": 0.95,
+    "cluster": "человек"
+  },
+  "outputs": [
+    "summary.json",
+    "figures/"
+  ],
+  "notes": "Блокер: видео-данных нет. Спека фиксирует постановку, прогон откладывается до появления данных заказчика."
+}

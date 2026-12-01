@@ -1,0 +1,58 @@
+{
+  "run_id": "20261123T205943Z_seed8_det_new",
+  "experiment": "L01_known_vs_new",
+  "experiment_id": "L01",
+  "domain": "logos",
+  "started_at": "2026-11-23T21:16:31+00:00",
+  "note": "детектор: кадры без брендов зачёта",
+  "command": [
+    "python",
+    "scripts/finetune_detector.py",
+    "--samples",
+    "work/L01_known_vs_new/seed8/samples.json",
+    "--images",
+    "data/raw/qmul_openlogo/JPEGImages",
+    "--epochs",
+    "3",
+    "--max-images",
+    "4000",
+    "--seed",
+    "8",
+    "--exclude-test-brands",
+    "--manifest",
+    "work/L01_known_vs_new/seed8/subset_manifest.json",
+    "--output",
+    "work/L01_known_vs_new/seed8/detector_new.pt"
+  ],
+  "cwd": "/root/picvario-niokr",
+  "experiment_sha256": "e0f14d95cca4e2dc802ea54e618acf524e390d7e722078db685d8d6672a7b47a",
+  "git": {
+    "git_commit": null,
+    "git_dirty": null,
+    "git_branch": null
+  },
+  "env": {
+    "python": "3.12.3",
+    "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cuda_visible_devices": null,
+    "torch": "2.14.0+cu130",
+    "transformers": "5.17.0",
+    "numpy": "2.5.3",
+    "PIL": "12.3.0",
+    "torch_cuda": "13.0",
+    "gpu": "NVIDIA A10"
+  },
+  "weights": [
+    {
+      "path": "work/L01_known_vs_new/seed8/detector_new.pt",
+      "sha256": null,
+      "bytes": null
+    }
+  ],
+  "status": "done",
+  "finished_at": "2026-11-23T21:32:14+00:00",
+  "exit_code": 0,
+  "artifacts": [],
+  "log_sha256": "113296edeac99c737000f57cdf674355ca60aade13749946c1727f39188d8061"
+}

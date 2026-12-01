@@ -1,0 +1,111 @@
+{
+  "experiment_id": "F01",
+  "embeddings": "emb_buffalo_s.npz",
+  "images": 20000,
+  "people": 800,
+  "subgroups_present": [
+    "asian_females",
+    "asian_males",
+    "black_females",
+    "black_males",
+    "indian_females",
+    "indian_males",
+    "white_females",
+    "white_males"
+  ],
+  "pairs_used": 923898,
+  "pairs_skipped": 0,
+  "verification": {
+    "TAR@FAR": 0.8438,
+    "FAR": 0.001,
+    "threshold": 0.285476,
+    "genuine_pairs": 242519,
+    "impostor_pairs": 681379,
+    "per_fold": [
+      {
+        "fold": 1,
+        "tar": 0.8429
+      },
+      {
+        "fold": 2,
+        "tar": 0.8542
+      },
+      {
+        "fold": 3,
+        "tar": 0.841
+      },
+      {
+        "fold": 4,
+        "tar": 0.8518
+      },
+      {
+        "fold": 5,
+        "tar": 0.8293
+      }
+    ],
+    "per_subgroup": {
+      "asian_females": 0.7396,
+      "asian_males": 0.802,
+      "black_females": 0.858,
+      "black_males": 0.8278,
+      "indian_females": 0.8613,
+      "indian_males": 0.8702,
+      "white_females": 0.8721,
+      "white_males": 0.9197
+    },
+    "subgroup_gap_pp": 18.01,
+    "folds_used": 5,
+    "bootstrap": {
+      "cluster": "человек",
+      "samples": 10000,
+      "people": 800,
+      "threshold": 0.2854758384939765,
+      "note": "порог зафиксирован по полной выборке; интервал — по составу людей",
+      "TAR": {
+        "mean": 0.8439,
+        "ci_low": 0.8327,
+        "ci_high": 0.8549
+      },
+      "subgroup_gap_pp": {
+        "mean": 17.9701,
+        "ci_low": 13.6005,
+        "ci_high": 22.5851
+      }
+    }
+  },
+  "identification": {
+    "k=1": {
+      "Recall@1": 0.8604,
+      "Recall@5": 0.9046,
+      "gallery": 800,
+      "queries": 19200,
+      "people": 800
+    },
+    "k=3": {
+      "Recall@1": 0.937,
+      "Recall@5": 0.9557,
+      "gallery": 2400,
+      "queries": 17600,
+      "people": 800
+    },
+    "k=5": {
+      "Recall@1": 0.9468,
+      "Recall@5": 0.9613,
+      "gallery": 4000,
+      "queries": 16000,
+      "people": 800
+    }
+  },
+  "TAR@FAR=1e-3": 0.8438,
+  "subgroup_gap_pp": 18.01,
+  "TAR@FAR=1e-3_ci_low": 0.8327,
+  "TAR@FAR=1e-3_ci_high": 0.8549,
+  "subgroup_gap_pp_ci_low": 13.6005,
+  "subgroup_gap_pp_ci_high": 22.5851,
+  "Recall@1 (k=1)": 0.8604,
+  "Recall@5 (k=1)": 0.9046,
+  "Recall@1 (k=3)": 0.937,
+  "Recall@5 (k=3)": 0.9557,
+  "Recall@1 (k=5)": 0.9468,
+  "Recall@5 (k=5)": 0.9613
+}

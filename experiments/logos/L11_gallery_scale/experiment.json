@@ -1,0 +1,64 @@
+{
+  "id": "L11",
+  "protocol_version": "v1",
+  "domain": "logos",
+  "slug": "gallery_scale",
+  "status": "done",
+  "question": "Как деградирует распознавание при росте галереи unseen-классов с десятков до тысяч брендов",
+  "hypotheses": [
+    "<H1: направление и критерий>"
+  ],
+  "estimand": "<что именно оцениваем, на какой выборке, при какой регистрации>",
+  "unit_of_analysis": "<кадр | человек | бренд>",
+  "datasets": [
+    "osld",
+    "qmul_p"
+  ],
+  "pipeline": {
+    "detector": "<D0…D4 | DET0…DET1>",
+    "encoder": "<E0…E4 | M0…M4>",
+    "text": "<T0…T3 | null>",
+    "scoring": "<S0|S1>",
+    "calibration": "<C0…C2 | null>",
+    "synthetic": "<SY0…SY2 | null>",
+    "max_area_fraction": 0.6
+  },
+  "exemplars": [
+    1,
+    3,
+    5
+  ],
+  "shots": [
+    1,
+    3,
+    5
+  ],
+  "gallery_sizes": [
+    47,
+    500,
+    2000,
+    12140
+  ],
+  "k_values": [],
+  "subgroups": [],
+  "seeds": [
+    7
+  ],
+  "metrics": [
+    "mAP@0.5 (VOC)",
+    "precision",
+    "FPPI",
+    "sec_per_image"
+  ],
+  "statistics": {
+    "bootstrap_samples": 10000,
+    "ci": 0.95,
+    "cluster": "кадр"
+  },
+  "outputs": [
+    "summary.json",
+    "figures/"
+  ],
+  "notes": "Галерея — канонические логотипы OSLD (logo-images/, 12 140 классов). Точка 47 = галерея QMUL, остальные — подвыборки unseen-классов OSLD одним сидом. Оценка на qmul_p, чтобы менять только размер галереи, а не распределение запросов: иначе сдвиг домена (товарные фото OSLD против сцен QMUL) смешается с эффектом масштаба. Пороги — с dev qmul_p, тест не открывается до frozen. Открытость множества манифеста подтверждена: test ∩ train = 0 брендов.",
+  "models": []
+}

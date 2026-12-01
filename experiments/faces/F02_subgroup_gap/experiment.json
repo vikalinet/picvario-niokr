@@ -1,0 +1,50 @@
+{
+  "id": "F02",
+  "protocol_version": "v1",
+  "domain": "faces",
+  "slug": "subgroup_gap",
+  "status": "draft",
+  "question": "Какова величина разрыва по подгруппам и совпадает ли она с оценкой по ITA",
+  "hypotheses": [
+    "H2: разрыв max−min по TAR@FAR=1e-3 между восемью подгруппами не меньше 10 п.п. у M0",
+    "H2: разрыв у M1 меньше, чем у M0",
+    "H2: группировка по ITA не воспроизводит разбиение на подгруппы набора"
+  ],
+  "estimand": "TAR@FAR=1e-3 по каждой из 8 подгрупп при общем пороге; разрыв в п.п.",
+  "unit_of_analysis": "человек; подгруппа — метка набора",
+  "datasets": [
+    "bfw"
+  ],
+  "models": [
+    "M0+DET0+A0+C0",
+    "M1+DET0+A0+C0"
+  ],
+  "metrics": [
+    "TAR@FAR=1e-3",
+    "subgroup_gap_pp"
+  ],
+  "seeds": [
+    7,
+    8,
+    9
+  ],
+  "statistics": {
+    "bootstrap_samples": 10000,
+    "ci": 0.95,
+    "cluster": "человек"
+  },
+  "outputs": [
+    "summary.json",
+    "figures/"
+  ],
+  "notes": "ITA — свойство освещения и тона кожи, а не метка группы. Отдельно фиксируется, сколько людей меняют группу при разбиении по ITA.",
+  "code_include": [
+    "src/face_service/__init__.py",
+    "src/face_service/metrics.py",
+    "scripts/measure_faces.py",
+    "scripts/compute_ita.py",
+    "scripts/eval_skin_tone.py",
+    "scripts/bfw_common.py",
+    "config/faces/constants.json"
+  ]
+}

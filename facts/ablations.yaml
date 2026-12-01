@@ -1,0 +1,340 @@
+- id: LOG-ABL-001
+  kind: measurement
+  statement: "mAP@0,5 у SigLIP, обученного со всеми брендами (верхняя граница с утечкой)"
+  value: 0.5505
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L03_encoder_transfer/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, 47 брендов, 5 эталонов, seed 7, детектор detector_new"
+  report_sections: ["4.2"]
+
+- id: LOG-ABL-002
+  kind: measurement
+  statement: "mAP@0,5 у SigLIP, обученного без брендов зачёта (наш кодировщик)"
+  value: 0.4198
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L13_external_encoders/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, 47 брендов, 5 эталонов, seed 7, детектор detector_new"
+  report_sections: ["4.2"]
+
+- id: LOG-ABL-003
+  kind: measurement
+  statement: "mAP@0,5 у MobileCLIP-S1"
+  value: 0.3844
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L18_large_encoders/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, 47 брендов, 5 эталонов, seed 7, детектор detector_new"
+  report_sections: ["4.2"]
+
+- id: LOG-ABL-004
+  kind: measurement
+  statement: "mAP@0,5 у SigLIP base без дообучения"
+  value: 0.3658
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L03_encoder_transfer/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, 47 брендов, 5 эталонов, seed 7, детектор detector_new"
+  report_sections: ["4.2"]
+
+- id: LOG-ABL-005
+  kind: measurement
+  statement: "mAP@0,5 у SigLIP2 base"
+  value: 0.3613
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L13_external_encoders/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, 47 брендов, 5 эталонов, seed 7, детектор detector_new"
+  report_sections: ["4.2"]
+
+- id: LOG-ABL-006
+  kind: measurement
+  statement: "mAP@0,5 у SigLIP2 so400m"
+  value: 0.3388
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L18_large_encoders/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, 47 брендов, 5 эталонов, seed 7, детектор detector_new"
+  report_sections: ["4.2"]
+
+- id: LOG-ABL-007
+  kind: measurement
+  statement: "mAP@0,5 у CLIP ViT-L/14"
+  value: 0.3205
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L18_large_encoders/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, 47 брендов, 5 эталонов, seed 7, детектор detector_new"
+  report_sections: ["4.2"]
+
+- id: LOG-ABL-008
+  kind: measurement
+  statement: "mAP@0,5 у CLIP ViT-B/32"
+  value: 0.2528
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L03_encoder_transfer/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, 47 брендов, 5 эталонов, seed 7, детектор detector_new"
+  report_sections: ["4.2"]
+
+- id: LOG-ABL-009
+  kind: measurement
+  statement: "mAP@0,5 у DINOv2 base"
+  value: 0.2105
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L13_external_encoders/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, 47 брендов, 5 эталонов, seed 7, детектор detector_new"
+  report_sections: ["4.2"]
+
+- id: LOG-ABL-010
+  kind: measurement
+  statement: "mAP@0,5 у Faster R-CNN, обученного со всеми брендами (верхняя граница с утечкой)"
+  value: 0.4741
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L05_detector_vs_encoder/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, 47 брендов, 5 эталонов, seed 7, кодировщик SigLIP"
+  report_sections: ["4.2"]
+
+- id: LOG-ABL-011
+  kind: measurement
+  statement: "mAP@0,5 у Faster R-CNN, обученного без брендов зачёта (наш детектор)"
+  value: 0.4198
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L05_detector_vs_encoder/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, 47 брендов, 5 эталонов, seed 7, кодировщик SigLIP"
+  report_sections: ["4.2"]
+
+- id: LOG-ABL-012
+  kind: measurement
+  statement: "mAP@0,5 у OWLv2 по вариантам"
+  value_ref: "summary:L05.by_model.det_owlv2.metrics.mAP@0.5 (VOC)"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L05_detector_vs_encoder/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, 47 брендов, 5 эталонов, seed 7, кодировщик SigLIP"
+  report_sections: ["4.2"]
+
+- id: LOG-ABL-013
+  kind: measurement
+  statement: "mAP@0,5 у OWL-ViT по вариантам"
+  value_ref: "summary:L05.by_model.det_owlvit.metrics.mAP@0.5 (VOC)"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L05_detector_vs_encoder/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, 47 брендов, 5 эталонов, seed 7, кодировщик SigLIP"
+  report_sections: ["4.2"]
+
+- id: LOG-ABL-014
+  kind: measurement
+  statement: "mAP@0,5 у Grounding DINO tiny по вариантам"
+  value_ref: "summary:L14.by_model.det_grounding_dino.metrics.mAP@0.5 (VOC)"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L14_external_detectors/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, 47 брендов, 5 эталонов, seed 7, кодировщик SigLIP"
+  report_sections: ["4.2"]
+
+- id: LOG-ABL-015
+  kind: measurement
+  statement: "mAP@0,5 у YOLO-World v2 по вариантам"
+  value_ref: "summary:L14.by_model.det_yolo_world.metrics.mAP@0.5 (VOC)"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L14_external_detectors/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, 47 брендов, 5 эталонов, seed 7, кодировщик SigLIP"
+  report_sections: ["4.2"]
+
+- id: LOG-ABL-016
+  kind: measurement
+  statement: "mAP@0,5 у Faster R-CNN, обученного только на COCO"
+  value: 0.0751
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L05_detector_vs_encoder/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, 47 брендов, 5 эталонов, seed 7, кодировщик SigLIP"
+  report_sections: ["4.2"]
+
+- id: LOG-ABL-017
+  kind: measurement
+  statement: "mAP@0,5 без текстового канала"
+  value: 0.4198
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L04_text_signal/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, 47 брендов, 5 эталонов, seed 7"
+  report_sections: ["4.2"]
+
+- id: LOG-ABL-018
+  kind: measurement
+  statement: "mAP@0,5 с названием бренда как текстовым каналом"
+  value: 0.4208
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L04_text_signal/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, 47 брендов, 5 эталонов, seed 7"
+  report_sections: ["4.2"]
+
+- id: LOG-ABL-019
+  kind: measurement
+  statement: "mAP@0,5 с описанием внешнего вида как текстовым каналом"
+  value: 0.4217
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L04_text_signal/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, 47 брендов, 5 эталонов, seed 7"
+  report_sections: ["4.2"]
+
+- id: LOG-ABL-020
+  kind: measurement
+  statement: "mAP@0,5 с названием и описанием вместе"
+  value: 0.4212
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L04_text_signal/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, 47 брендов, 5 эталонов, seed 7"
+  report_sections: ["4.2"]
+
+- id: LOG-ABL-021
+  kind: measurement
+  statement: "mAP@0,5 при поиске только по тексту без визуальных эталонов"
+  value: 0.2772
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L04_text_signal/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, 47 брендов, 5 эталонов, seed 7"
+  report_sections: ["4.2"]
+
+- id: LOG-ABL-022
+  kind: measurement
+  statement: "mAP@0,5 у OWLv2 на синтетике ЮАР, уровень вариантов"
+  value: 0.6088
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L16_za_detector_matrix/summary.json"
+  status: confirmed
+  scope: "za_synth, 517 кадров, 130 брендов, один эталон, seed 7"
+  report_sections: ["4.2"]
+
+- id: LOG-ABL-023
+  kind: measurement
+  statement: "mAP@0,5 у Faster R-CNN со всеми брендами на синтетике ЮАР"
+  value: 0.517
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L16_za_detector_matrix/summary.json"
+  status: confirmed
+  scope: "za_synth, 517 кадров, 130 брендов, один эталон, seed 7"
+  report_sections: ["4.2"]
+
+- id: LOG-ABL-024
+  kind: measurement
+  statement: "mAP@0,5 у Faster R-CNN без брендов зачёта на синтетике ЮАР"
+  value: 0.5414
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L16_za_detector_matrix/summary.json"
+  status: confirmed
+  scope: "za_synth, 517 кадров, 130 брендов, один эталон, seed 7"
+  report_sections: ["4.2"]
+
+- id: LOG-ABL-025
+  kind: measurement
+  statement: "mAP@0,5 у Grounding DINO на синтетике ЮАР по вариантам"
+  value_ref: "summary:L16.by_model.za_grounding_dino.metrics.mAP@0.5 (VOC)"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L16_za_detector_matrix/summary.json"
+  status: confirmed
+  scope: "za_synth, 517 кадров, 130 брендов, один эталон, seed 7"
+  report_sections: ["4.2"]
+
+- id: LOG-ABL-026
+  kind: measurement
+  statement: "mAP@0,5 у YOLO-World на синтетике ЮАР по вариантам"
+  value_ref: "summary:L16.by_model.za_yolo_world.metrics.mAP@0.5 (VOC)"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L16_za_detector_matrix/summary.json"
+  status: confirmed
+  scope: "za_synth, 517 кадров, 130 брендов, один эталон, seed 7"
+  report_sections: ["4.2"]
+
+- id: LOG-ABL-027
+  kind: measurement
+  statement: "mAP@0,5 у OWLv2 на африканских брендах LogoDet"
+  value: 0.6929
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L17_africa_logodet_detectors/summary.json"
+  status: confirmed
+  scope: "LogoDet-3K, 348 кадров, 14 африканских брендов, три эталона, seed 7"
+  report_sections: ["4.2"]
+
+- id: LOG-ABL-028
+  kind: measurement
+  statement: "mAP@0,5 у Faster R-CNN со всеми брендами на африканских брендах LogoDet"
+  value: 0.7326
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L17_africa_logodet_detectors/summary.json"
+  status: confirmed
+  scope: "LogoDet-3K, 348 кадров, 14 африканских брендов, три эталона, seed 7"
+  report_sections: ["4.2"]
+
+- id: LOG-ABL-029
+  kind: measurement
+  statement: "mAP@0,5 у Faster R-CNN без брендов зачёта на африканских брендах LogoDet"
+  value: 0.6644
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L17_africa_logodet_detectors/summary.json"
+  status: confirmed
+  scope: "LogoDet-3K, 348 кадров, 14 африканских брендов, три эталона, seed 7"
+  report_sections: ["4.2"]
+
+- id: LOG-ABL-030
+  kind: measurement
+  statement: "mAP@0,5 у Grounding DINO на африканских брендах LogoDet"
+  value: 0.6643
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L17_africa_logodet_detectors/summary.json"
+  status: confirmed
+  scope: "LogoDet-3K, 348 кадров, 14 африканских брендов, три эталона, seed 7"
+  report_sections: ["4.2"]
+
+- id: LOG-ABL-031
+  kind: measurement
+  statement: "mAP@0,5 у YOLO-World на африканских брендах LogoDet"
+  value: 0.1136
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L17_africa_logodet_detectors/summary.json"
+  status: confirmed
+  scope: "LogoDet-3K, 348 кадров, 14 африканских брендов, три эталона, seed 7"
+  report_sections: ["4.2"]

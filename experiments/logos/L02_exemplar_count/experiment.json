@@ -1,0 +1,63 @@
+{
+  "id": "L02",
+  "protocol_version": "v1",
+  "domain": "logos",
+  "slug": "exemplar_count",
+  "status": "done",
+  "question": "Каково качество zero-shot (только текст) и как оно растёт с числом реальных эталонов 1-5",
+  "hypotheses": [
+    "<H1: направление и критерий>"
+  ],
+  "estimand": "<что именно оцениваем, на какой выборке, при какой регистрации>",
+  "unit_of_analysis": "<кадр | человек | бренд>",
+  "datasets": [
+    "qmul_p_new"
+  ],
+  "pipeline": {
+    "detector": "<D0…D4 | DET0…DET1>",
+    "encoder": "<E0…E4 | M0…M4>",
+    "text": "<T0…T3 | null>",
+    "scoring": "<S0|S1>",
+    "calibration": "<C0…C2 | null>",
+    "synthetic": "<SY0…SY2 | null>",
+    "max_area_fraction": 0.6
+  },
+  "exemplars": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "shots": [
+    1,
+    3,
+    5
+  ],
+  "gallery_sizes": [],
+  "k_values": [],
+  "subgroups": [],
+  "seeds": [
+    7,
+    8,
+    9
+  ],
+  "metrics": [
+    "mAP@0.5 (VOC)",
+    "Recall@1 (GT)"
+  ],
+  "statistics": {
+    "bootstrap_samples": 10000,
+    "ci": 0.95,
+    "cluster": "кадр"
+  },
+  "outputs": [
+    "summary.json",
+    "figures/"
+  ],
+  "notes": "few-shot кривая: основной скачок 1→2",
+  "models": [
+    "best_from_L01"
+  ]
+}

@@ -1,0 +1,80 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+venv/
+
+# Фронтенд (Next.js): зависимости и артефакты сборки не коммитятся.
+# out/ — статический экспорт, его отдаёт FastAPI; генерируется `npm run build`.
+node_modules/
+.next/
+frontend/out/
+next-env.d.ts.bak
+
+# Наборы данных — не коммитятся: у каждого своя лицензия, все публичные
+# наборы лицензированы только для некоммерческих исследований
+# (см. docs/PROTOCOL.md §3.4). Качаются скриптами подготовки.
+data/raw/
+data/negatives/
+data/bfw/
+data/rfw/
+
+# Негативы FPR — фото Unsplash/picsum (43 МБ, 500 кадров). В git не входят,
+# лежат локально; PROVENANCE.json с авторами и ссылками остаётся в репозитории.
+data/negatives_fpr/picsum/*.jpg
+
+# Дообученные веса и чекпоинты не распространяются: run.sh воспроизводит их
+# с нуля. Ссылки и хэши фиксируются в weights.json прогона.
+work/
+models/
+
+# Результаты реальных прогонов генерируются run.sh и не коммитятся как код.
+# То, что показывается читателю, фиксируется в figures эксперимента.
+experiments/*/*/results/
+experiments/*/*/results_*.json
+experiments/runs/
+
+# Кэш предсказаний детекторов внутри эксперимента: ускоряет перепрогон,
+# но воспроизводится run.sh заново.
+experiments/*/*/cache/
+
+# Сырые предсказания и пообъектная разметка крупные: их хэш фиксируется в
+# run.json, сами файлы хранятся в релизе артефактов.
+experiments/*/*/runs/*/predictions_*.json
+experiments/*/*/runs/*/predictions_*.jsonl.gz
+experiments/*/*/runs/*/diagnostics_*.json
+experiments/*/*/runs/*/truth_*.json
+
+# Сгенерированные отчётные файлы: источник истины — Markdown.
+docs/report/_generated/
+docs/report/_docx/
+docs/report/_docx_new/
+
+# Отправленные заказчику версии — локальная база для сравнения диффом
+# (scripts/report/save_baseline.py). Не публикуется.
+docs/report/_baseline/
+
+# Локальные заметки ревьюера и рабочие комментарии — не для репозитория.
+docs/report/REVIEW_*.md
+docs/report/**/*review*.md
+docs/report/**/*comments*.md
+docs/report/**/COMMENTS*.md
+
+# Локальный скилл-помощник — не часть поставки.
+.opencode/
+
+# Рабочие TODO-списки ведутся локально, не публикуются.
+TODO_*.md
+
+# Служебное
+_tmp_*
+*.log
+
+# LLM/VLM (этап 2): локальные веса и артефакты пилота не коммитим
+*.gguf
+work/vlm/
+experiments/legacy_logo_detection/
+models/vlm/

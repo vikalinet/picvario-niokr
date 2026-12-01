@@ -1,0 +1,63 @@
+{
+  "id": "L05",
+  "protocol_version": "v1",
+  "domain": "logos",
+  "slug": "detector_vs_encoder",
+  "status": "done",
+  "question": "Где теряется перенос на новые бренды: в первой ступени или во второй",
+  "hypotheses": [
+    "H1: полнота предложений первой ступени на новых брендах ниже, чем на знакомых, сильнее, чем падает точность сопоставления второй ступени",
+    "H1: дообученный Faster R-CNN без брендов зачёта превосходит OWL-ViT и OWLv2 по полноте предложений",
+    "H0: разница между первой и второй ступенью в пределах шума"
+  ],
+  "estimand": "средний AP@0,5 (VOC), полнота предложений@0,5 и Recall@1 по истинным рамкам на 600 кадрах QMUL-P для 47 брендов; кодировщик фиксирован (SigLIP без брендов зачёта)",
+  "unit_of_analysis": "кадр (кластер), иерархически бренд",
+  "datasets": [
+    "qmul_p_new"
+  ],
+  "pipeline": {
+    "detector": "D0 OWL-ViT | D1 OWLv2 | D2 Faster R-CNN без брендов зачёта | D7 Faster R-CNN только COCO",
+    "encoder": "E3ft SigLIP без брендов зачёта",
+    "text": null,
+    "scoring": "S1, без порогов",
+    "calibration": null,
+    "synthetic": null,
+    "max_area_fraction": 0.9
+  },
+  "exemplars": [
+    5
+  ],
+  "shots": [],
+  "gallery_sizes": [],
+  "k_values": [],
+  "subgroups": [],
+  "seeds": [
+    7,
+    8,
+    9
+  ],
+  "metrics": [
+    "mAP@0.5 (VOC)",
+    "proposal recall@0.5",
+    "classification accuracy on hits",
+    "Recall@1 (GT)",
+    "sec_per_image"
+  ],
+  "statistics": {
+    "bootstrap_samples": 10000,
+    "ci": 0.95,
+    "cluster": "кадр"
+  },
+  "outputs": [
+    "summary.json",
+    "matrix.md",
+    "figures/"
+  ],
+  "notes": "Объединение WBF (D3) не включено: в репозитории нет заранее зафиксированной калибровки, а подбирать её на контрольной выборке значило бы подгонять результат. Строка Faster R-CNN со всеми брендами — верхняя граница, а не результат на новых брендах.",
+  "models": [
+    "D0+E3+S0",
+    "D1+E3+S0",
+    "D2+E3+S0",
+    "D7+E3+S0"
+  ]
+}

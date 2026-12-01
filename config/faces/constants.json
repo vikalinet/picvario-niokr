@@ -1,0 +1,157 @@
+{
+  "_description": "Замороженные константы домена «лица». Единственный источник правды для прогонов лиц: код обязан читать эти значения (или совпадать с ними по умолчанию). Проверка соответствия — scripts/research/check_constants.py --domain faces.",
+  "protocol_version": "v1",
+  "domain": "faces",
+  "seeds": {
+    "split": 7,
+    "sampling": 7,
+    "gallery_sample": 7,
+    "bootstrap": 7,
+    "quantization_calibration": 7
+  },
+  "datasets": {
+    "bfw": {
+      "name": "BFW (Balanced Faces in the Wild)",
+      "source": "https://github.com/visionjo/facerec-bias-bfw",
+      "license": "только некоммерческое исследование; в поставку не идёт",
+      "identities": 800,
+      "images": 41836,
+      "pairs": "bfw-datatable.csv, 5 фолдов",
+      "subgroups": [
+        "asian_females",
+        "asian_males",
+        "black_females",
+        "black_males",
+        "indian_females",
+        "indian_males",
+        "white_females",
+        "white_males"
+      ],
+      "report_minimal": true
+    },
+    "rfw": {
+      "name": "RFW (Racial Faces in the Wild)",
+      "source": "http://www.whdeng.cn/RFW/index.html",
+      "license": "только некоммерческое исследование; в поставку не идёт",
+      "races": [
+        "African",
+        "Asian",
+        "Caucasian",
+        "Indian"
+      ],
+      "pairs_per_race": 6000,
+      "report_minimal": true
+    },
+    "customer_gallery": {
+      "name": "галерея заказчика (ЮАР)",
+      "source": "данные заказчика; POPIA — правовое основание не подтверждено",
+      "license": "не подтверждена",
+      "report_minimal": false,
+      "blocked_by": "нет правового основания на обработку биометрии"
+    }
+  },
+  "models": {
+    "packs": {
+      "M0": "buffalo_s — MobileFaceNet (w600k_mbf), WebFace600K",
+      "M1": "buffalo_l — ResNet50 (w600k_r50), WebFace600K",
+      "M2": "antelopev2 — ResNet100 (glintr100), Glint360K",
+      "M3": "int8-квантизация M0/M1 (onnxruntime)",
+      "M4": "FP16-вариант M1",
+      "M5": "ArcFace IR-152 (resnet152), WebFace42M — крупная классическая модель на 42M лиц",
+      "M6": "GhostFaceNFS (MobileNetV3 + GhostBlock), ARL — SOTA для мобильных, проверяем равномерность",
+      "M7": "FaceX-ViT-B (Vision Transformer B), MagFace — трансформерная архитектура, проверяем контекст"
+    },
+    "detectors": {
+      "DET0": "buffalo_l detector (SCRFD), общий для всех прогонов",
+      "DET1": "детектор с порогом под мелкие лица"
+    },
+    "align": {
+      "A0": "5 точек, кроп 112×112 (InsightFace norm_crop)",
+      "A1": "кроп без выравнивания — только как контроль"
+    },
+    "calibration": {
+      "C0": "без калибровки: общий порог на все подгруппы",
+      "C1": "порог на подгруппу по dev-фолдам",
+      "C2": "Fair Score Normalization (кластеры без меток группы)"
+    },
+    "pipelines": {
+      "K0": "каскад: лёгкая M0 отбирает кандидатов, тяжёлая M1 пересчитывает",
+      "P0": "без изменений приватности",
+      "P1": "блюр фона вокруг лица",
+      "T0": "трекер лиц по кадрам видео"
+    },
+    "embeddings": {
+      "emb_buffalo_s": "M0",
+      "emb_buffalo_l": "M1",
+      "emb_antelopev2": "M2",
+      "emb_mbf_int8_pc": "M3",
+      "emb_mbf_int8_pt": "M3",
+      "emb_r50_int8_pc": "M3",
+      "emb_r50_int8_pt": "M3"
+    }
+  },
+  "measurement": {
+    "crop_size": 112,
+    "far_primary": 0.001,
+    "far_secondary": [
+      0.01,
+      0.0001
+    ],
+    "fpir": 0.01,
+    "folds": 5,
+    "gallery_sizes": [
+      1000,
+      10000,
+      100000
+    ],
+    "k_values": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "min_face_side_px": 32,
+    "min_detection_score": 0.5,
+    "quantization_calibration": 256
+  },
+  "gallery": {
+    "shots": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "default_shots": 3,
+    "open_set_share": 0.2,
+    "random_gallery_draws": 100
+  },
+  "metrics": {
+    "primary": "TAR@FAR=1e-3",
+    "secondary": [
+      "Recall@1",
+      "Recall@5",
+      "DIR@FPIR=1%",
+      "subgroup_gap_pp",
+      "sec_per_image"
+    ],
+    "subgroup_gap": "max(TAR) - min(TAR) по подгруппам при общем пороге, п.п.",
+    "reporting": "TAR и разрыв — со знаком и в п.п.; ITA не заменяет подгруппу"
+  },
+  "statistics": {
+    "bootstrap_resamples": 10000,
+    "bootstrap_resamples_final": 50000,
+    "ci": 0.95,
+    "cluster": "человек (identity), а не изображение",
+    "noise_threshold_pp_eval_only": 0.5,
+    "noise_threshold_pp_trained": 1.0,
+    "multiple_comparisons": "Holm-Bonferroni внутри семейства",
+    "mdes_reference": "n=800 человек, 8 подгрупп"
+  },
+  "artifacts": {
+    "freeze": "freeze.json",
+    "results": "runs/<run_id>/",
+    "aggregate": "summary.json"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "run_id": "20261120T091922Z_known",
+  "experiment": "L01_known_vs_new",
+  "experiment_id": "L01",
+  "domain": "logos",
+  "started_at": "2026-11-20T09:19:22+00:00",
+  "note": "L01_known",
+  "command": [
+    "python",
+    "scripts/run_experiment_real.py",
+    "--exemplars",
+    "5",
+    "--detector",
+    "finetuned",
+    "--weights",
+    "models/stage1.pt",
+    "--encoder",
+    "/root/logo_detection/work/siglip_known_itii",
+    "--text-feature",
+    "--rule",
+    "--text-threshold",
+    "0.06",
+    "--min-final-score",
+    "1.3",
+    "--suppress-contained",
+    "--tag",
+    "known_full"
+  ],
+  "cwd": "/root/picvario-niokr",
+  "experiment_sha256": "a6e3409859ca369278e92947f012f7229b887e1cd4da723430bab2948ae23563",
+  "git": {
+    "git_commit": null,
+    "git_dirty": null,
+    "git_branch": null
+  },
+  "env": {
+    "python": "3.12.3",
+    "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cuda_visible_devices": null,
+    "torch": "2.14.0+cu130",
+    "transformers": "5.17.0",
+    "numpy": "2.5.3",
+    "PIL": "12.3.0",
+    "torch_cuda": "13.0",
+    "gpu": "NVIDIA A10"
+  },
+  "weights": [],
+  "status": "done",
+  "finished_at": "2026-11-20T09:22:04+00:00",
+  "exit_code": 0,
+  "artifacts": [
+    {
+      "file": "summary_known_full.json",
+      "bytes": 6504,
+      "sha256": "7cee869c230c92795cfed76a2181a1054b5b27e1dc03601d74ded710e95a7517",
+      "source": "summary_known_full.json"
+    },
+    {
+      "file": "predictions_known_full.json",
+      "bytes": 469470,
+      "sha256": "89b4898ce2c6e0473abd9f6dc298791ef436527684e675bd16366c8c39a0d838",
+      "source": "predictions_known_full.json"
+    },
+    {
+      "file": "diagnostics_known_full.json",
+      "bytes": 541866,
+      "sha256": "996a539a5802ab09e1ab4555c585b76d494a4b3f89e361fcdbd88708018fc9cb",
+      "source": "diagnostics_known_full.json"
+    },
+    {
+      "file": "truth_known_full.json",
+      "bytes": 138683,
+      "sha256": "b697027c0f79afb5d39dd6e2e4f4617ccc07aa84285b655d29ee3b214bcca19a",
+      "source": "truth_known_full.json"
+    }
+  ],
+  "log_sha256": "a8d87142f71cf3cba495b8fa196bd5e0b941be62a3001e9528c7a4fe4bb86dd4"
+}

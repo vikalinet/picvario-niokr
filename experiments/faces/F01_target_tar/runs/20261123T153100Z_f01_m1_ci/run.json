@@ -1,0 +1,54 @@
+{
+  "run_id": "20261123T153100Z_f01_m1_ci",
+  "experiment": "F01_target_tar",
+  "experiment_id": "F01",
+  "domain": "faces",
+  "started_at": "2026-11-23T12:24:09+00:00",
+  "note": "F01: CI по людям, M1",
+  "command": [
+    "python",
+    "scripts/measure_faces.py",
+    "--experiment",
+    "experiments/faces/F01_target_tar",
+    "--emb",
+    "work/bfw/emb_buffalo_l.npz",
+    "--pairs",
+    "data/raw/bfw/bfw-datatable.csv",
+    "--bootstrap",
+    "10000",
+    "--seed",
+    "7"
+  ],
+  "cwd": "D:\\luita\\Projects\\picvario-niokr",
+  "experiment_sha256": "4ab676bcdaf614ff9a5922360ba2d27e4a02ef02e59b4edb1cc6d1b2fa063c2f",
+  "git": {
+    "git_commit": "8859f6d1acaa6e3cbde172cdfd5c56e4ba6e64fe",
+    "git_dirty": true,
+    "git_branch": "main"
+  },
+  "env": {
+    "python": "3.13.7",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "cuda_visible_devices": null,
+    "torch": null,
+    "transformers": null,
+    "numpy": "2.3.4",
+    "PIL": "12.0.0",
+    "torch_cuda": null,
+    "gpu": null
+  },
+  "weights": [],
+  "status": "done",
+  "finished_at": "2026-11-23T12:24:31+00:00",
+  "exit_code": 0,
+  "artifacts": [
+    {
+      "file": "summary_f01.json",
+      "bytes": 2535,
+      "sha256": "78ecc095fe2da291499ba0577b6a342e69ee47e60a734e271bbd52858650bd17",
+      "source": "summary_f01.json"
+    }
+  ],
+  "log_sha256": "c1adf025af3a8dac06cfdcfc981869373386f5f4ef7e6b1ba1b4e762c903918a"
+}

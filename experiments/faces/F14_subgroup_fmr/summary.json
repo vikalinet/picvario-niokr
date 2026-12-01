@@ -1,0 +1,759 @@
+{
+  "experiment": "F14_subgroup_fmr",
+  "domain": "faces",
+  "created_at": "2026-11-25T23:44:17+00:00",
+  "protocol": "leave-one-fold-out: порог FAR на четырёх фолдах, TAR и FMR — на отложенном пятом; FMR при фиксированном FNMR — порог подгруппы по её подлинным парам",
+  "far": 0.001,
+  "fnmr_targets": [
+    0.05,
+    0.1,
+    0.2
+  ],
+  "bootstrap": 10000,
+  "seed": 7,
+  "fmr_definition": "FMR — доля ложных совпадений среди импостерных пар, у которых обе стороны из одной подгруппы; fmr_all_pairs — среди всех пар, где участвует группа",
+  "interval_note": "TAR — кластерный bootstrap по людям; FMR — bootstrap по парам, пары внутри подгруппы не независимы, поэтому интервал FMR ориентировочный",
+  "by_model": {
+    "M0": {
+      "overall": {
+        "tar": 0.8438,
+        "fmr": 0.001,
+        "genuine_pairs": 242519,
+        "impostor_pairs": 681379,
+        "thresholds": {
+          "1": 0.285162,
+          "2": 0.284236,
+          "3": 0.285878,
+          "4": 0.287863,
+          "5": 0.284727
+        }
+      },
+      "by_subgroup": {
+        "asian_females": {
+          "tar": 0.7393,
+          "tar_ci_low": 0.6987,
+          "tar_ci_high": 0.7775,
+          "fnmr": 0.2607,
+          "fmr": 0.0028,
+          "fmr_ci_low": 0.0023,
+          "fmr_ci_high": 0.0034,
+          "fmr_all_pairs": 0.0007,
+          "genuine_pairs": 30320,
+          "impostor_pairs": 34460,
+          "impostor_pairs_all": 135828,
+          "people": 100
+        },
+        "asian_males": {
+          "tar": 0.8019,
+          "tar_ci_low": 0.7653,
+          "tar_ci_high": 0.836,
+          "fnmr": 0.1981,
+          "fmr": 0.0021,
+          "fmr_ci_low": 0.0017,
+          "fmr_ci_high": 0.0026,
+          "fmr_all_pairs": 0.0006,
+          "genuine_pairs": 30310,
+          "impostor_pairs": 34493,
+          "impostor_pairs_all": 135967,
+          "people": 100
+        },
+        "black_females": {
+          "tar": 0.8581,
+          "tar_ci_low": 0.8313,
+          "tar_ci_high": 0.8833,
+          "fnmr": 0.1419,
+          "fmr": 0.0021,
+          "fmr_ci_low": 0.0016,
+          "fmr_ci_high": 0.0026,
+          "fmr_all_pairs": 0.0006,
+          "genuine_pairs": 30348,
+          "impostor_pairs": 34492,
+          "impostor_pairs_all": 135563,
+          "people": 100
+        },
+        "black_males": {
+          "tar": 0.8282,
+          "tar_ci_low": 0.7931,
+          "tar_ci_high": 0.8598,
+          "fnmr": 0.1718,
+          "fmr": 0.001,
+          "fmr_ci_low": 0.0006,
+          "fmr_ci_high": 0.0013,
+          "fmr_all_pairs": 0.0003,
+          "genuine_pairs": 30318,
+          "impostor_pairs": 34546,
+          "impostor_pairs_all": 135751,
+          "people": 100
+        },
+        "indian_females": {
+          "tar": 0.8611,
+          "tar_ci_low": 0.8299,
+          "tar_ci_high": 0.8892,
+          "fnmr": 0.1389,
+          "fmr": 0.0076,
+          "fmr_ci_low": 0.0067,
+          "fmr_ci_high": 0.0085,
+          "fmr_all_pairs": 0.002,
+          "genuine_pairs": 30308,
+          "impostor_pairs": 34636,
+          "impostor_pairs_all": 135914,
+          "people": 100
+        },
+        "indian_males": {
+          "tar": 0.8703,
+          "tar_ci_low": 0.8393,
+          "tar_ci_high": 0.8987,
+          "fnmr": 0.1297,
+          "fmr": 0.0022,
+          "fmr_ci_low": 0.0018,
+          "fmr_ci_high": 0.0028,
+          "fmr_all_pairs": 0.0006,
+          "genuine_pairs": 30306,
+          "impostor_pairs": 34489,
+          "impostor_pairs_all": 135848,
+          "people": 100
+        },
+        "white_females": {
+          "tar": 0.872,
+          "tar_ci_low": 0.8515,
+          "tar_ci_high": 0.8918,
+          "fnmr": 0.128,
+          "fmr": 0.0012,
+          "fmr_ci_low": 0.0009,
+          "fmr_ci_high": 0.0016,
+          "fmr_all_pairs": 0.0003,
+          "genuine_pairs": 30313,
+          "impostor_pairs": 34681,
+          "impostor_pairs_all": 135739,
+          "people": 100
+        },
+        "white_males": {
+          "tar": 0.9199,
+          "tar_ci_low": 0.8975,
+          "tar_ci_high": 0.9401,
+          "fnmr": 0.0801,
+          "fmr": 0.0003,
+          "fmr_ci_low": 0.0001,
+          "fmr_ci_high": 0.0004,
+          "fmr_all_pairs": 0.0001,
+          "genuine_pairs": 30296,
+          "impostor_pairs": 34518,
+          "impostor_pairs_all": 135833,
+          "people": 100
+        }
+      },
+      "gap_pp": 18.06,
+      "fmr_gap_pp": 0.73,
+      "fmr_ratio_worst_best": 25.3,
+      "worst_tar": "asian_females",
+      "worst_fmr": "indian_females",
+      "best_tar": "white_males",
+      "best_fmr": "white_males",
+      "fmr_at_fnmr": {
+        "5e-02": {
+          "asian_females": 0.4766,
+          "asian_males": 0.3007,
+          "black_females": 0.0798,
+          "black_males": 0.2307,
+          "indian_females": 0.2486,
+          "indian_males": 0.1453,
+          "white_females": 0.027,
+          "white_males": 0.0021
+        },
+        "1e-01": {
+          "asian_females": 0.1869,
+          "asian_males": 0.0702,
+          "black_females": 0.0101,
+          "black_males": 0.0482,
+          "indian_females": 0.0397,
+          "indian_males": 0.0127,
+          "white_females": 0.0026,
+          "white_males": 0.0001
+        },
+        "2e-01": {
+          "asian_females": 0.0118,
+          "asian_males": 0.0019,
+          "black_females": 0.0006,
+          "black_males": 0.0003,
+          "indian_females": 0.001,
+          "indian_males": 0.0001,
+          "white_females": 0.0002,
+          "white_males": 0.0
+        }
+      },
+      "tests": {
+        "tar_reference": "white_males",
+        "fmr_reference": "white_males",
+        "tar_vs_best": {
+          "asian_females": {
+            "p_raw": 0.0,
+            "p_holm": 0.0,
+            "significant": true
+          },
+          "asian_males": {
+            "p_raw": 0.0,
+            "p_holm": 0.0,
+            "significant": true
+          },
+          "black_females": {
+            "p_raw": 0.0002,
+            "p_holm": 0.0008,
+            "significant": true
+          },
+          "black_males": {
+            "p_raw": 0.0,
+            "p_holm": 0.0,
+            "significant": true
+          },
+          "indian_females": {
+            "p_raw": 0.0008,
+            "p_holm": 0.0024,
+            "significant": true
+          },
+          "indian_males": {
+            "p_raw": 0.0064,
+            "p_holm": 0.0064,
+            "significant": true
+          },
+          "white_females": {
+            "p_raw": 0.0018,
+            "p_holm": 0.0036,
+            "significant": true
+          }
+        },
+        "fmr_vs_best": {
+          "asian_females": {
+            "p_raw": 0.0,
+            "p_holm": 0.0,
+            "significant": true
+          },
+          "asian_males": {
+            "p_raw": 0.0,
+            "p_holm": 0.0,
+            "significant": true
+          },
+          "black_females": {
+            "p_raw": 0.0,
+            "p_holm": 0.0,
+            "significant": true
+          },
+          "black_males": {
+            "p_raw": 0.0,
+            "p_holm": 0.0,
+            "significant": true
+          },
+          "indian_females": {
+            "p_raw": 0.0,
+            "p_holm": 0.0,
+            "significant": true
+          },
+          "indian_males": {
+            "p_raw": 0.0,
+            "p_holm": 0.0,
+            "significant": true
+          },
+          "white_females": {
+            "p_raw": 0.0,
+            "p_holm": 0.0,
+            "significant": true
+          }
+        }
+      },
+      "pairs_skipped": 0
+    },
+    "M1": {
+      "overall": {
+        "tar": 0.8976,
+        "fmr": 0.001,
+        "genuine_pairs": 242519,
+        "impostor_pairs": 681379,
+        "thresholds": {
+          "1": 0.255513,
+          "2": 0.257068,
+          "3": 0.255372,
+          "4": 0.259146,
+          "5": 0.256891
+        }
+      },
+      "by_subgroup": {
+        "asian_females": {
+          "tar": 0.832,
+          "tar_ci_low": 0.7891,
+          "tar_ci_high": 0.8714,
+          "fnmr": 0.168,
+          "fmr": 0.0037,
+          "fmr_ci_low": 0.0031,
+          "fmr_ci_high": 0.0044,
+          "fmr_all_pairs": 0.001,
+          "genuine_pairs": 30320,
+          "impostor_pairs": 34460,
+          "impostor_pairs_all": 135828,
+          "people": 100
+        },
+        "asian_males": {
+          "tar": 0.868,
+          "tar_ci_low": 0.832,
+          "tar_ci_high": 0.8994,
+          "fnmr": 0.132,
+          "fmr": 0.0029,
+          "fmr_ci_low": 0.0023,
+          "fmr_ci_high": 0.0035,
+          "fmr_all_pairs": 0.0008,
+          "genuine_pairs": 30310,
+          "impostor_pairs": 34493,
+          "impostor_pairs_all": 135967,
+          "people": 100
+        },
+        "black_females": {
+          "tar": 0.9163,
+          "tar_ci_low": 0.8918,
+          "tar_ci_high": 0.939,
+          "fnmr": 0.0837,
+          "fmr": 0.0027,
+          "fmr_ci_low": 0.0021,
+          "fmr_ci_high": 0.0032,
+          "fmr_all_pairs": 0.0008,
+          "genuine_pairs": 30348,
+          "impostor_pairs": 34492,
+          "impostor_pairs_all": 135563,
+          "people": 100
+        },
+        "black_males": {
+          "tar": 0.8674,
+          "tar_ci_low": 0.8315,
+          "tar_ci_high": 0.8998,
+          "fnmr": 0.1326,
+          "fmr": 0.001,
+          "fmr_ci_low": 0.0007,
+          "fmr_ci_high": 0.0013,
+          "fmr_all_pairs": 0.0003,
+          "genuine_pairs": 30318,
+          "impostor_pairs": 34546,
+          "impostor_pairs_all": 135751,
+          "people": 100
+        },
+        "indian_females": {
+          "tar": 0.9018,
+          "tar_ci_low": 0.8727,
+          "tar_ci_high": 0.9274,
+          "fnmr": 0.0982,
+          "fmr": 0.0056,
+          "fmr_ci_low": 0.0048,
+          "fmr_ci_high": 0.0064,
+          "fmr_all_pairs": 0.0015,
+          "genuine_pairs": 30308,
+          "impostor_pairs": 34636,
+          "impostor_pairs_all": 135914,
+          "people": 100
+        },
+        "indian_males": {
+          "tar": 0.8981,
+          "tar_ci_low": 0.8678,
+          "tar_ci_high": 0.9254,
+          "fnmr": 0.1019,
+          "fmr": 0.0019,
+          "fmr_ci_low": 0.0014,
+          "fmr_ci_high": 0.0023,
+          "fmr_all_pairs": 0.0005,
+          "genuine_pairs": 30306,
+          "impostor_pairs": 34489,
+          "impostor_pairs_all": 135848,
+          "people": 100
+        },
+        "white_females": {
+          "tar": 0.9402,
+          "tar_ci_low": 0.9243,
+          "tar_ci_high": 0.9544,
+          "fnmr": 0.0598,
+          "fmr": 0.001,
+          "fmr_ci_low": 0.0007,
+          "fmr_ci_high": 0.0014,
+          "fmr_all_pairs": 0.0003,
+          "genuine_pairs": 30313,
+          "impostor_pairs": 34681,
+          "impostor_pairs_all": 135739,
+          "people": 100
+        },
+        "white_males": {
+          "tar": 0.9569,
+          "tar_ci_low": 0.9375,
+          "tar_ci_high": 0.9737,
+          "fnmr": 0.0431,
+          "fmr": 0.0003,
+          "fmr_ci_low": 0.0001,
+          "fmr_ci_high": 0.0004,
+          "fmr_all_pairs": 0.0001,
+          "genuine_pairs": 30296,
+          "impostor_pairs": 34518,
+          "impostor_pairs_all": 135833,
+          "people": 100
+        }
+      },
+      "gap_pp": 12.49,
+      "fmr_gap_pp": 0.53,
+      "fmr_ratio_worst_best": 18.7,
+      "worst_tar": "asian_females",
+      "worst_fmr": "indian_females",
+      "best_tar": "white_males",
+      "best_fmr": "white_males",
+      "fmr_at_fnmr": {
+        "5e-02": {
+          "asian_females": 0.4711,
+          "asian_males": 0.3071,
+          "black_females": 0.064,
+          "black_males": 0.2535,
+          "indian_females": 0.2287,
+          "indian_males": 0.1464,
+          "white_females": 0.0035,
+          "white_males": 0.0001
+        },
+        "1e-01": {
+          "asian_females": 0.1474,
+          "asian_males": 0.0403,
+          "black_females": 0.0006,
+          "black_males": 0.0357,
+          "indian_females": 0.0045,
+          "indian_males": 0.003,
+          "white_females": 0.0,
+          "white_males": 0.0
+        },
+        "2e-01": {
+          "asian_females": 0.0008,
+          "asian_males": 0.0001,
+          "black_females": 0.0,
+          "black_males": 0.0,
+          "indian_females": 0.0,
+          "indian_males": 0.0,
+          "white_females": 0.0,
+          "white_males": 0.0
+        }
+      },
+      "tests": {
+        "tar_reference": "white_males",
+        "fmr_reference": "white_males",
+        "tar_vs_best": {
+          "asian_females": {
+            "p_raw": 0.0,
+            "p_holm": 0.0,
+            "significant": true
+          },
+          "asian_males": {
+            "p_raw": 0.0,
+            "p_holm": 0.0,
+            "significant": true
+          },
+          "black_females": {
+            "p_raw": 0.0072,
+            "p_holm": 0.0144,
+            "significant": true
+          },
+          "black_males": {
+            "p_raw": 0.0,
+            "p_holm": 0.0,
+            "significant": true
+          },
+          "indian_females": {
+            "p_raw": 0.0002,
+            "p_holm": 0.0008,
+            "significant": true
+          },
+          "indian_males": {
+            "p_raw": 0.0006,
+            "p_holm": 0.0018,
+            "significant": true
+          },
+          "white_females": {
+            "p_raw": 0.1726,
+            "p_holm": 0.1726,
+            "significant": false
+          }
+        },
+        "fmr_vs_best": {
+          "asian_females": {
+            "p_raw": 0.0,
+            "p_holm": 0.0,
+            "significant": true
+          },
+          "asian_males": {
+            "p_raw": 0.0,
+            "p_holm": 0.0,
+            "significant": true
+          },
+          "black_females": {
+            "p_raw": 0.0,
+            "p_holm": 0.0,
+            "significant": true
+          },
+          "black_males": {
+            "p_raw": 0.0002,
+            "p_holm": 0.0002,
+            "significant": true
+          },
+          "indian_females": {
+            "p_raw": 0.0,
+            "p_holm": 0.0,
+            "significant": true
+          },
+          "indian_males": {
+            "p_raw": 0.0,
+            "p_holm": 0.0,
+            "significant": true
+          },
+          "white_females": {
+            "p_raw": 0.0,
+            "p_holm": 0.0,
+            "significant": true
+          }
+        }
+      },
+      "pairs_skipped": 0
+    },
+    "M2": {
+      "overall": {
+        "tar": 0.9056,
+        "fmr": 0.001,
+        "genuine_pairs": 242519,
+        "impostor_pairs": 681379,
+        "thresholds": {
+          "1": 0.269876,
+          "2": 0.270711,
+          "3": 0.270958,
+          "4": 0.272387,
+          "5": 0.270711
+        }
+      },
+      "by_subgroup": {
+        "asian_females": {
+          "tar": 0.8493,
+          "tar_ci_low": 0.807,
+          "tar_ci_high": 0.8881,
+          "fnmr": 0.1507,
+          "fmr": 0.0048,
+          "fmr_ci_low": 0.004,
+          "fmr_ci_high": 0.0055,
+          "fmr_all_pairs": 0.0013,
+          "genuine_pairs": 30320,
+          "impostor_pairs": 34460,
+          "impostor_pairs_all": 135828,
+          "people": 100
+        },
+        "asian_males": {
+          "tar": 0.876,
+          "tar_ci_low": 0.8398,
+          "tar_ci_high": 0.9079,
+          "fnmr": 0.124,
+          "fmr": 0.0024,
+          "fmr_ci_low": 0.0019,
+          "fmr_ci_high": 0.0029,
+          "fmr_all_pairs": 0.0006,
+          "genuine_pairs": 30310,
+          "impostor_pairs": 34493,
+          "impostor_pairs_all": 135967,
+          "people": 100
+        },
+        "black_females": {
+          "tar": 0.9293,
+          "tar_ci_low": 0.9053,
+          "tar_ci_high": 0.951,
+          "fnmr": 0.0707,
+          "fmr": 0.0034,
+          "fmr_ci_low": 0.0028,
+          "fmr_ci_high": 0.0041,
+          "fmr_all_pairs": 0.001,
+          "genuine_pairs": 30348,
+          "impostor_pairs": 34492,
+          "impostor_pairs_all": 135563,
+          "people": 100
+        },
+        "black_males": {
+          "tar": 0.8691,
+          "tar_ci_low": 0.8326,
+          "tar_ci_high": 0.9017,
+          "fnmr": 0.1309,
+          "fmr": 0.0008,
+          "fmr_ci_low": 0.0005,
+          "fmr_ci_high": 0.0011,
+          "fmr_all_pairs": 0.0002,
+          "genuine_pairs": 30318,
+          "impostor_pairs": 34546,
+          "impostor_pairs_all": 135751,
+          "people": 100
+        },
+        "indian_females": {
+          "tar": 0.9092,
+          "tar_ci_low": 0.8811,
+          "tar_ci_high": 0.9337,
+          "fnmr": 0.0908,
+          "fmr": 0.0048,
+          "fmr_ci_low": 0.0041,
+          "fmr_ci_high": 0.0055,
+          "fmr_all_pairs": 0.0013,
+          "genuine_pairs": 30308,
+          "impostor_pairs": 34636,
+          "impostor_pairs_all": 135914,
+          "people": 100
+        },
+        "indian_males": {
+          "tar": 0.9014,
+          "tar_ci_low": 0.8713,
+          "tar_ci_high": 0.9287,
+          "fnmr": 0.0986,
+          "fmr": 0.002,
+          "fmr_ci_low": 0.0015,
+          "fmr_ci_high": 0.0025,
+          "fmr_all_pairs": 0.0005,
+          "genuine_pairs": 30306,
+          "impostor_pairs": 34489,
+          "impostor_pairs_all": 135848,
+          "people": 100
+        },
+        "white_females": {
+          "tar": 0.9514,
+          "tar_ci_low": 0.9356,
+          "tar_ci_high": 0.9654,
+          "fnmr": 0.0486,
+          "fmr": 0.001,
+          "fmr_ci_low": 0.0007,
+          "fmr_ci_high": 0.0014,
+          "fmr_all_pairs": 0.0003,
+          "genuine_pairs": 30313,
+          "impostor_pairs": 34681,
+          "impostor_pairs_all": 135739,
+          "people": 100
+        },
+        "white_males": {
+          "tar": 0.9593,
+          "tar_ci_low": 0.9397,
+          "tar_ci_high": 0.9759,
+          "fnmr": 0.0407,
+          "fmr": 0.0002,
+          "fmr_ci_low": 0.0001,
+          "fmr_ci_high": 0.0003,
+          "fmr_all_pairs": 0.0,
+          "genuine_pairs": 30296,
+          "impostor_pairs": 34518,
+          "impostor_pairs_all": 135833,
+          "people": 100
+        }
+      },
+      "gap_pp": 11.0,
+      "fmr_gap_pp": 0.46,
+      "fmr_ratio_worst_best": 24.0,
+      "worst_tar": "asian_females",
+      "worst_fmr": "asian_females",
+      "best_tar": "white_males",
+      "best_fmr": "white_males",
+      "fmr_at_fnmr": {
+        "5e-02": {
+          "asian_females": 0.4363,
+          "asian_males": 0.3054,
+          "black_females": 0.0504,
+          "black_males": 0.2235,
+          "indian_females": 0.2048,
+          "indian_males": 0.1226,
+          "white_females": 0.0005,
+          "white_males": 0.0
+        },
+        "1e-01": {
+          "asian_females": 0.1177,
+          "asian_males": 0.0357,
+          "black_females": 0.0001,
+          "black_males": 0.0342,
+          "indian_females": 0.0007,
+          "indian_males": 0.0014,
+          "white_females": 0.0,
+          "white_males": 0.0
+        },
+        "2e-01": {
+          "asian_females": 0.0,
+          "asian_males": 0.0,
+          "black_females": 0.0,
+          "black_males": 0.0,
+          "indian_females": 0.0,
+          "indian_males": 0.0,
+          "white_females": 0.0,
+          "white_males": 0.0
+        }
+      },
+      "tests": {
+        "tar_reference": "white_males",
+        "fmr_reference": "white_males",
+        "tar_vs_best": {
+          "asian_females": {
+            "p_raw": 0.0,
+            "p_holm": 0.0,
+            "significant": true
+          },
+          "asian_males": {
+            "p_raw": 0.0,
+            "p_holm": 0.0,
+            "significant": true
+          },
+          "black_females": {
+            "p_raw": 0.049,
+            "p_holm": 0.098,
+            "significant": false
+          },
+          "black_males": {
+            "p_raw": 0.0,
+            "p_holm": 0.0,
+            "significant": true
+          },
+          "indian_females": {
+            "p_raw": 0.0012,
+            "p_holm": 0.0036,
+            "significant": true
+          },
+          "indian_males": {
+            "p_raw": 0.0008,
+            "p_holm": 0.0032,
+            "significant": true
+          },
+          "white_females": {
+            "p_raw": 0.503,
+            "p_holm": 0.503,
+            "significant": false
+          }
+        },
+        "fmr_vs_best": {
+          "asian_females": {
+            "p_raw": 0.0,
+            "p_holm": 0.0,
+            "significant": true
+          },
+          "asian_males": {
+            "p_raw": 0.0,
+            "p_holm": 0.0,
+            "significant": true
+          },
+          "black_females": {
+            "p_raw": 0.0,
+            "p_holm": 0.0,
+            "significant": true
+          },
+          "black_males": {
+            "p_raw": 0.0002,
+            "p_holm": 0.0002,
+            "significant": true
+          },
+          "indian_females": {
+            "p_raw": 0.0,
+            "p_holm": 0.0,
+            "significant": true
+          },
+          "indian_males": {
+            "p_raw": 0.0,
+            "p_holm": 0.0,
+            "significant": true
+          },
+          "white_females": {
+            "p_raw": 0.0,
+            "p_holm": 0.0,
+            "significant": true
+          }
+        }
+      },
+      "pairs_skipped": 0
+    }
+  }
+}

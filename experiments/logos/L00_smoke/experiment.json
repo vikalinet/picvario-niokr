@@ -1,0 +1,40 @@
+{
+  "id": "L00",
+  "protocol_version": "v1",
+  "slug": "smoke",
+  "status": "draft",
+  "question": "Работает ли измерительный контур: артефакты, метрики, интервалы, снимок кода",
+  "hypotheses": [
+    "H0: прогон на 20 кадрах создаёт runs/<run_id>/ с run.json, metrics.json, predictions и логом",
+    "H0: метрики пересчитываются из сырых находок, кластерный bootstrap даёт интервал"
+  ],
+  "datasets": [
+    "qmul_p"
+  ],
+  "models": [
+    "D0+E1+S0+T0"
+  ],
+  "exemplars": [
+    1
+  ],
+  "seeds": [
+    7
+  ],
+  "images_limit": 20,
+  "metrics": [
+    "mAP@0.5 (VOC)",
+    "precision",
+    "recall",
+    "proposal_recall@0.5"
+  ],
+  "statistics": {
+    "bootstrap_samples": 1000,
+    "ci": 0.95
+  },
+  "outputs": [
+    "summary.json",
+    "figures/"
+  ],
+  "notes": "Научных выводов не даёт. Служит только для проверки контура перед основными прогонами.",
+  "domain": "logos"
+}

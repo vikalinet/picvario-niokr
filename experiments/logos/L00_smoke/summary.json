@@ -1,0 +1,398 @@
+{
+  "experiment": "L00_smoke",
+  "domain": "logos",
+  "created_at": "2026-11-21T13:33:21+00:00",
+  "primary_metric": "mAP@0.5 (VOC)",
+  "runs": [
+    {
+      "run_id": "20261115T003836Z_smoke",
+      "status": "done",
+      "model": null,
+      "metrics": {
+        "exemplars_per_class": 1,
+        "margin_threshold": 0.0,
+        "images": 20,
+        "classes": 56,
+        "crop_margin": 0.0,
+        "min_final_score": 0.0,
+        "top_k": 10,
+        "max_area_fraction": 0.9,
+        "proposal_recall@0.5": 0.6667,
+        "classification_accuracy_on_hits": 0.5556,
+        "synthetic_per_class": 0,
+        "resolution_loss": 0.0,
+        "degraded_per_class": 0,
+        "text_weight": 0.0,
+        "degraded_max_height": 64,
+        "sec_per_image": 1.46,
+        "mAP@0.5": 0.2049,
+        "precision": 0.146,
+        "recall": 0.3704,
+        "FPR (1 - precision)": 0.854,
+        "objects_total": 54,
+        "predictions_total": 137,
+        "true_positives": 20,
+        "mAP@0.5 (VOC)": 0.2058,
+        "AP@0.75 (VOC)": 0.1741,
+        "mAP@[.5:.95] (COCO)": 0.1476,
+        "AP@0.5 мелкие (<32²)": 0.2,
+        "AP@0.5 средние (32²–96²)": 0.3262,
+        "AP@0.5 крупные (>96²)": 0.6667,
+        "mAP по изображениям": 0.3671,
+        "F1": 0.2094,
+        "ложных на изображение (FPPI)": 5.85,
+        "распознавание по истинным рамкам": 0.5
+      }
+    }
+  ],
+  "skipped_runs": [
+    {
+      "run_id": "20261118T141420Z_smoke",
+      "status": "failed"
+    }
+  ],
+  "by_run": {
+    "exemplars_per_class": {
+      "values": [
+        1
+      ],
+      "mean": 1.0,
+      "range": [
+        1,
+        1
+      ]
+    },
+    "margin_threshold": {
+      "values": [
+        0.0
+      ],
+      "mean": 0.0,
+      "range": [
+        0.0,
+        0.0
+      ]
+    },
+    "images": {
+      "values": [
+        20
+      ],
+      "mean": 20.0,
+      "range": [
+        20,
+        20
+      ]
+    },
+    "classes": {
+      "values": [
+        56
+      ],
+      "mean": 56.0,
+      "range": [
+        56,
+        56
+      ]
+    },
+    "crop_margin": {
+      "values": [
+        0.0
+      ],
+      "mean": 0.0,
+      "range": [
+        0.0,
+        0.0
+      ]
+    },
+    "min_final_score": {
+      "values": [
+        0.0
+      ],
+      "mean": 0.0,
+      "range": [
+        0.0,
+        0.0
+      ]
+    },
+    "top_k": {
+      "values": [
+        10
+      ],
+      "mean": 10.0,
+      "range": [
+        10,
+        10
+      ]
+    },
+    "max_area_fraction": {
+      "values": [
+        0.9
+      ],
+      "mean": 0.9,
+      "range": [
+        0.9,
+        0.9
+      ]
+    },
+    "proposal_recall@0.5": {
+      "values": [
+        0.6667
+      ],
+      "mean": 0.6667,
+      "range": [
+        0.6667,
+        0.6667
+      ]
+    },
+    "classification_accuracy_on_hits": {
+      "values": [
+        0.5556
+      ],
+      "mean": 0.5556,
+      "range": [
+        0.5556,
+        0.5556
+      ]
+    },
+    "synthetic_per_class": {
+      "values": [
+        0
+      ],
+      "mean": 0.0,
+      "range": [
+        0,
+        0
+      ]
+    },
+    "resolution_loss": {
+      "values": [
+        0.0
+      ],
+      "mean": 0.0,
+      "range": [
+        0.0,
+        0.0
+      ]
+    },
+    "degraded_per_class": {
+      "values": [
+        0
+      ],
+      "mean": 0.0,
+      "range": [
+        0,
+        0
+      ]
+    },
+    "text_weight": {
+      "values": [
+        0.0
+      ],
+      "mean": 0.0,
+      "range": [
+        0.0,
+        0.0
+      ]
+    },
+    "degraded_max_height": {
+      "values": [
+        64
+      ],
+      "mean": 64.0,
+      "range": [
+        64,
+        64
+      ]
+    },
+    "sec_per_image": {
+      "values": [
+        1.46
+      ],
+      "mean": 1.46,
+      "range": [
+        1.46,
+        1.46
+      ]
+    },
+    "mAP@0.5": {
+      "values": [
+        0.2049
+      ],
+      "mean": 0.2049,
+      "range": [
+        0.2049,
+        0.2049
+      ]
+    },
+    "precision": {
+      "values": [
+        0.146
+      ],
+      "mean": 0.146,
+      "range": [
+        0.146,
+        0.146
+      ]
+    },
+    "recall": {
+      "values": [
+        0.3704
+      ],
+      "mean": 0.3704,
+      "range": [
+        0.3704,
+        0.3704
+      ]
+    },
+    "FPR (1 - precision)": {
+      "values": [
+        0.854
+      ],
+      "mean": 0.854,
+      "range": [
+        0.854,
+        0.854
+      ]
+    },
+    "objects_total": {
+      "values": [
+        54
+      ],
+      "mean": 54.0,
+      "range": [
+        54,
+        54
+      ]
+    },
+    "predictions_total": {
+      "values": [
+        137
+      ],
+      "mean": 137.0,
+      "range": [
+        137,
+        137
+      ]
+    },
+    "true_positives": {
+      "values": [
+        20
+      ],
+      "mean": 20.0,
+      "range": [
+        20,
+        20
+      ]
+    },
+    "mAP@0.5 (VOC)": {
+      "values": [
+        0.2058
+      ],
+      "mean": 0.2058,
+      "range": [
+        0.2058,
+        0.2058
+      ]
+    },
+    "AP@0.75 (VOC)": {
+      "values": [
+        0.1741
+      ],
+      "mean": 0.1741,
+      "range": [
+        0.1741,
+        0.1741
+      ]
+    },
+    "mAP@[.5:.95] (COCO)": {
+      "values": [
+        0.1476
+      ],
+      "mean": 0.1476,
+      "range": [
+        0.1476,
+        0.1476
+      ]
+    },
+    "AP@0.5 мелкие (<32²)": {
+      "values": [
+        0.2
+      ],
+      "mean": 0.2,
+      "range": [
+        0.2,
+        0.2
+      ]
+    },
+    "AP@0.5 средние (32²–96²)": {
+      "values": [
+        0.3262
+      ],
+      "mean": 0.3262,
+      "range": [
+        0.3262,
+        0.3262
+      ]
+    },
+    "AP@0.5 крупные (>96²)": {
+      "values": [
+        0.6667
+      ],
+      "mean": 0.6667,
+      "range": [
+        0.6667,
+        0.6667
+      ]
+    },
+    "mAP по изображениям": {
+      "values": [
+        0.3671
+      ],
+      "mean": 0.3671,
+      "range": [
+        0.3671,
+        0.3671
+      ]
+    },
+    "F1": {
+      "values": [
+        0.2094
+      ],
+      "mean": 0.2094,
+      "range": [
+        0.2094,
+        0.2094
+      ]
+    },
+    "ложных на изображение (FPPI)": {
+      "values": [
+        5.85
+      ],
+      "mean": 5.85,
+      "range": [
+        5.85,
+        5.85
+      ]
+    },
+    "распознавание по истинным рамкам": {
+      "values": [
+        0.5
+      ],
+      "mean": 0.5,
+      "range": [
+        0.5,
+        0.5
+      ]
+    }
+  },
+  "bootstrap": {
+    "point": 0.2058,
+    "ci_low": 0.1424,
+    "ci_high": 0.3286,
+    "resamples": 1000,
+    "images": 20,
+    "cluster": "кадр",
+    "runs": [
+      "20261115T003836Z_smoke"
+    ]
+  },
+  "note": "Интервал построен по кластерам (кадр для логотипов) на объединённых прогонах; если прогонов несколько, используется среднее по сидам."
+}

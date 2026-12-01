@@ -1,0 +1,1012 @@
+# Факты домена «лица».
+# F00 — единственный подтверждённый прогон; F01/F02 заблокированы GPU-инференсом BFW.
+# Числа F00 берутся только из summary.json.
+
+- id: FAC-TGT-001
+  kind: target
+  statement: "Целевой TAR при FAR = 10⁻³"
+  value: 0.90
+  unit: fraction
+  format: p2
+  source: "ТЗ"
+  status: confirmed
+  scope: "верификация лиц на данных промышленного контура после подтверждения правового основания"
+  report_sections: ["4.1", "ПМИ 6.3"]
+
+- id: FAC-TGT-002
+  kind: target
+  statement: "Целевой разрыв TAR между подгруппами"
+  value: 2
+  unit: pp
+  format: pp
+  source: "ТЗ"
+  status: confirmed
+  scope: "8 подгрупп BFW, общий порог"
+  limitations: ["на публичных наборах цель пока не достигается — это фиксируется как ограничение"]
+  report_sections: ["4.2", "ПМИ 6.4"]
+
+- id: FAC-MET-001
+  kind: measurement
+  statement: "TAR@FAR=10⁻³ на доступной подвыборке BFW, smoke-прогон F00"
+  value_ref: "summary:F00.by_run.TAR@FAR=1e-3.mean"
+  format: p4
+  unit: fraction
+  source: "experiments/faces/F00_smoke/summary.json"
+  status: confirmed
+  scope: "BFW, 8 человек, 200 изображений, 2677 пар, одна подгруппа"
+  limitations: ["не полный BFW на 800 человек", "разрыв по 8 подгруппам физически не считается", "доверительный интервал не построен"]
+  report_sections: ["4.1", "4.2"]
+
+- id: FAC-MET-002
+  kind: measurement
+  statement: "Recall@1 при одном снимке на человека, smoke-прогон F00"
+  value_ref: "summary:F00.by_run.Recall@1 (k=1).mean"
+  format: p4
+  unit: fraction
+  source: "experiments/faces/F00_smoke/summary.json"
+  status: confirmed
+  scope: "BFW, 8 человек, галерея k=1"
+  limitations: ["малая подвыборка", "результат не заменяет F01/F05"]
+  report_sections: ["4.3"]
+
+- id: FAC-MET-003
+  kind: measurement
+  statement: "Recall@5 при одном снимке на человека, smoke-прогон F00"
+  value_ref: "summary:F00.by_run.Recall@5 (k=1).mean"
+  format: p4
+  unit: fraction
+  source: "experiments/faces/F00_smoke/summary.json"
+  status: confirmed
+  scope: "BFW, 8 человек, галерея k=1"
+  limitations: ["малая подвыборка", "результат не заменяет F01/F05"]
+  report_sections: ["4.3"]
+
+- id: FAC-MET-004
+  kind: measurement
+  statement: "Число пар, использованных в smoke-прогоне F00"
+  value_ref: "summary:F00.by_run.pairs_used.mean"
+  format: raw
+  unit: count
+  source: "experiments/faces/F00_smoke/summary.json"
+  status: confirmed
+  scope: "F00, 8 человек"
+  report_sections: ["4.1"]
+
+- id: FAC-MET-005
+  kind: measurement
+  statement: "Число людей в доступной подвыборке F00"
+  value_ref: "summary:F00.by_run.people.mean"
+  format: raw
+  unit: count
+  source: "experiments/faces/F00_smoke/summary.json"
+  status: confirmed
+  scope: "BFW, одна подгруппа"
+  limitations: ["это не полный BFW"]
+  report_sections: ["4.3"]
+
+- id: FAC-DAT-001
+  kind: dataset
+  statement: "Число людей в полном BFW"
+  value: 800
+  unit: count
+  format: raw
+  source: "docs/PROTOCOL.md, раздел 3.2"
+  status: confirmed
+  scope: "BFW"
+  report_sections: ["2.2", "4.3"]
+
+- id: FAC-DAT-002
+  kind: dataset
+  statement: "Число подгрупп BFW (этничность × пол)"
+  value: 8
+  unit: count
+  format: raw
+  source: "docs/PROTOCOL.md, раздел 3.2"
+  status: confirmed
+  scope: "BFW"
+  report_sections: ["2.2"]
+
+- id: FAC-DAT-003
+  kind: dataset
+  statement: "Число фолдов пар BFW"
+  value: 5
+  unit: count
+  format: raw
+  source: "docs/PROTOCOL.md, раздел 3.2"
+  status: confirmed
+  scope: "BFW"
+  report_sections: ["2.2"]
+
+- id: FAC-MET-010
+  kind: measurement
+  statement: "TAR@FAR=10⁻³ на полном BFW, ResNet50 (M1), F01"
+  value_ref: "summary:F01.by_model.M1.by_run.TAR@FAR=1e-3.mean"
+  format: p4
+  unit: fraction
+  source: "experiments/faces/F01_target_tar/summary.json"
+  status: confirmed
+  scope: "BFW, 800 человек, 20 000 изображений, 923 898 пар, seed 7"
+  limitations: ["один прогон; интервал — кластерный bootstrap по людям", "цель 0,90 не достигнута"]
+  report_sections: ["4.1", "4.3", "4.8"]
+
+- id: FAC-MET-011
+  kind: measurement
+  statement: "Разрыв TAR между 8 подгруппами на полном BFW, ResNet50 (M1), F02"
+  value_ref: "summary:F02.by_model.M1.by_run.subgroup_gap_pp.mean"
+  format: pp
+  unit: pp
+  source: "experiments/faces/F02_subgroup_gap/summary.json"
+  status: confirmed
+  scope: "BFW, 800 человек, 8 подгрупп, общий порог, seed 7"
+  limitations: ["один прогон; интервал — кластерный bootstrap по людям", "цель 2 п.п. не достигнута"]
+  report_sections: ["4.1", "4.3", "4.8"]
+
+- id: FAC-MET-012
+  kind: measurement
+  statement: "Recall@5 при трёх снимках на человека на полном BFW, ResNet50 (M1)"
+  value_ref: "summary:F01.by_model.M1.by_run.Recall@5 (k=3).mean"
+  format: p4
+  unit: fraction
+  source: "experiments/faces/F01_target_tar/summary.json"
+  status: confirmed
+  scope: "BFW, 800 человек, галерея k=3, seed 7"
+  limitations: ["один прогон"]
+  report_sections: ["4.3"]
+
+- id: FAC-MET-128
+  kind: measurement
+  statement: "Recall@5 при трёх снимках на человека на полном BFW, ResNet100 (M2)"
+  value_ref: "summary:F01.by_model.M2.by_run.Recall@5 (k=3).mean"
+  format: p4
+  unit: fraction
+  source: "experiments/faces/F01_target_tar/summary.json"
+  status: confirmed
+  scope: "BFW, 800 человек, галерея k=3, seed 7"
+  limitations: ["один прогон", "CI не строился"]
+  report_sections: ["4.3"]
+
+- id: FAC-MET-013
+  kind: measurement
+  statement: "Число пар, использованных в F01 на полном BFW"
+  value_ref: "summary:F01.by_model.M1.by_run.pairs_used.mean"
+  format: raw
+  unit: count
+  source: "experiments/faces/F01_target_tar/summary.json"
+  status: confirmed
+  scope: "BFW, 800 человек, 20 000 изображений"
+  report_sections: ["4.1", "4.3"]
+
+- id: FAC-MET-020
+  kind: measurement
+  statement: "TAR@FAR=10⁻³ на полном BFW, MobileFaceNet (M0), F01"
+  value: 0.8438
+  format: p4
+  unit: fraction
+  source: "experiments/faces/F01_target_tar/summary.json"
+  status: confirmed
+  scope: "BFW, 800 человек, 20 000 изображений, seed 7"
+  limitations: ["один прогон; интервал — bootstrap по людям", "цель 0,90 не достигнута"]
+  report_sections: ["4.1", "4.3", "4.8"]
+
+- id: FAC-MET-021
+  kind: measurement
+  statement: "Разрыв TAR между 8 подгруппами на полном BFW, MobileFaceNet (M0), F02"
+  value: 18.01
+  format: pp
+  unit: pp
+  source: "experiments/faces/F02_subgroup_gap/summary.json"
+  status: confirmed
+  scope: "BFW, 800 человек, 8 подгрупп, общий порог, seed 7"
+  limitations: ["один прогон; интервал — bootstrap по людям", "цель 2 п.п. не достигнута"]
+  report_sections: ["4.1", "4.3", "4.8"]
+
+- id: FAC-MET-022
+  kind: measurement
+  statement: "TAR@FAR=10⁻³ на полном BFW, ResNet100 (M2), F01"
+  value: 0.9056
+  format: p4
+  unit: fraction
+  source: "experiments/faces/F01_target_tar_calibrated/summary.json"
+  status: confirmed
+  scope: "BFW, 800 человек, 20 000 изображений, seed 7; порог FAR на 4 фолдах, тест на 5-м"
+  limitations: ["один прогон; интервал — bootstrap по людям", "точечная оценка выше 0,90, но 95% CI включает 0,90; превышение не доказано"]
+  report_sections: ["4.1", "4.3", "4.8"]
+
+- id: FAC-MET-023
+  kind: measurement
+  statement: "Разрыв TAR между 8 подгруппами на полном BFW, ResNet100 (M2), F02"
+  value: 11.0
+  format: pp
+  unit: pp
+  source: "experiments/faces/F02_subgroup_gap/summary.json"
+  status: confirmed
+  scope: "BFW, 800 человек, 8 подгрупп, общий порог, seed 7"
+  limitations: ["один прогон; интервал — bootstrap по людям", "цель 2 п.п. не достигнута"]
+  report_sections: ["4.1", "4.3", "4.8"]
+
+- id: FAC-MET-026
+  kind: measurement
+  statement: "Recall@5 при трёх снимках на человека на полном BFW, MobileFaceNet (M0)"
+  value: 0.9557
+  format: p4
+  unit: fraction
+  source: "experiments/faces/F01_target_tar/summary.json"
+  status: confirmed
+  scope: "BFW, 800 человек, галерея k=3, seed 7"
+  limitations: ["один прогон"]
+  report_sections: ["4.3"]
+
+- id: FAC-MET-030
+  kind: measurement
+  statement: "TAR@FAR=10⁻³ на полном BFW, MobileFaceNet int8, поканальное квантование"
+  value: 0.7982
+  format: p4
+  unit: fraction
+  source: "experiments/faces/F07_quantization/results_f07_m0_pc/summary_f07_m0_pc.json"
+  status: confirmed
+  scope: "BFW, 800 человек, int8 QDQ, поканальное, seed 7"
+  limitations: ["один прогон", "CI не построен"]
+  report_sections: ["4.3"]
+
+- id: FAC-MET-031
+  kind: measurement
+  statement: "Измеренная конфигурация F07: разрыв TAR на полном BFW, MobileFaceNet int8, поканальное квантование"
+  value: 21.23
+  format: pp
+  unit: pp
+  source: "experiments/faces/F07_quantization/results_f07_m0_pc/summary_f07_m0_pc.json"
+  status: confirmed
+  scope: "BFW, 8 подгрупп, общий порог, int8 поканальное"
+  limitations: ["один прогон", "CI не построен"]
+  report_sections: ["4.3"]
+
+- id: FAC-MET-032
+  kind: measurement
+  statement: "TAR@FAR=10⁻³ на полном BFW, MobileFaceNet int8, потензорное квантование"
+  value: 0.7905
+  format: p4
+  unit: fraction
+  source: "experiments/faces/F07_quantization/results_f07_m0_pt/summary_f07_m0_pt.json"
+  status: confirmed
+  scope: "BFW, 800 человек, int8 QDQ, потензорное, seed 7"
+  limitations: ["один прогон", "CI не построен"]
+  report_sections: ["4.3"]
+
+- id: FAC-MET-033
+  kind: measurement
+  statement: "Разрыв TAR на полном BFW, MobileFaceNet int8, потензорное квантование"
+  value: 21.73
+  format: pp
+  unit: pp
+  source: "experiments/faces/F07_quantization/results_f07_m0_pt/summary_f07_m0_pt.json"
+  status: confirmed
+  scope: "BFW, 8 подгрупп, общий порог, int8 потензорное"
+  limitations: ["один прогон", "CI не построен"]
+  report_sections: ["4.3"]
+
+- id: FAC-MET-034
+  kind: measurement
+  statement: "TAR@FAR=10⁻³ на полном BFW, ResNet50 int8, поканальное квантование"
+  value: 0.8938
+  format: p4
+  unit: fraction
+  source: "experiments/faces/F07_quantization/results_f07_m1_pc/summary_f07_m1_pc.json"
+  status: confirmed
+  scope: "BFW, 800 человек, int8 QDQ, поканальное, seed 7"
+  limitations: ["один прогон", "CI не построен"]
+  report_sections: ["4.3"]
+
+- id: FAC-MET-035
+  kind: measurement
+  statement: "Разрыв TAR на полном BFW, ResNet50 int8, поканальное квантование"
+  value: 13.1
+  format: pp
+  unit: pp
+  source: "experiments/faces/F07_quantization/results_f07_m1_pc/summary_f07_m1_pc.json"
+  status: confirmed
+  scope: "BFW, 8 подгрупп, общий порог, int8 поканальное"
+  limitations: ["один прогон", "CI не построен"]
+  report_sections: ["4.3"]
+
+- id: FAC-MET-036
+  kind: measurement
+  statement: "TAR@FAR=10⁻³ на полном BFW, ResNet50 int8, потензорное квантование"
+  value: 0.8934
+  format: p4
+  unit: fraction
+  source: "experiments/faces/F07_quantization/results_f07_m1_pt/summary_f07_m1_pt.json"
+  status: confirmed
+  scope: "BFW, 800 человек, int8 QDQ, потензорное, seed 7"
+  limitations: ["один прогон", "CI не построен"]
+  report_sections: ["4.3"]
+
+- id: FAC-MET-037
+  kind: measurement
+  statement: "Разрыв TAR на полном BFW, ResNet50 int8, потензорное квантование"
+  value: 13.27
+  format: pp
+  unit: pp
+  source: "experiments/faces/F07_quantization/results_f07_m1_pt/summary_f07_m1_pt.json"
+  status: confirmed
+  scope: "BFW, 8 подгрупп, общий порог, int8 потензорное"
+  limitations: ["один прогон", "CI не построен"]
+  report_sections: ["4.3"]
+
+- id: FAC-STA-004
+  kind: status
+  statement: "F07 int8 выполнен на полном BFW для MobileFaceNet и ResNet50, поканальное и потензорное квантование, seed 7"
+  source: "experiments/faces/F07_quantization/results_f07_*/summary_*.json"
+  status: confirmed
+  scope: "полный BFW, int8 QDQ"
+  limitations: ["один сид", "CI не построен", "скорость int8 не мерилась"]
+  report_sections: ["4.3"]
+
+- id: FAC-STA-003
+  kind: status
+  statement: "F01/F02 выполнены на полном BFW для M0, M1 и M2, seed 7; CI построен кластерным бутстрэпом по людям"
+  source: "experiments/faces/F01_target_tar/summary.json; experiments/faces/F02_subgroup_gap/summary.json; per-model run summaries"
+  status: confirmed
+  scope: "полный BFW"
+  limitations: ["один сид", "агрегатор дополнительно даёт межсидовый размах"]
+  report_sections: ["4.1", "4.3", "5"]
+
+- id: FAC-STA-001
+  kind: status
+  statement: "F00 подтверждает работоспособность контура лиц на сохранённых эмбеддингах, но не даёт вывода о разрыве по подгруппам"
+  source: "experiments/faces/F00_smoke/README.md"
+  status: confirmed
+  scope: "инфраструктурная проверка"
+  limitations: ["8 человек одной подгруппы"]
+  report_sections: ["4.1", "4.2"]
+
+- id: FAC-STA-002
+  kind: status
+  statement: "F01/F02 выполнены на полном BFW для M0, M1 и M2; кластерные интервалы по людям построены, остаются повторы по другим сидам"
+  source: "experiments/faces/F01_target_tar/summary.json; per-model run summaries"
+  status: confirmed
+  scope: "полный BFW, seed 7"
+  limitations: ["один сид", "агрегатор дополнительно даёт межсидовый размах"]
+  report_sections: ["4.1", "4.2", "5"]
+
+- id: FAC-INT-001
+  kind: decision
+  statement: "Для лиц агрегатор дополнительно даёт межсидовый размах; кластерный интервал по людям считается в measure_faces.py и лежит в metrics.json (per_fold)"
+  source: "docs/SAP.md, раздел 4, примечание «Важное ограничение реализации»; scripts/measure_faces.py"
+  status: confirmed
+  scope: "методика интервалов"
+  limitations: ["межсидовый размах не заменяет кластерный CI", "в таблицах отчёта приведён кластерный бутстрэп по людям"]
+  report_sections: ["4.1", "5"]
+
+- id: FAC-DEC-001
+  kind: decision
+  statement: "Для лиц принята верификация по эмбеддингам; единица кластеризации — человек, основная метрика — TAR@FAR=10⁻³"
+  source: "docs/PROTOCOL.md, раздел 2.2; docs/SAP.md, разделы 1–2"
+  status: confirmed
+  scope: "методика домена"
+  report_sections: ["1.3", "4.1"]
+
+- id: FAC-RISK-001
+  kind: risk
+  statement: "Полевые данные промышленного контура не используются, пока не подтверждено правовое основание обработки биометрии"
+  source: "docs/PROTOCOL.md, раздел 3.2"
+  status: confirmed
+  scope: "правовые ограничения"
+  limitations: ["публичные наборы лицензированы только для некоммерческого исследования"]
+  report_sections: ["2.3", "5", "ПМИ 6.6"]
+
+- id: FAC-RISK-002
+  kind: risk
+  statement: "BFW и RFW нельзя сравнивать по абсолютной величине разрыва: в RFW четыре этнические группы без разбиения по полу"
+  source: "docs/SAP.md, раздел 11"
+  status: confirmed
+  scope: "перенос вывода"
+  limitations: ["сравнивается только направление разрыва"]
+  report_sections: ["4.2", "5"]
+
+- id: FAC-RISK-003
+  kind: risk
+  statement: "F08 (трекинг лиц в видео) перенесён: требуются видео-данные промышленного контура и правовое основание"
+  source: "docs/EXPERIMENTS.md"
+  status: blocked
+  scope: "функция видео"
+  report_sections: ["5"]
+
+- id: FAC-MET-040
+  kind: measurement
+  statement: "Нижняя граница 95% CI TAR@FAR=10⁻³, ResNet50 (M1)"
+  value_ref: "summary:F01.by_model.M1.bootstrap.ci_low"
+  format: p4
+  unit: fraction
+  source: "experiments/faces/F01_target_tar/summary.json"
+  status: confirmed
+  scope: "BFW, 800 человек, кластерный bootstrap по людям, 10 000 ресэмплов"
+  limitations: ["порог FAR зафиксирован по полной выборке"]
+  report_sections: ["4.3"]
+
+- id: FAC-MET-041
+  kind: measurement
+  statement: "Верхняя граница 95% CI TAR@FAR=10⁻³, ResNet50 (M1)"
+  value_ref: "summary:F01.by_model.M1.bootstrap.ci_high"
+  format: p4
+  unit: fraction
+  source: "experiments/faces/F01_target_tar/summary.json"
+  status: confirmed
+  scope: "BFW, 800 человек, кластерный bootstrap по людям, 10 000 ресэмплов"
+  limitations: ["порог FAR зафиксирован по полной выборке"]
+  report_sections: ["4.3"]
+
+- id: FAC-MET-042
+  kind: measurement
+  statement: "Нижняя граница 95% CI разрыва TAR по 8 подгруппам, ResNet50 (M1), п.п."
+  value_ref: "summary:F02.by_model.M1.by_run.subgroup_gap_pp_ci_low.mean"
+  format: pp
+  unit: pp
+  source: "experiments/faces/F02_subgroup_gap/summary.json"
+  status: confirmed
+  scope: "BFW, 800 человек, общий порог, bootstrap по людям"
+  report_sections: ["4.3"]
+
+- id: FAC-MET-043
+  kind: measurement
+  statement: "Верхняя граница 95% CI разрыва TAR по 8 подгруппам, ResNet50 (M1), п.п."
+  value_ref: "summary:F02.by_model.M1.by_run.subgroup_gap_pp_ci_high.mean"
+  format: pp
+  unit: pp
+  source: "experiments/faces/F02_subgroup_gap/summary.json"
+  status: confirmed
+  scope: "BFW, 800 человек, общий порог, bootstrap по людям"
+  report_sections: ["4.3"]
+
+- id: FAC-MET-044
+  kind: measurement
+  statement: "Нижняя граница 95% CI TAR@FAR=10⁻³, MobileFaceNet (M0)"
+  value_ref: "summary:F01.by_model.M0.bootstrap.ci_low"
+  format: p4
+  unit: fraction
+  source: "experiments/faces/F01_target_tar/summary.json"
+  status: confirmed
+  scope: "BFW, 800 человек, кластерный bootstrap по людям"
+  report_sections: ["4.3"]
+
+- id: FAC-MET-045
+  kind: measurement
+  statement: "Верхняя граница 95% CI TAR@FAR=10⁻³, MobileFaceNet (M0)"
+  value_ref: "summary:F01.by_model.M0.bootstrap.ci_high"
+  format: p4
+  unit: fraction
+  source: "experiments/faces/F01_target_tar/summary.json"
+  status: confirmed
+  scope: "BFW, 800 человек, кластерный bootstrap по людям"
+  report_sections: ["4.3"]
+
+- id: FAC-MET-046
+  kind: measurement
+  statement: "Нижняя граница 95% CI разрыва TAR по подгруппам, MobileFaceNet (M0), п.п."
+  value_ref: "summary:F02.by_model.M0.by_run.subgroup_gap_pp_ci_low.mean"
+  format: pp
+  unit: pp
+  source: "experiments/faces/F02_subgroup_gap/summary.json"
+  status: confirmed
+  scope: "BFW, 800 человек, общий порог"
+  report_sections: ["4.3"]
+
+- id: FAC-MET-047
+  kind: measurement
+  statement: "Верхняя граница 95% CI разрыва TAR по подгруппам, MobileFaceNet (M0), п.п."
+  value_ref: "summary:F02.by_model.M0.by_run.subgroup_gap_pp_ci_high.mean"
+  format: pp
+  unit: pp
+  source: "experiments/faces/F02_subgroup_gap/summary.json"
+  status: confirmed
+  scope: "BFW, 800 человек, общий порог"
+  report_sections: ["4.3"]
+
+- id: FAC-MET-048
+  kind: measurement
+  statement: "Нижняя граница 95% CI TAR@FAR=10⁻³, ResNet100 (M2)"
+  value_ref: "summary:F01.by_model.M2.bootstrap.ci_low"
+  format: p4
+  unit: fraction
+  source: "experiments/faces/F01_target_tar/summary.json"
+  status: confirmed
+  scope: "BFW, 800 человек, кластерный bootstrap по людям"
+  report_sections: ["4.3"]
+
+- id: FAC-MET-049
+  kind: measurement
+  statement: "Верхняя граница 95% CI TAR@FAR=10⁻³, ResNet100 (M2)"
+  value_ref: "summary:F01.by_model.M2.bootstrap.ci_high"
+  format: p4
+  unit: fraction
+  source: "experiments/faces/F01_target_tar/summary.json"
+  status: confirmed
+  scope: "BFW, 800 человек, кластерный bootstrap по людям"
+  report_sections: ["4.3"]
+
+- id: FAC-MET-050
+  kind: measurement
+  statement: "Нижняя граница 95% CI разрыва TAR по подгруппам, ResNet100 (M2), п.п."
+  value_ref: "summary:F02.by_model.M2.by_run.subgroup_gap_pp_ci_low.mean"
+  format: pp
+  unit: pp
+  source: "experiments/faces/F02_subgroup_gap/summary.json"
+  status: confirmed
+  scope: "BFW, 800 человек, общий порог"
+  report_sections: ["4.3"]
+
+- id: FAC-MET-051
+  kind: measurement
+  statement: "Верхняя граница 95% CI разрыва TAR по подгруппам, ResNet100 (M2), п.п."
+  value_ref: "summary:F02.by_model.M2.by_run.subgroup_gap_pp_ci_high.mean"
+  format: pp
+  unit: pp
+  source: "experiments/faces/F02_subgroup_gap/summary.json"
+  status: confirmed
+  scope: "BFW, 800 человек, общий порог"
+  report_sections: ["4.3"]
+
+- id: FAC-MET-080
+  kind: measurement
+  statement: "Разрыв TAR между четырьмя расами на RFW, MobileFaceNet (M0), п.п."
+  value_ref: "summary:F04.by_model.M0.tar_gap_pp"
+  format: pp
+  unit: pp
+  source: "experiments/faces/F04_rfw_transfer/summary.json"
+  status: confirmed
+  scope: "RFW, 4 расы × 6 000 пар, 10 разбиений, FAR=1e-3"
+  limitations: ["RFW без разметки пола", "пары восстановлены из .bin, выравнивание по шаблону"]
+  report_sections: ["4.3"]
+
+- id: FAC-MET-081
+  kind: measurement
+  statement: "Разрыв TAR между четырьмя расами на RFW, ResNet50 (M1), п.п."
+  value_ref: "summary:F04.by_model.M1.tar_gap_pp"
+  format: pp
+  unit: pp
+  source: "experiments/faces/F04_rfw_transfer/summary.json"
+  status: confirmed
+  scope: "RFW, 4 расы × 6 000 пар, 10 разбиений, FAR=1e-3"
+  limitations: ["RFW без разметки пола", "пары восстановлены из .bin, выравнивание по шаблону"]
+  report_sections: ["4.3"]
+
+- id: FAC-MET-082
+  kind: measurement
+  statement: "TAR@FAR=10⁻³ на RFW, худшая раса MobileFaceNet (African)"
+  value_ref: "summary:F04.by_model.M0.by_race.African.tar"
+  format: p4
+  unit: fraction
+  source: "experiments/faces/F04_rfw_transfer/summary.json"
+  status: confirmed
+  scope: "RFW, African, 6 000 пар"
+  limitations: ["RFW — не данные промышленного контура"]
+  report_sections: ["4.3"]
+
+- id: FAC-MET-083
+  kind: measurement
+  statement: "TAR@FAR=10⁻³ на RFW, лучшая раса ResNet50 (Caucasian)"
+  value_ref: "summary:F04.by_model.M1.by_race.Caucasian.tar"
+  format: p4
+  unit: fraction
+  source: "experiments/faces/F04_rfw_transfer/summary.json"
+  status: confirmed
+  scope: "RFW, Caucasian, 6 000 пар"
+  limitations: ["RFW — не данные промышленного контура"]
+  report_sections: ["4.3"]
+
+- id: FAC-MET-084
+  kind: measurement
+  statement: "TAR@FAR=10⁻³ на RFW, African, ResNet50 (M1) — регион ЮАР"
+  value_ref: "summary:F04.by_model.M1.by_race.African.tar"
+  format: p4
+  unit: fraction
+  source: "experiments/faces/F04_rfw_transfer/summary.json"
+  status: confirmed
+  scope: "RFW, African, 6 000 пар"
+  limitations: ["RFW — не данные промышленного контура", "пары восстановлены из .bin"]
+  report_sections: ["4.3"]
+
+- id: FAC-MET-085
+  kind: measurement
+  statement: "TAR@FAR=10⁻³ на RFW, African, MobileFaceNet (M0)"
+  value_ref: "summary:F04.by_model.M0.by_race.African.tar"
+  format: p4
+  unit: fraction
+  source: "experiments/faces/F04_rfw_transfer/summary.json"
+  status: confirmed
+  scope: "RFW, African, 6 000 пар"
+  limitations: ["прямой прогон без run.py"]
+  report_sections: ["4.3"]
+
+- id: FAC-MET-123
+  kind: measurement
+  statement: "Разрыв TAR между четырьмя расами на RFW, ResNet100 (M2), п.п."
+  value_ref: "summary:F04.by_model.M2.tar_gap_pp"
+  format: pp
+  unit: pp
+  source: "experiments/faces/F04_rfw_transfer/summary.json"
+  status: confirmed
+  scope: "RFW, 4 расы × 6 000 пар, 10 разбиений, FAR=1e-3, A10"
+  limitations: ["RFW без разметки пола", "M2 прогнан на A10, M0/M1 — на CPU"]
+  report_sections: ["4.3"]
+
+- id: FAC-MET-124
+  kind: measurement
+  statement: "Средний TAR@FAR=10⁻³ по четырём расам RFW, ResNet100 (M2)"
+  value_ref: "summary:F04.by_model.M2.tar_mean"
+  format: p4
+  unit: fraction
+  source: "experiments/faces/F04_rfw_transfer/summary.json"
+  status: confirmed
+  scope: "RFW, 4 расы × 6 000 пар, A10"
+  limitations: ["RFW — не данные промышленного контура"]
+  report_sections: ["4.3"]
+
+- id: FAC-MET-125
+  kind: measurement
+  statement: "TAR@FAR=10⁻³ на RFW, African, ResNet100 (M2) — регион ЮАР"
+  value_ref: "summary:F04.by_model.M2.by_race.African.tar"
+  format: p4
+  unit: fraction
+  source: "experiments/faces/F04_rfw_transfer/summary.json"
+  status: confirmed
+  scope: "RFW, African, 6 000 пар, A10"
+  limitations: ["RFW — не данные промышленного контура", "раса набора, не гражданство"]
+  report_sections: ["4.3"]
+
+- id: FAC-MET-126
+  kind: measurement
+  statement: "TAR@FAR=10⁻³ на RFW, Caucasian, ResNet100 (M2)"
+  value_ref: "summary:F04.by_model.M2.by_race.Caucasian.tar"
+  format: p4
+  unit: fraction
+  source: "experiments/faces/F04_rfw_transfer/summary.json"
+  status: confirmed
+  scope: "RFW, Caucasian, 6 000 пар, A10"
+  limitations: ["RFW — не данные промышленного контура"]
+  report_sections: ["4.3"]
+
+- id: FAC-MET-127
+  kind: measurement
+  statement: "TAR@FAR=10⁻³ на RFW, Asian, ResNet100 (M2) — худшая раса"
+  value_ref: "summary:F04.by_model.M2.by_race.Asian.tar"
+  format: p4
+  unit: fraction
+  source: "experiments/faces/F04_rfw_transfer/summary.json"
+  status: confirmed
+  scope: "RFW, Asian, 6 000 пар, A10"
+  limitations: ["RFW — не данные промышленного контура"]
+  report_sections: ["4.3"]
+
+- id: FAC-MET-090
+  kind: measurement
+  statement: "TAR@FAR=10⁻³ при аугментации gamma_strong, ResNet50 (M1), F11"
+  value_ref: "summary:F11.by_model.M1.by_level.gamma_strong.TAR"
+  format: p4
+  unit: fraction
+  source: "experiments/faces/F11_illumination_aug/summary.json"
+  status: confirmed
+  scope: "BFW, 800 человек, аугментация кропа 112×112, сид 7"
+  limitations: ["один сид", "аугментация кропа, не реальные условия съёмки"]
+  report_sections: ["4.3"]
+
+- id: FAC-MET-091
+  kind: measurement
+  statement: "Разрыв TAR при gamma_strong, ResNet50 (M1), F11, п.п."
+  value_ref: "summary:F11.by_model.M1.by_level.gamma_strong.gap"
+  format: pp
+  unit: pp
+  source: "experiments/faces/F11_illumination_aug/summary.json"
+  status: confirmed
+  scope: "BFW, 8 подгрупп, общий порог, сид 7"
+  limitations: ["один сид", "аугментация кропа"]
+  report_sections: ["4.3"]
+
+- id: FAC-MET-092
+  kind: measurement
+  statement: "Разрыв TAR при gamma_strong, MobileFaceNet (M0), F11, п.п."
+  value_ref: "summary:F11.by_model.M0.by_level.gamma_strong.gap"
+  format: pp
+  unit: pp
+  source: "experiments/faces/F11_illumination_aug/summary.json"
+  status: confirmed
+  scope: "BFW, 8 подгрупп, общий порог, сид 7"
+  limitations: ["один сид", "аугментация кропа"]
+  report_sections: ["4.3"]
+
+- id: FAC-MET-093
+  kind: measurement
+  statement: "Разрыв TAR при blur, ResNet50 (M1), F11, п.п."
+  value_ref: "summary:F11.by_model.M1.by_level.blur.gap"
+  format: pp
+  unit: pp
+  source: "experiments/faces/F11_illumination_aug/summary.json"
+  status: confirmed
+  scope: "BFW, 8 подгрупп, общий порог, сид 7"
+  limitations: ["один сид", "аугментация кропа"]
+  report_sections: ["4.3"]
+
+- id: FAC-MET-094
+  kind: measurement
+  statement: "Перепредставленность asian_females среди промахов лёгкой модели, F12, отношение долей"
+  value: 1.7174
+  format: p2
+  unit: ratio
+  source: "experiments/faces/F12_ensemble_agreement/results/disagreement_bs_vs_bl.json"
+  status: confirmed
+  scope: "BFW, сравнение buffalo_s и buffalo_l, miss_light"
+  limitations: ["отношение долей, не TAR", "один сид"]
+  report_sections: ["4.3"]
+
+- id: FAC-MET-095
+  kind: measurement
+  statement: "Доля ложных допусков лёгкой модели в indian_females, F12"
+  value: 0.0329
+  format: pct
+  unit: fraction
+  source: "experiments/faces/F12_ensemble_agreement/results/disagreement_bs_vs_bl.json"
+  status: confirmed
+  scope: "BFW, сравнение buffalo_s и buffalo_l, false_accept_light"
+  limitations: ["доля среди пар подгруппы", "один сид"]
+  report_sections: ["4.3"]
+
+- id: FAC-MET-100
+  kind: measurement
+  statement: "Разрыв TAR при общем пороге, ResNet50 (M1), F03, п.п."
+  value_ref: "summary:F03.by_model.M1.by_mode.global.gap_pp"
+  format: pp
+  unit: pp
+  source: "experiments/faces/F03_calibration/summary.json"
+  status: confirmed
+  scope: "BFW, 800 человек, 8 подгрупп, общий порог"
+  report_sections: ["4.3"]
+
+- id: FAC-MET-101
+  kind: measurement
+  statement: "Разрыв TAR при пороге на подгруппу, ResNet50 (M1), F03, п.п."
+  value_ref: "summary:F03.by_model.M1.by_mode.calibrated.gap_pp"
+  format: pp
+  unit: pp
+  source: "experiments/faces/F03_calibration/summary.json"
+  status: confirmed
+  scope: "BFW, 800 человек, 8 подгрупп"
+  limitations: ["порог на подгруппу выравнивает FAR, но не TAR"]
+  report_sections: ["4.3"]
+
+- id: FAC-MET-102
+  kind: measurement
+  statement: "Разрыв TAR после FSN, ResNet50 (M1), F03, п.п."
+  value_ref: "summary:F03.by_model.M1.by_mode.fsn.gap_pp"
+  format: pp
+  unit: pp
+  source: "experiments/faces/F03_calibration/summary.json"
+  status: confirmed
+  scope: "BFW, 800 человек, 8 подгрупп, FSN"
+  report_sections: ["4.3"]
+
+- id: FAC-MET-103
+  kind: measurement
+  statement: "Разрыв TAR при пороге на подгруппу, MobileFaceNet (M0), F03, п.п."
+  value_ref: "summary:F03.by_model.M0.by_mode.calibrated.gap_pp"
+  format: pp
+  unit: pp
+  source: "experiments/faces/F03_calibration/summary.json"
+  status: confirmed
+  scope: "BFW, 800 человек, 8 подгрупп"
+  report_sections: ["4.3"]
+
+- id: FAC-MET-104
+  kind: measurement
+  statement: "Разрыв TAR после FSN, ResNet100 (M2), F03, п.п."
+  value_ref: "summary:F03.by_model.M2.by_mode.fsn.gap_pp"
+  format: pp
+  unit: pp
+  source: "experiments/faces/F03_calibration/summary.json"
+  status: confirmed
+  scope: "BFW, 800 человек, 8 подгрупп, FSN"
+  report_sections: ["4.3"]
+
+- id: FAC-MET-105
+  kind: measurement
+  statement: "Разрыв TAR при пороге на подгруппу, ResNet100 (M2), F03, п.п."
+  value_ref: "summary:F03.by_model.M2.by_mode.calibrated.gap_pp"
+  format: pp
+  unit: pp
+  source: "experiments/faces/F03_calibration/summary.json"
+  status: confirmed
+  scope: "BFW, 800 человек, 8 подгрупп"
+  report_sections: ["4.3"]
+
+- id: FAC-MET-110
+  kind: measurement
+  statement: "Recall@5 каскада при N=20, лёгкая M0 → тяжёлая M1"
+  value_ref: "summary:F06.by_cascade.buffalo_l.identification.n20.recall@5"
+  format: p4
+  unit: fraction
+  source: "experiments/faces/F06_cascade_gallery/summary.json"
+  status: confirmed
+  scope: "BFW, 800 человек, k=3, 5 сидов"
+  report_sections: ["4.3"]
+
+- id: FAC-MET-111
+  kind: measurement
+  statement: "Разрыв Recall@5 каскада при N=20, п.п."
+  value_ref: "summary:F06.by_cascade.buffalo_l.identification.n20.recall@5_gap"
+  format: pp2
+  unit: pp
+  source: "experiments/faces/F06_cascade_gallery/summary.json"
+  status: confirmed
+  scope: "BFW, 8 подгрупп, k=3"
+  report_sections: ["4.3"]
+
+- id: FAC-MET-112
+  kind: measurement
+  statement: "Доля промахов лёгкой модели при N=20"
+  value_ref: "summary:F06.by_cascade.buffalo_l.identification.n20.miss_rate_light"
+  format: p4
+  unit: fraction
+  source: "experiments/faces/F06_cascade_gallery/summary.json"
+  status: confirmed
+  scope: "BFW, 800 человек, k=3"
+  report_sections: ["4.3"]
+
+- id: FAC-MET-113
+  kind: measurement
+  statement: "TAR при блюре фона"
+  value_ref: "summary:F09.by_mode.background.TAR"
+  format: p4
+  unit: fraction
+  source: "experiments/faces/F09_privacy_blur/summary.json"
+  status: confirmed
+  scope: "BFW, 800 человек, M1, блюр фона"
+  report_sections: ["4.3"]
+
+- id: FAC-MET-114
+  kind: measurement
+  statement: "TAR при блюре лица"
+  value_ref: "summary:F09.by_mode.face.TAR"
+  format: p4
+  unit: fraction
+  source: "experiments/faces/F09_privacy_blur/summary.json"
+  status: confirmed
+  scope: "BFW, 800 человек, M1, блюр лица"
+  limitations: ["задача верификации становится нерешаемой — это ограничение, не качество"]
+  report_sections: ["4.3"]
+
+- id: FAC-MET-115
+  kind: measurement
+  statement: "TAR в контроле F09"
+  value_ref: "summary:F09.by_mode.none.TAR"
+  format: p4
+  unit: fraction
+  source: "experiments/faces/F09_privacy_blur/summary.json"
+  status: confirmed
+  scope: "BFW, 800 человек, M1"
+  report_sections: ["4.3"]
+
+- id: FAC-MET-116
+  kind: measurement
+  statement: "Разрыв TAR при блюре фона, п.п."
+  value_ref: "summary:F09.by_mode.background.gap_pp"
+  format: p2
+  unit: percent
+  source: "experiments/faces/F09_privacy_blur/summary.json"
+  status: confirmed
+  scope: "BFW, 8 подгрупп, M1"
+  report_sections: ["4.3"]
+
+- id: FAC-MET-117
+  kind: measurement
+  statement: "FMR внутри подгруппы asian_females при общем пороге FAR=10⁻³, ResNet100 (M2), F14"
+  value_ref: "summary:F14.by_model.M2.by_subgroup.asian_females.fmr"
+  format: pct
+  unit: fraction
+  source: "experiments/faces/F14_subgroup_fmr/summary.json"
+  status: confirmed
+  scope: "BFW, 800 человек, импостерные пары внутри подгруппы, порог на 4 фолдах, тест на 5-м"
+  limitations: ["один сид и одно разбиение", "пары внутри подгруппы не независимы"]
+  report_sections: ["4.3"]
+
+- id: FAC-MET-118
+  kind: measurement
+  statement: "FMR внутри подгруппы white_males при общем пороге FAR=10⁻³, ResNet100 (M2), F14"
+  value_ref: "summary:F14.by_model.M2.by_subgroup.white_males.fmr"
+  format: pct
+  unit: fraction
+  source: "experiments/faces/F14_subgroup_fmr/summary.json"
+  status: confirmed
+  scope: "BFW, 800 человек, импостерные пары внутри подгруппы"
+  limitations: ["один сид и одно разбиение", "пары внутри подгруппы не независимы"]
+  report_sections: ["4.3"]
+
+- id: FAC-MET-119
+  kind: measurement
+  statement: "FMR при выравнивании FNMR=10 % у asian_females, ResNet100 (M2), F14"
+  value_ref: "summary:F14.by_model.M2.fmr_at_fnmr.1e-01.asian_females"
+  format: pct
+  unit: fraction
+  source: "experiments/faces/F14_subgroup_fmr/summary.json"
+  status: confirmed
+  scope: "BFW, порог подгруппы по её подлинным парам, импостеры внутри подгруппы"
+  limitations: ["диагностический режим, не рабочий порог", "один сид"]
+  report_sections: ["4.3"]
+
+- id: FAC-MET-120
+  kind: measurement
+  statement: "FMR при выравнивании FNMR=10 % у white_males, ResNet100 (M2), F14"
+  value_ref: "summary:F14.by_model.M2.fmr_at_fnmr.1e-01.white_males"
+  format: pct
+  unit: fraction
+  source: "experiments/faces/F14_subgroup_fmr/summary.json"
+  status: confirmed
+  scope: "BFW, порог подгруппы по её подлинным парам, импостеры внутри подгруппы"
+  limitations: ["диагностический режим, не рабочий порог", "один сид", "0,00 % — ни одного ложного совпадения на 34 518 пар"]
+  report_sections: ["4.3"]
+
+- id: FAC-MET-121
+  kind: measurement
+  statement: "Отношение худшего FMR к лучшему по подгруппам BFW, ResNet100 (M2), F14"
+  value_ref: "summary:F14.by_model.M2.fmr_ratio_worst_best"
+  format: p1
+  unit: ratio
+  source: "experiments/faces/F14_subgroup_fmr/summary.json"
+  status: confirmed
+  scope: "BFW, 8 подгрупп, общий порог FAR=10⁻³"
+  limitations: ["отношение точечных оценок, не доверительный интервал отношения"]
+  report_sections: ["4.3"]
+
+- id: FAC-MET-122
+  kind: measurement
+  statement: "Максимальный FMR по подгруппам при общем пороге, MobileFaceNet (M0), F14"
+  value_ref: "summary:F14.by_model.M0.by_subgroup.indian_females.fmr"
+  format: pct
+  unit: fraction
+  source: "experiments/faces/F14_subgroup_fmr/summary.json"
+  status: confirmed
+  scope: "BFW, 8 подгрупп, общий порог FAR=10⁻³, индийские женщины"
+  limitations: ["один сид и одно разбиение", "пары внутри подгруппы не независимы"]
+  report_sections: ["4.3"]
+
+- id: FAC-TGT-003
+  kind: target
+  statement: "Целевой Recall@5 архивного поиска лиц"
+  value: 0.9
+  format: p2
+  source: "Заявка Zaf-547564, проект ТЗ"
+  status: confirmed
+  report_sections: ["1.9", "ПМИ 6.3"]
+
+- id: FAC-LEG-201
+  kind: measurement
+  statement: "RFW, ArcFace: точность по группам Caucasian / Indian / Asian / African"
+  value: "92,15 / 88,00 / 83,98 / 84,93 %"
+  format: raw
+  unit: text
+  source: "Wang M. et al. Racial Faces in the Wild [17]"
+  status: migrated
+  scope: "RFW, 2018"
+  limitations: ["чужая постановка", "порядок групп: Caucasian, Indian, Asian, African"]
+  report_sections: ["4.3"]
+
+- id: FAC-LEG-202
+  kind: measurement
+  statement: "RFW, GAC, обученный на BUPT-Balancedface: точность по группам Caucasian / Indian / Asian / African"
+  value: "96,20 / 94,98 / 94,87 / 94,77 %"
+  format: raw
+  unit: text
+  source: "Gong S. et al. Mitigating Face Recognition Bias via Group Adaptive Classifier [50]"
+  status: migrated
+  scope: "RFW, сбалансированное обучение"
+  limitations: ["чужая постановка", "порядок групп: Caucasian, Indian, Asian, African"]
+  report_sections: ["4.3"]
+
+- id: FAC-LEG-203
+  kind: measurement
+  statement: "CASIA-Face-Africa, ArcFace R100: Rank-1 без выравнивания и с выравниванием"
+  value: "36,8 % → 96,9 %"
+  format: raw
+  unit: text
+  source: "Muhammad J. et al. CASIA-Face-Africa [37]"
+  status: migrated
+  scope: "африканский набор, видимый диапазон"
+  limitations: ["чужая постановка", "эффект выравнивания, а не нашего контура"]
+  report_sections: ["1.10"]

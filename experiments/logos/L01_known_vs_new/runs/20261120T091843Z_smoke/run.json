@@ -1,0 +1,81 @@
+{
+  "run_id": "20261120T091843Z_smoke",
+  "experiment": "L01_known_vs_new",
+  "experiment_id": "L01",
+  "domain": "logos",
+  "started_at": "2026-11-20T09:18:43+00:00",
+  "note": "L01_smoke",
+  "command": [
+    "python",
+    "scripts/run_experiment_real.py",
+    "--limit",
+    "20",
+    "--exemplars",
+    "5",
+    "--detector",
+    "finetuned",
+    "--weights",
+    "models/stage1.pt",
+    "--encoder",
+    "/root/logo_detection/work/siglip_known_itii",
+    "--text-feature",
+    "--rule",
+    "--text-threshold",
+    "0.06",
+    "--min-final-score",
+    "1.3",
+    "--suppress-contained",
+    "--tag",
+    "smoke_known"
+  ],
+  "cwd": "/root/picvario-niokr",
+  "experiment_sha256": "a6e3409859ca369278e92947f012f7229b887e1cd4da723430bab2948ae23563",
+  "git": {
+    "git_commit": null,
+    "git_dirty": null,
+    "git_branch": null
+  },
+  "env": {
+    "python": "3.12.3",
+    "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cuda_visible_devices": null,
+    "torch": "2.14.0+cu130",
+    "transformers": "5.17.0",
+    "numpy": "2.5.3",
+    "PIL": "12.3.0",
+    "torch_cuda": "13.0",
+    "gpu": "NVIDIA A10"
+  },
+  "weights": [],
+  "status": "done",
+  "finished_at": "2026-11-20T09:19:01+00:00",
+  "exit_code": 0,
+  "artifacts": [
+    {
+      "file": "summary_smoke_known.json",
+      "bytes": 6482,
+      "sha256": "adc2f27f0459d02cef6c733d4db82edea605a42d3f7c9fd1ffe4af72dd89d628",
+      "source": "summary_smoke_known.json"
+    },
+    {
+      "file": "predictions_smoke_known.json",
+      "bytes": 7826,
+      "sha256": "7006abda409a2797601fb44ed647c0091c199d1458da8c865752fcbc0649d88f",
+      "source": "predictions_smoke_known.json"
+    },
+    {
+      "file": "diagnostics_smoke_known.json",
+      "bytes": 6618,
+      "sha256": "7f759979d83522cfe04a02f2d408376224b3e81122adb0db8c16012918fdc61c",
+      "source": "diagnostics_smoke_known.json"
+    },
+    {
+      "file": "truth_smoke_known.json",
+      "bytes": 1835,
+      "sha256": "517a13bd10d0980e27063af187cf99ac92ba20fdd5a6080dd295ca1b00853f41",
+      "source": "truth_smoke_known.json"
+    }
+  ],
+  "log_sha256": "42743d7f203c04b1bd8aa1d7dc2c3879fbc72fc6e10d50a8a1f26addb994e12d"
+}

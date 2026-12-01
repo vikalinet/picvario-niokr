@@ -1,0 +1,41 @@
+{
+  "id": "F04",
+  "protocol_version": "v1",
+  "domain": "faces",
+  "slug": "rfw_transfer",
+  "status": "draft",
+  "question": "Переносится ли вывод о разрыве с BFW на RFW",
+  "hypotheses": [
+    "H4: направление разрыва совпадает на двух наборах",
+    "H4: величина разрыва на RFW отличается от BFW больше, чем на 5 п.п."
+  ],
+  "estimand": "TAR@FAR=1e-3 и разрыв по четырём этническим группам RFW",
+  "unit_of_analysis": "пара",
+  "datasets": [
+    "rfw"
+  ],
+  "models": [
+    "M0+DET0+A0+C0",
+    "M1+DET0+A0+C0",
+    "M2+DET0+A0+C0"
+  ],
+  "metrics": [
+    "TAR@FAR=1e-3",
+    "subgroup_gap_pp"
+  ],
+  "seeds": [
+    7,
+    8,
+    9
+  ],
+  "statistics": {
+    "bootstrap_samples": 10000,
+    "ci": 0.95,
+    "cluster": "человек"
+  },
+  "outputs": [
+    "summary.json",
+    "figures/"
+  ],
+  "notes": "RFW даёт четыре группы без разбиения по полу: разрыв считается иначе, чем на BFW, и напрямую не сравнивается. M2 добавлен прогоном run_m2.sh на A10: локально весов antelopev2 нет, M0/M1 уже посчитаны на CPU."
+}

@@ -1,0 +1,60 @@
+{
+  "id": "L20",
+  "protocol_version": "v1",
+  "domain": "logos",
+  "slug": "detector_ensemble_rule",
+  "status": "done",
+  "question": "Меняется ли порядок способов слияния детекторов, если включить правило оценки и конфигурацию прежнего проекта (3 эталона, негативы, текстовый фильтр)",
+  "hypotheses": [
+    "H1: с правилом оценки WBF обгоняет Soft-NMS и NMS, как в прежнем проекте",
+    "H1: без правила порядок другой — Soft-NMS выше WBF",
+    "H0: разница между WBF и Soft-NMS в пределах 1,0 п.п. при обоих режимах"
+  ],
+  "estimand": "mAP@0,5 (VOC) на 600 кадрах QMUL-P для 47 брендов, уровень брендов; 3 эталона, logoness 0,015, негативы SigLIP, правило: близость + уверенность детектора + текстовый фильтр 0,06",
+  "unit_of_analysis": "кадр (кластер), иерархически бренд",
+  "datasets": [
+    "qmul_p_new"
+  ],
+  "pipeline": {
+    "detector": "D0 OWL-ViT | D2 Faster R-CNN без брендов зачёта | D3 WBF(D0+D2), а также nms/soft_nms/proben",
+    "encoder": "E3ft SigLIP без брендов зачёта",
+    "text": "T1 название бренда как текстовый признак",
+    "scoring": "S1: близость + уверенность детектора + текстовый фильтр",
+    "calibration": "C1: логистическая калибровка L19 на dev, зафиксирована",
+    "synthetic": null,
+    "max_area_fraction": 0.9
+  },
+  "exemplars": [
+    3
+  ],
+  "shots": [],
+  "gallery_sizes": [],
+  "k_values": [],
+  "subgroups": [],
+  "seeds": [
+    7
+  ],
+  "metrics": [
+    "mAP@0.5 (VOC)",
+    "precision",
+    "recall",
+    "proposal_recall@0.5",
+    "Recall@1 (GT)",
+    "sec_per_image"
+  ],
+  "statistics": {
+    "bootstrap_samples": 10000,
+    "ci": 0.95,
+    "cluster": "кадр"
+  },
+  "outputs": [
+    "summary.json",
+    "matrix.md"
+  ],
+  "notes": "Повтор конфигурации прежнего проекта detector_union: 3 эталона, negatives siglip, logoness 0.015, text-feature и правило 0.06. Нужен, чтобы отделить эффект правила от эффекта слияния; калибровка берётся из L19, чтобы не менять ещё и её.",
+  "models": [
+    "D0+E3+S1",
+    "D2+E3+S1",
+    "D3+E3+S1"
+  ]
+}

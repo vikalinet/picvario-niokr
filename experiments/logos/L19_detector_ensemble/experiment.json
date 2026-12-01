@@ -1,0 +1,63 @@
+{
+  "id": "L19",
+  "protocol_version": "v1",
+  "domain": "logos",
+  "slug": "detector_ensemble",
+  "status": "done",
+  "question": "Даёт ли объединение детекторов через WBF выигрыш на новых брендах, если калибровка зафиксирована на dev до теста",
+  "hypotheses": [
+    "H1: WBF(D0+D2) выше каждого детектора по mAP@0,5 на новых брендах",
+    "H1: выигрыш WBF больше, чем у nms/soft_nms при той же калибровке",
+    "H0: разница между способами слияния в пределах шумового порога 1,0 п.п."
+  ],
+  "estimand": "mAP@0,5 (VOC) на 600 кадрах QMUL-P, уровень брендов; калибровка уверенности детекторов подобрана на 200 dev-кадрах и зафиксирована до теста",
+  "unit_of_analysis": "кадр (кластер), иерархически бренд",
+  "datasets": [
+    "qmul_p_new"
+  ],
+  "pipeline": {
+    "detector": "D0 OWL-ViT | D2 Faster R-CNN без брендов зачёта | D3 WBF(D0+D2) | варианты nms/soft_nms/proben",
+    "encoder": "E3ft SigLIP без брендов зачёта",
+    "text": null,
+    "scoring": "S1, без порогов",
+    "calibration": "C1: логистическая калибровка на dev, зафиксирована",
+    "synthetic": null,
+    "max_area_fraction": 0.9
+  },
+  "exemplars": [
+    5
+  ],
+  "shots": [],
+  "gallery_sizes": [],
+  "k_values": [],
+  "subgroups": [],
+  "seeds": [
+    7,
+    8,
+    9
+  ],
+  "metrics": [
+    "mAP@0.5 (VOC)",
+    "precision",
+    "recall",
+    "proposal_recall@0.5",
+    "Recall@1 (GT)",
+    "sec_per_image"
+  ],
+  "statistics": {
+    "bootstrap_samples": 10000,
+    "ci": 0.95,
+    "cluster": "кадр"
+  },
+  "outputs": [
+    "summary.json",
+    "matrix.md",
+    "calibration/"
+  ],
+  "notes": "Оценки детекторов переводятся в вероятность на dev QMUL-P; тест открывается после фиксации JSON. Для сценария new используется detector_new, а не stage1: stage1 видел бренды зачёта и дал бы утечку. OWLv2 в матрицу не включён: он уже измерен в L05, а его цена на кадр удваивает прогон.",
+  "models": [
+    "D0+E3+S1",
+    "D2+E3+S1",
+    "D3+E3+S1"
+  ]
+}

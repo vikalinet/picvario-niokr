@@ -1,0 +1,726 @@
+{
+  "experiment": "L01_known_vs_new",
+  "domain": "logos",
+  "created_at": "2026-11-20T10:51:52+00:00",
+  "seed": 7,
+  "images": 600,
+  "classes": 56,
+  "exemplars": 5,
+  "top_k": 10,
+  "scoring": "правило оценки: близость + уверенность детектора + текстовый фильтр",
+  "manifest": {
+    "path": "data/raw/qmul_openlogo/subset_manifest.json",
+    "sha256": "70294055f318e971a711524f55ea2cd0c3ada15b67dc579ae307e66e8737bdac"
+  },
+  "by_scenario": {
+    "known_bal600": {
+      "label": "Знакомые бренды, точка «Баланс»",
+      "scenario": "known",
+      "point": "balance",
+      "run_id": null,
+      "metrics": {
+        "mAP@0.5 (VOC)": 0.6254,
+        "precision": 0.6979,
+        "recall": 0.6563,
+        "FPR (1 - precision)": 0.3021,
+        "proposal_recall@0.5": 0.7353,
+        "classification_accuracy_on_hits": 0.9749,
+        "recognition_on_true_boxes": 0.9471,
+        "sec_per_image": 0.12
+      },
+      "metrics_brands": {
+        "mAP@0.5 (VOC)": 0.6878,
+        "brands": 47,
+        "variants": 62
+      }
+    },
+    "known_recall600": {
+      "label": "Знакомые бренды, точка «Полнота»",
+      "scenario": "known",
+      "point": "recall",
+      "run_id": null,
+      "metrics": {
+        "mAP@0.5 (VOC)": 0.6386,
+        "precision": 0.454,
+        "recall": 0.6849,
+        "FPR (1 - precision)": 0.546,
+        "proposal_recall@0.5": 0.7353,
+        "classification_accuracy_on_hits": 0.9749,
+        "recognition_on_true_boxes": 0.9471,
+        "sec_per_image": 0.12
+      },
+      "metrics_brands": {
+        "mAP@0.5 (VOC)": 0.7048,
+        "brands": 47,
+        "variants": 62
+      }
+    },
+    "new_bal600": {
+      "label": "Новые бренды, точка «Баланс»",
+      "scenario": "new",
+      "point": "balance",
+      "run_id": null,
+      "metrics": {
+        "mAP@0.5 (VOC)": 0.2191,
+        "precision": 0.7854,
+        "recall": 0.2613,
+        "FPR (1 - precision)": 0.2146,
+        "proposal_recall@0.5": 0.6395,
+        "classification_accuracy_on_hits": 0.8397,
+        "recognition_on_true_boxes": 0.7639,
+        "sec_per_image": 0.13
+      },
+      "metrics_brands": {
+        "mAP@0.5 (VOC)": 0.2676,
+        "brands": 47,
+        "variants": 62
+      }
+    },
+    "new_recall600": {
+      "label": "Новые бренды, точка «Полнота»",
+      "scenario": "new",
+      "point": "recall",
+      "run_id": null,
+      "metrics": {
+        "mAP@0.5 (VOC)": 0.4043,
+        "precision": 0.4392,
+        "recall": 0.4765,
+        "FPR (1 - precision)": 0.5608,
+        "proposal_recall@0.5": 0.6395,
+        "classification_accuracy_on_hits": 0.8397,
+        "recognition_on_true_boxes": 0.7639,
+        "sec_per_image": 0.12
+      },
+      "metrics_brands": {
+        "mAP@0.5 (VOC)": 0.4672,
+        "brands": 47,
+        "variants": 62
+      }
+    },
+    "known_stage1_bal600": {
+      "label": "Справочно: знакомые бренды на весах stage1, «Баланс»",
+      "scenario": "known_ref",
+      "point": "balance",
+      "run_id": null,
+      "metrics": {
+        "mAP@0.5 (VOC)": 0.6914,
+        "precision": 0.7044,
+        "recall": 0.7109,
+        "FPR (1 - precision)": 0.2956,
+        "proposal_recall@0.5": 0.7689,
+        "classification_accuracy_on_hits": 0.9727,
+        "recognition_on_true_boxes": 0.9471,
+        "sec_per_image": 0.12
+      },
+      "metrics_brands": {
+        "mAP@0.5 (VOC)": 0.7599,
+        "brands": 47,
+        "variants": 62
+      }
+    },
+    "known_stage1_recall600": {
+      "label": "Справочно: знакомые бренды на весах stage1, «Полнота»",
+      "scenario": "known_ref",
+      "point": "recall",
+      "run_id": null,
+      "metrics": {
+        "mAP@0.5 (VOC)": 0.7023,
+        "precision": 0.4832,
+        "recall": 0.7269,
+        "FPR (1 - precision)": 0.5168,
+        "proposal_recall@0.5": 0.7689,
+        "classification_accuracy_on_hits": 0.9727,
+        "recognition_on_true_boxes": 0.9471,
+        "sec_per_image": 0.12
+      },
+      "metrics_brands": {
+        "mAP@0.5 (VOC)": 0.7738,
+        "brands": 47,
+        "variants": 62
+      }
+    }
+  },
+  "gap": {
+    "balance": {
+      "known": "known_balance",
+      "new": "new_balance",
+      "delta": {
+        "mAP@0.5 (VOC)": 0.4063,
+        "precision": -0.0875,
+        "recall": 0.395,
+        "proposal_recall@0.5": 0.0958,
+        "classification_accuracy_on_hits": 0.1352,
+        "recognition_on_true_boxes": 0.1832
+      },
+      "delta_brands": {
+        "mAP@0.5 (VOC)": 0.4202
+      }
+    },
+    "recall": {
+      "known": "known_recall",
+      "new": "new_recall",
+      "delta": {
+        "mAP@0.5 (VOC)": 0.2343,
+        "precision": 0.0148,
+        "recall": 0.2084,
+        "proposal_recall@0.5": 0.0958,
+        "classification_accuracy_on_hits": 0.1352,
+        "recognition_on_true_boxes": 0.1832
+      },
+      "delta_brands": {
+        "mAP@0.5 (VOC)": 0.2376
+      }
+    }
+  },
+  "note": "Замеры L01 на одних и тех же 600 кадрах. known и new различаются обеими ступенями; разрыв в одной рабочей точке и есть величина переноса, а абсолютные значения — качество в конкретном сценарии.",
+  "analysis": {
+    "source": "work\\remote_l01",
+    "frames": 600,
+    "resamples": 10000,
+    "seed": 7,
+    "cluster": "кадр",
+    "points": {
+      "recall": {
+        "threshold": 0.0,
+        "known": {
+          "mAP_frame": 0.6386,
+          "mAP_brand": 0.7048,
+          "precision": 0.454,
+          "recall": 0.6849,
+          "predictions": 1795,
+          "objects": 1190
+        },
+        "new": {
+          "mAP_frame": 0.4043,
+          "mAP_brand": 0.4672,
+          "precision": 0.4392,
+          "recall": 0.4765,
+          "predictions": 1291,
+          "objects": 1190
+        },
+        "gap": {
+          "mAP_frame": 0.2343,
+          "mAP_brand": 0.2376,
+          "precision": 0.0148,
+          "recall": 0.2084
+        },
+        "ci": {
+          "known": {
+            "mAP_frame": {
+              "mean": 0.6653,
+              "ci_low": 0.623,
+              "ci_high": 0.7099
+            },
+            "mAP_brand": {
+              "mean": 0.7269,
+              "ci_low": 0.688,
+              "ci_high": 0.7664
+            },
+            "precision": {
+              "mean": 0.4542,
+              "ci_low": 0.4301,
+              "ci_high": 0.4791
+            },
+            "recall": {
+              "mean": 0.6894,
+              "ci_low": 0.5781,
+              "ci_high": 0.779
+            }
+          },
+          "new": {
+            "mAP_frame": {
+              "mean": 0.4294,
+              "ci_low": 0.3915,
+              "ci_high": 0.4689
+            },
+            "mAP_brand": {
+              "mean": 0.4905,
+              "ci_low": 0.4523,
+              "ci_high": 0.5301
+            },
+            "precision": {
+              "mean": 0.4393,
+              "ci_low": 0.4059,
+              "ci_high": 0.4734
+            },
+            "recall": {
+              "mean": 0.4792,
+              "ci_low": 0.4086,
+              "ci_high": 0.5437
+            }
+          },
+          "gap": {
+            "mAP_frame": {
+              "mean": 0.2359,
+              "ci_low": 0.1971,
+              "ci_high": 0.2745
+            },
+            "mAP_brand": {
+              "mean": 0.2364,
+              "ci_low": 0.2016,
+              "ci_high": 0.2718
+            },
+            "precision": {
+              "mean": 0.015,
+              "ci_low": -0.0169,
+              "ci_high": 0.0468
+            },
+            "recall": {
+              "mean": 0.2102,
+              "ci_low": 0.1557,
+              "ci_high": 0.2616
+            }
+          }
+        }
+      },
+      "balance": {
+        "threshold": 1.3,
+        "known": {
+          "mAP_frame": 0.6254,
+          "mAP_brand": 0.6878,
+          "precision": 0.6979,
+          "recall": 0.6563,
+          "predictions": 1119,
+          "objects": 1190
+        },
+        "new": {
+          "mAP_frame": 0.2191,
+          "mAP_brand": 0.2676,
+          "precision": 0.7854,
+          "recall": 0.2613,
+          "predictions": 396,
+          "objects": 1190
+        },
+        "gap": {
+          "mAP_frame": 0.4063,
+          "mAP_brand": 0.4202,
+          "precision": -0.0875,
+          "recall": 0.395
+        },
+        "ci": {
+          "known": {
+            "mAP_frame": {
+              "mean": 0.6511,
+              "ci_low": 0.609,
+              "ci_high": 0.6945
+            },
+            "mAP_brand": {
+              "mean": 0.7095,
+              "ci_low": 0.6711,
+              "ci_high": 0.7488
+            },
+            "precision": {
+              "mean": 0.6982,
+              "ci_low": 0.6652,
+              "ci_high": 0.7307
+            },
+            "recall": {
+              "mean": 0.6613,
+              "ci_low": 0.5509,
+              "ci_high": 0.7473
+            }
+          },
+          "new": {
+            "mAP_frame": {
+              "mean": 0.2393,
+              "ci_low": 0.2079,
+              "ci_high": 0.2741
+            },
+            "mAP_brand": {
+              "mean": 0.2831,
+              "ci_low": 0.2468,
+              "ci_high": 0.3229
+            },
+            "precision": {
+              "mean": 0.7853,
+              "ci_low": 0.7379,
+              "ci_high": 0.8324
+            },
+            "recall": {
+              "mean": 0.2634,
+              "ci_low": 0.215,
+              "ci_high": 0.3071
+            }
+          },
+          "gap": {
+            "mAP_frame": {
+              "mean": 0.4118,
+              "ci_low": 0.3693,
+              "ci_high": 0.4539
+            },
+            "mAP_brand": {
+              "mean": 0.4264,
+              "ci_low": 0.3873,
+              "ci_high": 0.4657
+            },
+            "precision": {
+              "mean": -0.087,
+              "ci_low": -0.1337,
+              "ci_high": -0.0402
+            },
+            "recall": {
+              "mean": 0.3979,
+              "ci_low": 0.3245,
+              "ci_high": 0.461
+            }
+          }
+        }
+      }
+    },
+    "pr": [
+      {
+        "threshold": 0.0,
+        "known": {
+          "mAP_frame": 0.6386,
+          "mAP_brand": 0.7048,
+          "precision": 0.454,
+          "recall": 0.6849,
+          "predictions": 1795,
+          "objects": 1190
+        },
+        "new": {
+          "mAP_frame": 0.4043,
+          "mAP_brand": 0.4672,
+          "precision": 0.4392,
+          "recall": 0.4765,
+          "predictions": 1291,
+          "objects": 1190
+        }
+      },
+      {
+        "threshold": 0.8,
+        "known": {
+          "mAP_frame": 0.6386,
+          "mAP_brand": 0.7048,
+          "precision": 0.5113,
+          "recall": 0.6849,
+          "predictions": 1594,
+          "objects": 1190
+        },
+        "new": {
+          "mAP_frame": 0.377,
+          "mAP_brand": 0.4334,
+          "precision": 0.5928,
+          "recall": 0.4319,
+          "predictions": 867,
+          "objects": 1190
+        }
+      },
+      {
+        "threshold": 1.0,
+        "known": {
+          "mAP_frame": 0.6378,
+          "mAP_brand": 0.7041,
+          "precision": 0.5904,
+          "recall": 0.6832,
+          "predictions": 1377,
+          "objects": 1190
+        },
+        "new": {
+          "mAP_frame": 0.3458,
+          "mAP_brand": 0.3915,
+          "precision": 0.6492,
+          "recall": 0.395,
+          "predictions": 724,
+          "objects": 1190
+        }
+      },
+      {
+        "threshold": 1.1,
+        "known": {
+          "mAP_frame": 0.6361,
+          "mAP_brand": 0.702,
+          "precision": 0.6275,
+          "recall": 0.6782,
+          "predictions": 1286,
+          "objects": 1190
+        },
+        "new": {
+          "mAP_frame": 0.334,
+          "mAP_brand": 0.3749,
+          "precision": 0.6872,
+          "recall": 0.3748,
+          "predictions": 649,
+          "objects": 1190
+        }
+      },
+      {
+        "threshold": 1.3,
+        "known": {
+          "mAP_frame": 0.6254,
+          "mAP_brand": 0.6878,
+          "precision": 0.6979,
+          "recall": 0.6563,
+          "predictions": 1119,
+          "objects": 1190
+        },
+        "new": {
+          "mAP_frame": 0.2191,
+          "mAP_brand": 0.2676,
+          "precision": 0.7854,
+          "recall": 0.2613,
+          "predictions": 396,
+          "objects": 1190
+        }
+      },
+      {
+        "threshold": 1.5,
+        "known": {
+          "mAP_frame": 0.5914,
+          "mAP_brand": 0.6528,
+          "precision": 0.757,
+          "recall": 0.6176,
+          "predictions": 971,
+          "objects": 1190
+        },
+        "new": {
+          "mAP_frame": 0.094,
+          "mAP_brand": 0.1156,
+          "precision": 0.8168,
+          "recall": 0.0899,
+          "predictions": 131,
+          "objects": 1190
+        }
+      },
+      {
+        "threshold": 1.7,
+        "known": {
+          "mAP_frame": 0.5485,
+          "mAP_brand": 0.6055,
+          "precision": 0.8269,
+          "recall": 0.5622,
+          "predictions": 809,
+          "objects": 1190
+        },
+        "new": {
+          "mAP_frame": 0.0071,
+          "mAP_brand": 0.0085,
+          "precision": 0.8889,
+          "recall": 0.0067,
+          "predictions": 9,
+          "objects": 1190
+        }
+      }
+    ]
+  },
+  "updated_at": "2026-11-23T23:46:43+00:00",
+  "seeds": {
+    "7": {
+      "known_recall": {
+        "mAP_frame": 0.6386,
+        "mAP_brand": 0.7048,
+        "precision": 0.454,
+        "recall": 0.6849
+      },
+      "new_recall": {
+        "mAP_frame": 0.4043,
+        "mAP_brand": 0.4672,
+        "precision": 0.4392,
+        "recall": 0.4765
+      },
+      "known_balance": {
+        "mAP_frame": 0.6254,
+        "mAP_brand": 0.6878,
+        "precision": 0.6979,
+        "recall": 0.6563
+      },
+      "new_balance": {
+        "mAP_frame": 0.2191,
+        "mAP_brand": 0.2676,
+        "precision": 0.7854,
+        "recall": 0.2613
+      },
+      "gap_recall_pp": 23.76,
+      "gap_balance_pp": 42.02
+    },
+    "8": {
+      "known_recall": {
+        "mAP_frame": 0.5984,
+        "mAP_brand": 0.7133,
+        "precision": 0.4515,
+        "recall": 0.6889
+      },
+      "new_recall": {
+        "mAP_frame": 0.4255,
+        "mAP_brand": 0.5021,
+        "precision": 0.3375,
+        "recall": 0.5418
+      },
+      "known_balance": {
+        "mAP_frame": 0.5823,
+        "mAP_brand": 0.6932,
+        "precision": 0.6667,
+        "recall": 0.6593
+      },
+      "new_balance": {
+        "mAP_frame": 0.391,
+        "mAP_brand": 0.4594,
+        "precision": 0.5573,
+        "recall": 0.4725
+      },
+      "gap_recall_pp": 21.12,
+      "gap_balance_pp": 23.38
+    },
+    "9": {
+      "known_recall": {
+        "mAP_frame": 0.5741,
+        "mAP_brand": 0.7021,
+        "precision": 0.4845,
+        "recall": 0.7056
+      },
+      "new_recall": {
+        "mAP_frame": 0.4249,
+        "mAP_brand": 0.5143,
+        "precision": 0.3292,
+        "recall": 0.5481
+      },
+      "known_balance": {
+        "mAP_frame": 0.5492,
+        "mAP_brand": 0.6704,
+        "precision": 0.676,
+        "recall": 0.6667
+      },
+      "new_balance": {
+        "mAP_frame": 0.3889,
+        "mAP_brand": 0.4708,
+        "precision": 0.5236,
+        "recall": 0.4797
+      },
+      "gap_recall_pp": 18.78,
+      "gap_balance_pp": 19.96
+    }
+  },
+  "seed_aggregates": {
+    "known_recall": {
+      "mAP_brand": {
+        "values": [
+          0.7048,
+          0.7133,
+          0.7021
+        ],
+        "mean": 0.7067,
+        "range": [
+          0.7021,
+          0.7133
+        ]
+      },
+      "mAP_frame": {
+        "values": [
+          0.6386,
+          0.5984,
+          0.5741
+        ],
+        "mean": 0.6037,
+        "range": [
+          0.5741,
+          0.6386
+        ]
+      }
+    },
+    "new_recall": {
+      "mAP_brand": {
+        "values": [
+          0.4672,
+          0.5021,
+          0.5143
+        ],
+        "mean": 0.4945,
+        "range": [
+          0.4672,
+          0.5143
+        ]
+      },
+      "mAP_frame": {
+        "values": [
+          0.4043,
+          0.4255,
+          0.4249
+        ],
+        "mean": 0.4182,
+        "range": [
+          0.4043,
+          0.4255
+        ]
+      }
+    },
+    "known_balance": {
+      "mAP_brand": {
+        "values": [
+          0.6878,
+          0.6932,
+          0.6704
+        ],
+        "mean": 0.6838,
+        "range": [
+          0.6704,
+          0.6932
+        ]
+      },
+      "mAP_frame": {
+        "values": [
+          0.6254,
+          0.5823,
+          0.5492
+        ],
+        "mean": 0.5856,
+        "range": [
+          0.5492,
+          0.6254
+        ]
+      }
+    },
+    "new_balance": {
+      "mAP_brand": {
+        "values": [
+          0.2676,
+          0.4594,
+          0.4708
+        ],
+        "mean": 0.3993,
+        "range": [
+          0.2676,
+          0.4708
+        ]
+      },
+      "mAP_frame": {
+        "values": [
+          0.2191,
+          0.391,
+          0.3889
+        ],
+        "mean": 0.333,
+        "range": [
+          0.2191,
+          0.391
+        ]
+      }
+    }
+  },
+  "seed_gaps": {
+    "recall_pp": {
+      "values": [
+        23.76,
+        21.12,
+        18.78
+      ],
+      "mean": 21.22,
+      "range": [
+        18.78,
+        23.76
+      ]
+    },
+    "balance_pp": {
+      "values": [
+        42.02,
+        23.38,
+        19.96
+      ],
+      "mean": 28.45,
+      "range": [
+        19.96,
+        42.02
+      ]
+    }
+  },
+  "note_seeds": "Сид 7 — исходный прогон; сиды 8/9 — повторы с другим разбиением и эталонами."
+}

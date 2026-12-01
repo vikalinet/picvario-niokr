@@ -1,0 +1,91 @@
+{
+  "run_id": "20261123T205943Z_seed8_new_bal600",
+  "experiment": "L01_known_vs_new",
+  "experiment_id": "L01",
+  "domain": "logos",
+  "started_at": "2026-11-23T21:55:56+00:00",
+  "note": "new, точка «Баланс», 600 кадров",
+  "command": [
+    "python",
+    "scripts/run_experiment_real.py",
+    "--top-k",
+    "10",
+    "--exemplars",
+    "5",
+    "--detector",
+    "finetuned",
+    "--weights",
+    "work/L01_known_vs_new/seed8/detector_new.pt",
+    "--encoder",
+    "work/L01_known_vs_new/seed8/siglip_broad",
+    "--manifest",
+    "work/L01_known_vs_new/seed8/subset_manifest.json",
+    "--text-feature",
+    "--rule",
+    "--text-threshold",
+    "0.06",
+    "--min-final-score",
+    "1.3",
+    "--background-prototypes",
+    "120",
+    "--suppress-contained",
+    "--tag",
+    "new_bal600"
+  ],
+  "cwd": "/root/picvario-niokr",
+  "experiment_sha256": "e0f14d95cca4e2dc802ea54e618acf524e390d7e722078db685d8d6672a7b47a",
+  "git": {
+    "git_commit": null,
+    "git_dirty": null,
+    "git_branch": null
+  },
+  "env": {
+    "python": "3.12.3",
+    "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cuda_visible_devices": null,
+    "torch": "2.14.0+cu130",
+    "transformers": "5.17.0",
+    "numpy": "2.5.3",
+    "PIL": "12.3.0",
+    "torch_cuda": "13.0",
+    "gpu": "NVIDIA A10"
+  },
+  "weights": [
+    {
+      "path": "work/L01_known_vs_new/seed8/detector_new.pt",
+      "sha256": "9db4b2164834b541849f3df2ef59df7d6ba5c10fb22c0fa49bcf3a9f9b5abd5e",
+      "bytes": 173406425
+    }
+  ],
+  "status": "done",
+  "finished_at": "2026-11-23T21:57:34+00:00",
+  "exit_code": 0,
+  "artifacts": [
+    {
+      "file": "summary_new_bal600.json",
+      "bytes": 7061,
+      "sha256": "0b9b2d157c0bfef0d56c63b6eb4d78bfd90e638c5fd0f6a9df13b7fcbf5b75c0",
+      "source": "summary_new_bal600.json"
+    },
+    {
+      "file": "predictions_new_bal600.json",
+      "bytes": 190266,
+      "sha256": "71156e185f70f08c41238a316a8b067c05ce61e513b26cb513e335b89bbb96c7",
+      "source": "predictions_new_bal600.json"
+    },
+    {
+      "file": "diagnostics_new_bal600.json",
+      "bytes": 301676,
+      "sha256": "668916fdd3b2af307d9853d731290c2e2c14c1ff3933053be9e7c4785195f491",
+      "source": "diagnostics_new_bal600.json"
+    },
+    {
+      "file": "truth_new_bal600.json",
+      "bytes": 75202,
+      "sha256": "532f99cf4b241c4438bf32021ae9ca57c81d8d9746dd7ccbcb656d10c0e43215",
+      "source": "truth_new_bal600.json"
+    }
+  ],
+  "log_sha256": "fe65ea99ef44568e2b639ff1047a3080cdd5b3695ec577119df211bb76cd009d"
+}

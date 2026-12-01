@@ -1,0 +1,91 @@
+{
+  "run_id": "20261123T205943Z_seed8_known_bal600",
+  "experiment": "L01_known_vs_new",
+  "experiment_id": "L01",
+  "domain": "logos",
+  "started_at": "2026-11-23T21:52:31+00:00",
+  "note": "known, точка «Баланс», 600 кадров",
+  "command": [
+    "python",
+    "scripts/run_experiment_real.py",
+    "--top-k",
+    "10",
+    "--exemplars",
+    "5",
+    "--detector",
+    "finetuned",
+    "--weights",
+    "work/L01_known_vs_new/seed8/detector_known.pt",
+    "--encoder",
+    "work/L01_known_vs_new/seed8/siglip_known",
+    "--manifest",
+    "work/L01_known_vs_new/seed8/subset_manifest.json",
+    "--text-feature",
+    "--rule",
+    "--text-threshold",
+    "0.06",
+    "--min-final-score",
+    "1.3",
+    "--background-prototypes",
+    "120",
+    "--suppress-contained",
+    "--tag",
+    "known_bal600"
+  ],
+  "cwd": "/root/picvario-niokr",
+  "experiment_sha256": "e0f14d95cca4e2dc802ea54e618acf524e390d7e722078db685d8d6672a7b47a",
+  "git": {
+    "git_commit": null,
+    "git_dirty": null,
+    "git_branch": null
+  },
+  "env": {
+    "python": "3.12.3",
+    "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cuda_visible_devices": null,
+    "torch": "2.14.0+cu130",
+    "transformers": "5.17.0",
+    "numpy": "2.5.3",
+    "PIL": "12.3.0",
+    "torch_cuda": "13.0",
+    "gpu": "NVIDIA A10"
+  },
+  "weights": [
+    {
+      "path": "work/L01_known_vs_new/seed8/detector_known.pt",
+      "sha256": "8012f06e29d91286e56672ec6fa21c2229b0710fbb49d582617e2a969f2baf5b",
+      "bytes": 173407245
+    }
+  ],
+  "status": "done",
+  "finished_at": "2026-11-23T21:54:18+00:00",
+  "exit_code": 0,
+  "artifacts": [
+    {
+      "file": "summary_known_bal600.json",
+      "bytes": 7067,
+      "sha256": "2a5abd6c199396c6a2b29873390cfa791ec3d69530eac667911d7201a4132802",
+      "source": "summary_known_bal600.json"
+    },
+    {
+      "file": "predictions_known_bal600.json",
+      "bytes": 222389,
+      "sha256": "a6c78ed96ecaf01bbf5d2189f76da2e310a3e5dc8abaf6a461d679fd0916851a",
+      "source": "predictions_known_bal600.json"
+    },
+    {
+      "file": "diagnostics_known_bal600.json",
+      "bytes": 301326,
+      "sha256": "cfbbf361d9fbf34c9c8f8344fcee0d0583c1044b483633a03f66109f9630429d",
+      "source": "diagnostics_known_bal600.json"
+    },
+    {
+      "file": "truth_known_bal600.json",
+      "bytes": 75202,
+      "sha256": "532f99cf4b241c4438bf32021ae9ca57c81d8d9746dd7ccbcb656d10c0e43215",
+      "source": "truth_known_bal600.json"
+    }
+  ],
+  "log_sha256": "7736fb3a19a39c7edb7d260eba854aec070bea502923939bddf56db03d7fcc21"
+}

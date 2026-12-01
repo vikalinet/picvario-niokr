@@ -1,0 +1,40 @@
+{
+  "id": "F09",
+  "protocol_version": "v1",
+  "domain": "faces",
+  "slug": "privacy_blur",
+  "status": "done",
+  "question": "Как влияет обязательный блюр и минимизация данных на качество",
+  "hypotheses": [
+    "H9: блюр фона не меняет TAR больше, чем на шумовой порог",
+    "H9: блюр лица делает верификацию нерешаемой — это ограничение, а не результат"
+  ],
+  "estimand": "TAR@FAR=1e-3 при трёх режимах приватности",
+  "unit_of_analysis": "человек",
+  "datasets": [
+    "bfw"
+  ],
+  "models": [
+    "M1+DET0+A0+C0",
+    "M1+DET0+A0+C0 + блюр фона"
+  ],
+  "metrics": [
+    "TAR@FAR=1e-3",
+    "subgroup_gap_pp"
+  ],
+  "seeds": [
+    7,
+    8,
+    9
+  ],
+  "statistics": {
+    "bootstrap_samples": 10000,
+    "ci": 0.95,
+    "cluster": "человек"
+  },
+  "outputs": [
+    "summary.json",
+    "figures/"
+  ],
+  "notes": "Нужно для раздела о POPIA: показывает, что приватность достигается минимизацией данных, а не порчей изображения."
+}

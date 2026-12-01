@@ -1,0 +1,150 @@
+# Перенесённые факты по лицам.
+#
+# Числа взяты из раннего контура этого проекта `face_recognition` (BFW, 5 фолдов,
+# TAR@FAR=10⁻³, общий порог). Это результаты раннего контура этого проекта, а не текущие прогоны
+# этого репозитория: после полного перепрогона F01/F02 они заменяются на
+# confirmed-факты из summary.json.
+
+- id: FAC-LEG-100
+  kind: measurement
+  statement: "MobileFaceNet: TAR@FAR=10⁻³ на BFW"
+  value: 0.844
+  unit: fraction
+  format: p4
+  source: "face_recognition/experiments/2026-10-17_backbones_bfw/README.md, итог"
+  status: migrated
+  scope: "BFW, 5 фолдов, общий порог, 800 человек"
+  limitations: ["перенесённый результат, не перепрогнан", "не F01", "ResNet100 обучен на другом наборе"]
+  report_sections: ["4.3"]
+
+- id: FAC-LEG-101
+  kind: measurement
+  statement: "MobileFaceNet: разрыв TAR между подгруппами на BFW"
+  value: 18.0
+  unit: pp
+  format: pp
+  source: "face_recognition/experiments/2026-10-17_backbones_bfw/README.md, итог"
+  status: migrated
+  scope: "BFW, 8 подгрупп, общий порог"
+  limitations: ["перенесённый результат, не перепрогнан", "не F02", "цель 2 п.п. не достигается"]
+  report_sections: ["4.3"]
+
+- id: FAC-LEG-102
+  kind: measurement
+  statement: "ResNet50: TAR@FAR=10⁻³ на BFW"
+  value: 0.898
+  unit: fraction
+  format: p4
+  source: "face_recognition/experiments/2026-10-17_backbones_bfw/README.md, итог"
+  status: migrated
+  scope: "BFW, 5 фолдов, общий порог, 800 человек"
+  limitations: ["перенесённый результат, не перепрогнан", "не F01"]
+  report_sections: ["4.3"]
+
+- id: FAC-LEG-103
+  kind: measurement
+  statement: "ResNet50: разрыв TAR между подгруппами на BFW"
+  value: 12.5
+  unit: pp
+  format: pp
+  source: "face_recognition/experiments/2026-10-17_backbones_bfw/README.md, итог"
+  status: migrated
+  scope: "BFW, 8 подгрупп, общий порог"
+  limitations: ["перенесённый результат, не перепрогнан", "не F02", "цель 2 п.п. не достигается"]
+  report_sections: ["4.3"]
+
+- id: FAC-LEG-104
+  kind: measurement
+  statement: "ResNet100: TAR@FAR=10⁻³ на BFW"
+  value: 0.906
+  unit: fraction
+  format: p4
+  source: "face_recognition/experiments/2026-10-17_backbones_bfw/README.md, итог"
+  status: migrated
+  scope: "BFW, 5 фолдов, общий порог, 800 человек"
+  limitations: ["перенесённый результат, не перепрогнан", "не F01", "ResNet100 обучен на Glint360K, а не WebFace600K"]
+  report_sections: ["4.3"]
+
+- id: FAC-LEG-105
+  kind: measurement
+  statement: "ResNet100: разрыв TAR между подгруппами на BFW"
+  value: 11.0
+  unit: pp
+  format: pp
+  source: "face_recognition/experiments/2026-10-17_backbones_bfw/README.md, итог"
+  status: migrated
+  scope: "BFW, 8 подгрупп, общий порог"
+  limitations: ["перенесённый результат, не перепрогнан", "не F02", "цель 2 п.п. не достигается"]
+  report_sections: ["4.3"]
+
+- id: FAC-LEG-106
+  kind: measurement
+  statement: "Recall@5 при галерее k=1/3/5 на BFW для трёх моделей"
+  value: "MobileFaceNet: 90,9 / 95,8 / 96,4 %; ResNet50: 92,1 / 96,0 / 96,5 %; ResNet100: 92,4 / 96,1 / 96,5 %"
+  unit: text
+  format: raw
+  source: "face_recognition/experiments/2026-10-17_backbones_bfw/README.md, итог"
+  status: migrated
+  scope: "BFW, 800 человек, галерея k фото на человека"
+  limitations: ["перенесённый результат, не перепрогнан", "не F01/F05"]
+  report_sections: ["4.3"]
+
+- id: FAC-LEG-107
+  kind: measurement
+  statement: "Исследовательская конфигурация: MobileFaceNet int8, TAR и разрыв на BFW"
+  value: "TAR 79,8 % (поканальное) / 79,0 % (потензорное); разрыв 21,3 / 21,7 п.п."
+  unit: text
+  format: raw
+  source: "face_recognition/experiments/2026-10-19_compression_skin_tone/README.md, итог"
+  status: migrated
+  scope: "BFW, статическое int8 QDQ, калибровка на 256 лицах"
+  limitations: ["перенесённый результат, не перепрогнан", "не F07", "QDQ на CUDA моделирует округление, но не скорость"]
+  report_sections: ["4.3"]
+
+- id: FAC-LEG-108
+  kind: measurement
+  statement: "ResNet50 int8: TAR и разрыв на BFW"
+  value: "TAR 89,4 % (поканальное) / 89,3 % (потензорное); разрыв 13,1 / 13,3 п.п."
+  unit: text
+  format: raw
+  source: "face_recognition/experiments/2026-10-19_compression_skin_tone/README.md, итог"
+  status: migrated
+  scope: "BFW, статическое int8 QDQ, калибровка на 256 лицах"
+  limitations: ["перенесённый результат, не перепрогнан", "не F07", "скорость int8 не мерилась"]
+  report_sections: ["4.3"]
+
+- id: FAC-LEG-109
+  kind: measurement
+  statement: "Разрыв TAR по тону кожи (ITA) и по этничности × полу"
+  value: "по ITA: 5,5 / 3,1 / 3,7 п.п. (MobileFaceNet / ResNet50 / ResNet100); по этничности × полу: 18,0 / 12,5 / 11,0 п.п."
+  unit: text
+  format: raw
+  source: "face_recognition/experiments/2026-10-19_compression_skin_tone/README.md, итог"
+  status: migrated
+  scope: "BFW, 800 человек; ITA — медиана по человеку"
+  limitations: ["ITA зависит от освещения", "этничность и тон совпадают лишь частично", "не F02"]
+  report_sections: ["4.3"]
+
+- id: FAC-LEG-110
+  kind: measurement
+  statement: "Fair Score Normalization: разброс FAR между подгруппами"
+  value: "FAR max/min снижается с 21–29× до 4–10×; TAR не падает"
+  unit: text
+  format: raw
+  source: "face_recognition/experiments/2026-10-17_backbones_bfw/README.md, итог"
+  status: migrated
+  scope: "BFW, FSN без меток групп"
+  limitations: ["перенесённый результат, не перепрогнан", "не F03", "разрыв по TAR не устраняется"]
+  report_sections: ["4.3"]
+
+- id: FAC-LEG-111
+  kind: measurement
+  statement: "Детекция лиц на BFW"
+  value: "лицо не найдено на 2 из 20 000 фото"
+  unit: text
+  format: raw
+  source: "face_recognition/experiments/2026-10-17_backbones_bfw/README.md, итог"
+  status: migrated
+  scope: "BFW, детектор InsightFace"
+  limitations: ["перенесённый результат, не перепрогнан", "не F01"]
+  report_sections: ["4.3"]

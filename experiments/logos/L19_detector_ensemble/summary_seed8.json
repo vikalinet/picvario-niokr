@@ -1,0 +1,133 @@
+{
+  "experiment": "L19_detector_ensemble",
+  "domain": "logos",
+  "scenario": "detector_ensemble",
+  "created_at": "2026-11-24T00:12:58+00:00",
+  "seed": 8,
+  "images": 600,
+  "classes": 53,
+  "scoring": "ранжирование без порогов; для ensemble — после калибровки на dev",
+  "by_model": {
+    "ens_soft_nms": {
+      "label": "Soft-NMS(D0+D2), калибровка на dev",
+      "role": "candidate",
+      "run_id": null,
+      "metrics": {
+        "mAP@0.5 (VOC)": 0.4435,
+        "precision": 0.1959,
+        "recall": 0.5596,
+        "FPR (1 - precision)": 0.8041,
+        "proposal_recall@0.5": 0.7287,
+        "classification_accuracy_on_hits": 0.8608,
+        "recognition_on_true_boxes": 0.787,
+        "sec_per_image": 0.25
+      },
+      "metrics_brands": {
+        "mAP@0.5 (VOC)": 0.5244,
+        "brands": 47,
+        "variants": 62
+      }
+    },
+    "ens_nms": {
+      "label": "NMS(D0+D2), калибровка на dev",
+      "role": "candidate",
+      "run_id": null,
+      "metrics": {
+        "mAP@0.5 (VOC)": 0.4358,
+        "precision": 0.194,
+        "recall": 0.5562,
+        "FPR (1 - precision)": 0.806,
+        "proposal_recall@0.5": 0.7354,
+        "classification_accuracy_on_hits": 0.8655,
+        "recognition_on_true_boxes": 0.787,
+        "sec_per_image": 0.25
+      },
+      "metrics_brands": {
+        "mAP@0.5 (VOC)": 0.5157,
+        "brands": 47,
+        "variants": 62
+      }
+    },
+    "ens_wbf": {
+      "label": "WBF(D0+D2), калибровка на dev",
+      "role": "candidate",
+      "run_id": null,
+      "metrics": {
+        "mAP@0.5 (VOC)": 0.4346,
+        "precision": 0.1928,
+        "recall": 0.5554,
+        "FPR (1 - precision)": 0.8072,
+        "proposal_recall@0.5": 0.7405,
+        "classification_accuracy_on_hits": 0.8584,
+        "recognition_on_true_boxes": 0.787,
+        "sec_per_image": 0.25
+      },
+      "metrics_brands": {
+        "mAP@0.5 (VOC)": 0.5147,
+        "brands": 47,
+        "variants": 62
+      }
+    },
+    "ens_proben": {
+      "label": "ProbEn(D0+D2), калибровка на dev",
+      "role": "candidate",
+      "run_id": null,
+      "metrics": {
+        "mAP@0.5 (VOC)": 0.4243,
+        "precision": 0.1922,
+        "recall": 0.5478,
+        "FPR (1 - precision)": 0.8078,
+        "proposal_recall@0.5": 0.721,
+        "classification_accuracy_on_hits": 0.8664,
+        "recognition_on_true_boxes": 0.787,
+        "sec_per_image": 0.25
+      },
+      "metrics_brands": {
+        "mAP@0.5 (VOC)": 0.5017,
+        "brands": 47,
+        "variants": 62
+      }
+    },
+    "ens_frcnn_new": {
+      "label": "Faster R-CNN без брендов зачёта",
+      "role": "main",
+      "run_id": null,
+      "metrics": {
+        "mAP@0.5 (VOC)": 0.4219,
+        "precision": 0.2136,
+        "recall": 0.5216,
+        "FPR (1 - precision)": 0.7864,
+        "proposal_recall@0.5": 0.65,
+        "classification_accuracy_on_hits": 0.8518,
+        "recognition_on_true_boxes": 0.787,
+        "sec_per_image": 0.11
+      },
+      "metrics_brands": {
+        "mAP@0.5 (VOC)": 0.5069,
+        "brands": 47,
+        "variants": 62
+      }
+    },
+    "ens_owlvit": {
+      "label": "OWL-ViT, открытый словарь",
+      "role": "candidate",
+      "run_id": null,
+      "metrics": {
+        "mAP@0.5 (VOC)": 0.4107,
+        "precision": 0.1874,
+        "recall": 0.5063,
+        "FPR (1 - precision)": 0.8126,
+        "proposal_recall@0.5": 0.6847,
+        "classification_accuracy_on_hits": 0.8679,
+        "recognition_on_true_boxes": 0.787,
+        "sec_per_image": 0.2
+      },
+      "metrics_brands": {
+        "mAP@0.5 (VOC)": 0.483,
+        "brands": 47,
+        "variants": 62
+      }
+    }
+  },
+  "note": "WBF и альтернативы сравниваются с одиночными детекторами на одних кадрах. Калибровка подобрана на dev и не менялась после открытия теста; для сценария new используется detector_new, а не stage1."
+}

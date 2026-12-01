@@ -1,0 +1,46 @@
+{
+  "id": "F05",
+  "protocol_version": "v1",
+  "domain": "faces",
+  "slug": "shots_curve",
+  "status": "draft",
+  "question": "Как растёт Recall@K с числом снимков человека в галерее (k=1…5)",
+  "hypotheses": [
+    "H5: переход 1→2 снимка даёт больше, чем 2→3",
+    "H5: при 5 снимках Recall@1 превышает 0,90"
+  ],
+  "estimand": "Recall@1 и Recall@5 по 800 людям при 1…5 снимках в галерее",
+  "unit_of_analysis": "человек",
+  "datasets": [
+    "bfw"
+  ],
+  "models": [
+    "M1+DET0+A0+C0"
+  ],
+  "metrics": [
+    "Recall@1",
+    "Recall@5"
+  ],
+  "seeds": [
+    7,
+    8,
+    9
+  ],
+  "statistics": {
+    "bootstrap_samples": 10000,
+    "ci": 0.95,
+    "cluster": "человек"
+  },
+  "outputs": [
+    "summary.json",
+    "figures/"
+  ],
+  "notes": "Практический вопрос для DAM: сколько фото просить у заказчика при заведении человека.",
+  "shots": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ]
+}

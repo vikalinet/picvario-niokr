@@ -1,0 +1,184 @@
+{
+  "experiment": "F01_target_tar_calibrated",
+  "domain": "faces",
+  "protocol": "leave-one-fold-out: threshold on 4 folds, test on held-out fold",
+  "far": 0.001,
+  "bootstrap": 10000,
+  "seed": 7,
+  "models": {
+    "M0": {
+      "TAR@FAR=1e-3": 0.8438,
+      "ci_low": 0.8327,
+      "ci_high": 0.8549,
+      "gap_pp": 18.05,
+      "gap_ci_low": 13.6232,
+      "gap_ci_high": 22.6244,
+      "people": 800,
+      "genuine_pairs": 242519,
+      "impostor_pairs": 681379,
+      "per_fold": [
+        {
+          "fold": 1,
+          "threshold": 0.285162,
+          "tar": 0.8429,
+          "genuine_pairs": 48514
+        },
+        {
+          "fold": 2,
+          "threshold": 0.284236,
+          "tar": 0.8542,
+          "genuine_pairs": 48469
+        },
+        {
+          "fold": 3,
+          "threshold": 0.285878,
+          "tar": 0.841,
+          "genuine_pairs": 48527
+        },
+        {
+          "fold": 4,
+          "threshold": 0.287863,
+          "tar": 0.8518,
+          "genuine_pairs": 48512
+        },
+        {
+          "fold": 5,
+          "threshold": 0.284727,
+          "tar": 0.8293,
+          "genuine_pairs": 48497
+        }
+      ],
+      "heldout_far": {
+        "1": 0.001057,
+        "2": 0.001285,
+        "3": 0.00091,
+        "4": 0.000587,
+        "5": 0.00115
+      },
+      "thresholds": {
+        "1": 0.285162,
+        "2": 0.284236,
+        "3": 0.285878,
+        "4": 0.287863,
+        "5": 0.284727
+      },
+      "skipped_pairs": 0
+    },
+    "M1": {
+      "TAR@FAR=1e-3": 0.8976,
+      "ci_low": 0.8869,
+      "ci_high": 0.9079,
+      "gap_pp": 12.49,
+      "gap_ci_low": 8.9854,
+      "gap_ci_high": 17.1861,
+      "people": 800,
+      "genuine_pairs": 242519,
+      "impostor_pairs": 681379,
+      "per_fold": [
+        {
+          "fold": 1,
+          "threshold": 0.255513,
+          "tar": 0.899,
+          "genuine_pairs": 48514
+        },
+        {
+          "fold": 2,
+          "threshold": 0.257068,
+          "tar": 0.9042,
+          "genuine_pairs": 48469
+        },
+        {
+          "fold": 3,
+          "threshold": 0.255372,
+          "tar": 0.8959,
+          "genuine_pairs": 48527
+        },
+        {
+          "fold": 4,
+          "threshold": 0.259146,
+          "tar": 0.9058,
+          "genuine_pairs": 48512
+        },
+        {
+          "fold": 5,
+          "threshold": 0.256891,
+          "tar": 0.8831,
+          "genuine_pairs": 48497
+        }
+      ],
+      "heldout_far": {
+        "1": 0.001212,
+        "2": 0.00094,
+        "3": 0.001225,
+        "4": 0.000639,
+        "5": 0.001026
+      },
+      "thresholds": {
+        "1": 0.255513,
+        "2": 0.257068,
+        "3": 0.255372,
+        "4": 0.259146,
+        "5": 0.256891
+      },
+      "skipped_pairs": 0
+    },
+    "M2": {
+      "TAR@FAR=1e-3": 0.9056,
+      "ci_low": 0.895,
+      "ci_high": 0.9158,
+      "gap_pp": 11.0,
+      "gap_ci_low": 8.3225,
+      "gap_ci_high": 15.7751,
+      "people": 800,
+      "genuine_pairs": 242519,
+      "impostor_pairs": 681379,
+      "per_fold": [
+        {
+          "fold": 1,
+          "threshold": 0.269876,
+          "tar": 0.9071,
+          "genuine_pairs": 48514
+        },
+        {
+          "fold": 2,
+          "threshold": 0.270711,
+          "tar": 0.911,
+          "genuine_pairs": 48469
+        },
+        {
+          "fold": 3,
+          "threshold": 0.270958,
+          "tar": 0.9035,
+          "genuine_pairs": 48527
+        },
+        {
+          "fold": 4,
+          "threshold": 0.272387,
+          "tar": 0.9155,
+          "genuine_pairs": 48512
+        },
+        {
+          "fold": 5,
+          "threshold": 0.270711,
+          "tar": 0.8909,
+          "genuine_pairs": 48497
+        }
+      ],
+      "heldout_far": {
+        "1": 0.001256,
+        "2": 0.001035,
+        "3": 0.000991,
+        "4": 0.000749,
+        "5": 0.00104
+      },
+      "thresholds": {
+        "1": 0.269876,
+        "2": 0.270711,
+        "3": 0.270958,
+        "4": 0.272387,
+        "5": 0.270711
+      },
+      "skipped_pairs": 0
+    }
+  }
+}

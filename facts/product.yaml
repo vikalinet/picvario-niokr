@@ -1,0 +1,78 @@
+# Факты о продукте: архитектура, требования, региональная специфика, партнёр.
+# Всё, что относится к договору и роли партнёра, помечено blocked, пока
+# соответствующие документы не положены в репозиторий.
+
+- id: PRD-ARCH-001
+  kind: architecture
+  statement: "ИИ-модуль DAM решает три задачи: найти логотип, найти человека, найти по текстовому описанию"
+  source: "docs/ARCHITECTURE.md, раздел 1"
+  status: confirmed
+  scope: "продукт целиком"
+  report_sections: ["1", "Введение"]
+
+- id: PRD-ARCH-002
+  kind: architecture
+  statement: "Для логотипов принята двухступенчатая схема: детектор областей-кандидатов и кодировщик, сопоставляющий вырез с галереей эталонов"
+  source: "docs/ARCHITECTURE.md, разделы 3.1–3.2"
+  status: confirmed
+  scope: "архитектура модуля логотипов"
+  report_sections: ["1", "1.2"]
+
+- id: PRD-ARCH-003
+  kind: architecture
+  statement: "Для лиц принята верификация по эмбеддингам: новый человек заводится по 1–5 снимкам без переобучения"
+  source: "docs/ARCHITECTURE.md, раздел 3.3"
+  status: confirmed
+  scope: "архитектура модуля лиц"
+  report_sections: ["1", "1.3"]
+
+- id: PRD-ARCH-004
+  kind: architecture
+  statement: "Мультимодальный поиск строится на едином пространстве «изображение — текст»; отдельная модель «текст → теги» отвергнута"
+  source: "docs/ARCHITECTURE.md, раздел 3.4"
+  status: confirmed
+  scope: "архитектура поиска"
+  report_sections: ["1", "1.4"]
+
+
+- id: PRD-ARCH-005
+  kind: status
+  statement: "Прототип — изолированный исследовательский контур, не интегрированный в DAM; в интерфейсе есть сбор и полуавтоматическая разметка собственного набора"
+  source: "docs/report/NTO.md, раздел 3.6"
+  status: confirmed
+  scope: "границы прототипа"
+  limitations: ["интеграция, очередь, роли и данные промышленного контура — следующий этап"]
+  report_sections: ["3.6"]
+
+- id: PRD-ZA-001
+  kind: requirement
+  statement: "В отчёте должна быть раскрыта специфика ЮАР: языки, локальные бренды, ограниченная GPU-инфраструктура"
+  source: "Требования к структуре отчёта; docs/ARCHITECTURE.md, раздел 6"
+  status: preliminary
+  scope: "региональный раздел"
+  limitations: ["конкретные правовые основания не подтверждены"]
+  report_sections: ["1", "ПМИ 6.6"]
+
+- id: PRD-REV-001
+  kind: requirement
+  statement: "Раздел 1 отчёта должен охватывать весь продукт: выбор технологий, общую архитектуру прототипа, затем углубление в отдельные блоки"
+  source: "Требования к структуре отчёта"
+  status: confirmed
+  scope: "структура отчёта"
+  report_sections: ["1"]
+
+- id: PRD-REV-003
+  kind: requirement
+  statement: "Англоязычные термины должны быть расшифрованы и по возможности русифицированы"
+  source: "Требования к структуре отчёта; docs/report/GLOSSARY.md"
+  status: confirmed
+  scope: "стиль отчёта"
+  report_sections: ["Весь отчёт"]
+
+- id: PRD-REV-004
+  kind: requirement
+  statement: "К отчёту должны прилагаться программа и методика испытаний и протокол испытаний по ЕСПД"
+  source: "Требования к структуре отчёта; docs/report/PROGRAM_AND_METHOD.md; docs/report/PROTOCOL_TESTS.md"
+  status: confirmed
+  scope: "комплектность отчёта"
+  report_sections: ["Приложения"]

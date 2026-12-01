@@ -1,0 +1,3978 @@
+# Факты домена «логотипы».
+# Числа нового протокола — только через value_ref на summary.json.
+# Числа из НТО_1_этап / v7 — со статусом migrated.
+
+- id: LOG-TGT-001
+  kind: target
+  statement: "Целевой mAP@0.5 (VOC) на полевых данных"
+  value: 0.78
+  unit: fraction
+  format: p2
+  source: "ТЗ"
+  status: confirmed
+  scope: "полевые данные; состав приёмочной выборки в ТЗ не определён"
+  limitations: ["без согласованного состава выборки цель не имеет однозначной проверяемой формы"]
+  report_sections: ["4.2", "ПМИ 6.1"]
+
+- id: LOG-TGT-002
+  kind: target
+  statement: "Целевая доля ложных срабатываний"
+  value: 0.02
+  unit: fraction
+  format: pct
+  source: "ТЗ"
+  status: confirmed
+  scope: "знаменатель FPR в ТЗ не определён"
+  limitations: ["требование без парного требования по полноте выполняется тривиально отказом от выдачи"]
+  report_sections: ["4.4", "ПМИ 6.2"]
+
+- id: LOG-MET-001
+  kind: measurement
+  statement: "mAP@0.5 (VOC) smoke-прогона L00"
+  value_ref: "summary:L00.bootstrap.point"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L00_smoke/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 20 кадров, 1 эталон, инфраструктурная проверка"
+  limitations: ["smoke-прогон не даёт научного вывода", "выборка слишком мала для интерпретации"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-002
+  kind: measurement
+  statement: "95% доверительный интервал mAP@0.5 (VOC) smoke-прогона L00"
+  value_ref: "summary:L00.bootstrap"
+  format: ci
+  unit: fraction
+  source: "experiments/logos/L00_smoke/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 20 кадров, кластерный bootstrap по кадрам"
+  limitations: ["интервал на 20 кадрах очень широкий и приведён только для проверки контура"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-003
+  kind: measurement
+  statement: "Число кадров smoke-прогона L00"
+  value_ref: "summary:L00.by_run.images.mean"
+  format: raw
+  unit: count
+  source: "experiments/logos/L00_smoke/summary.json"
+  status: confirmed
+  scope: "L00"
+  report_sections: ["4.1"]
+
+- id: LOG-MET-010
+  kind: measurement
+  statement: "mAP@0.5 (VOC) на знакомых брендах QMUL, исторический прогон на 1 200 кадрах (не сравнивать с 600)"
+  value: 0.7605
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L01_known_vs_new/results_known/summary_known_full.json"
+  status: confirmed
+  scope: "QMUL-OpenLogo, 1 200 кадров, 48 брендов, 5 эталонов, detector stage1 + SigLIP known, seed 7"
+  limitations: ["один прогон, CI не построен", "цель 0,78 не достигнута", "не сравнивать напрямую с 79,3 % на 600 кадрах"]
+  report_sections: ["4.2", "5"]
+
+- id: LOG-MET-011
+  kind: measurement
+  statement: "Precision на знакомых брендах QMUL, подтверждённый прогон L01 known"
+  value: 0.6554
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L01_known_vs_new/results_known/summary_known_full.json"
+  status: confirmed
+  scope: "QMUL-OpenLogo, 1 200 кадров, 48 брендов, 5 эталонов, seed 7"
+  limitations: ["один прогон", "нестабильная метрика при малом числе находок"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-012
+  kind: measurement
+  statement: "Recall на знакомых брендах QMUL, подтверждённый прогон L01 known"
+  value: 0.7581
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L01_known_vs_new/results_known/summary_known_full.json"
+  status: confirmed
+  scope: "QMUL-OpenLogo, 1 200 кадров, 48 брендов, 5 эталонов, seed 7"
+  limitations: ["один прогон", "CI не построен"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-013
+  kind: measurement
+  statement: "Полнота предложений первой ступени на знакомых брендах QMUL, подтверждённый прогон L01 known"
+  value: 0.8207
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L01_known_vs_new/results_known/summary_known_full.json"
+  status: confirmed
+  scope: "QMUL-OpenLogo, 1 200 кадров, 48 брендов, 5 эталонов, stage1 detector, seed 7"
+  limitations: ["один прогон", "CI не построен"]
+  report_sections: ["4.2"]
+
+- id: LOG-STA-003
+  kind: status
+  statement: "L01 known выполнен на существующих весах detector stage1 + SigLIP known; сценарий new ещё не прогнан"
+  source: "experiments/logos/L01_known_vs_new/results_known/summary_known_full.json"
+  status: confirmed
+  scope: "QMUL-OpenLogo, known brands"
+  limitations: ["один сид", "CI не построен", "new-сценарий не выполнен"]
+  report_sections: ["4.2", "5"]
+
+- id: LOG-STA-001
+  kind: status
+  statement: "L00 подтверждает, что контур пишет артефакты и считает метрики из предсказаний"
+  source: "experiments/logos/L00_smoke/README.md"
+  status: confirmed
+  scope: "инфраструктурная проверка"
+  report_sections: ["4.1"]
+
+- id: LOG-STA-002
+  kind: status
+  statement: "L01 выполнен на двух разбиениях (сиды 7 и 8); сид 9 не потребовался"
+  source: "experiments/logos/L01_known_vs_new/summary.json"
+  status: confirmed
+  scope: "повторы L01: сиды 7 и 8, две рабочие точки"
+  limitations: ["два разбиения — не распределение", "интервал по кадрам остаётся основной оценкой"]
+  report_sections: ["4.2", "5"]
+
+- id: LOG-LEG-001
+  kind: measurement
+  statement: "mAP@0.5 (VOC) поставляемого контура в режиме «Полнота» — предварительное измерение из раннего контура этого проекта"
+  value: 0.436
+  unit: fraction
+  format: p3
+  source: "НТО_1_этап.docx, раздел «Сопоставление с целевыми показателями»"
+  status: migrated
+  scope: "QMUL-OpenLogo, 1200 кадров, 48 брендов, 3 эталона"
+  limitations: ["не перепрогнано в этапе 1", "источник — DOCX", "нельзя смешивать с L01"]
+  report_sections: ["4.2"]
+
+- id: LOG-LEG-002
+  kind: measurement
+  statement: "mAP@0.5 (VOC) поставляемого контура в режиме «Баланс» — предварительное измерение из раннего контура этого проекта"
+  value: 0.356
+  unit: fraction
+  format: p3
+  source: "НТО_1_этап.docx, раздел «Сопоставление с целевыми показателями»"
+  status: migrated
+  scope: "QMUL-OpenLogo, 1200 кадров, 48 брендов, 3 эталона"
+  limitations: ["не перепрогнано в этапе 1", "источник — DOCX", "нельзя смешивать с L01"]
+  report_sections: ["4.2"]
+
+- id: LOG-LEG-003
+  kind: measurement
+  statement: "mAP@0.5 (VOC) поставляемого контура в режиме «Точность» — предварительное измерение из раннего контура этого проекта"
+  value: 0.206
+  unit: fraction
+  format: p3
+  source: "НТО_1_этап.docx, раздел «Сопоставление с целевыми показателями»"
+  status: migrated
+  scope: "QMUL-OpenLogo, 1200 кадров, 48 брендов, 3 эталона"
+  limitations: ["не перепрогнано в этапе 1", "источник — DOCX", "нельзя смешивать с L01"]
+  report_sections: ["4.2"]
+
+- id: LOG-DEC-001
+  kind: decision
+  statement: "Базовой выбрана двухступенчатая схема: детектор предлагает области, кодировщик сопоставляет вырез с галереей эталонов; одноступенчатый поиск по эталону отклонён"
+  source: "НТО_1_этап.docx, разделы «Обоснование направления исследования» и «Сравнение одноступенчатого и двухступенчатого вариантов»; src/logo_service/pipeline.py"
+  status: confirmed
+  scope: "архитектурное решение этапа"
+  limitations: ["числа сравнения — migrated; решение подтверждается заново в L01"]
+  report_sections: ["1.1", "1.2", "4.2.1"]
+
+- id: LOG-DEC-002
+  kind: decision
+  statement: "Кодировщик второй ступени заменён на SigLIP: при равной точности сопоставления он даёт более высокий mAP и втрое быстрее CLIP ViT-L/14"
+  source: "НТО_1_этап.docx, раздел «Выбор кодировщика второй ступени»; config/constants.json"
+  status: confirmed
+  scope: "поставляемый состав контура"
+  limitations: ["числа — migrated; замена проверяется в L03/L05"]
+  report_sections: ["1.2", "4.2"]
+
+- id: LOG-DEC-003
+  kind: decision
+  statement: "OWLv2 отклонён как детектор по умолчанию: он точнее, но в 3,4 раза дороже по времени кадра, что ломает требование обработки видео"
+  source: "НТО_1_этап.docx, раздел «Пересмотр выбора детектора первой ступени»; config/presets.json"
+  status: confirmed
+  scope: "профиль обработки видео"
+  limitations: ["для пакетной обработки фото OWLv2 остаётся альтернативным профилем"]
+  report_sections: ["1.2", "3.3", "4.4"]
+
+- id: LOG-DEC-004
+  kind: decision
+  statement: "Порог max_area_fraction вынесен в поставляемую конфигурацию и равен 0,9; прежнее значение 0,6 молча отсекало крупные логотипы"
+  source: "config/presets.json; HANDOVER.md, раздел 5"
+  status: confirmed
+  scope: "поставляемый профиль детекции"
+  limitations: ["FPR при 0,9 на кадрах без логотипов ещё требует отдельного замера"]
+  report_sections: ["1.2", "4.4"]
+
+- id: LOG-CFG-001
+  kind: architecture
+  statement: "Порог max_area_fraction в поставляемой конфигурации"
+  value: 0.9
+  unit: fraction
+  format: p1
+  source: "config/presets.json"
+  status: confirmed
+  scope: "поставляемый профиль детекции"
+  report_sections: ["1.4", "3.1"]
+
+- id: LOG-CFG-002
+  kind: architecture
+  statement: "Прежнее значение max_area_fraction, которое молча отсекало крупные логотипы"
+  value: 0.6
+  unit: fraction
+  format: p1
+  source: "HANDOVER.md, раздел 5"
+  status: confirmed
+  scope: "историческая конфигурация"
+  limitations: ["значение оставлено как библиотечный дефолт, в поставке не используется"]
+  report_sections: ["1.4", "3.1"]
+
+- id: LOG-VID-001
+  kind: measurement
+  statement: "Шаг прореживания видео при обработке 2–3 кадра в секунду"
+  value: 0.4
+  unit: sec
+  format: sec
+  source: "НТО_1_этап.docx, раздел «Обработка видеозаписи и экспозиция бренда»"
+  status: migrated
+  scope: "функция измерения экспозиции"
+  limitations: ["величина зависит от выбранной частоты обработки"]
+  report_sections: ["3.4"]
+
+- id: LOG-RISK-001
+  kind: risk
+  statement: "Публичные наборы QMUL-OpenLogo, FlickrLogos-47 и LogoDet-3K лицензированы только для некоммерческого исследования; веса, обученные на них, нельзя поставлять как есть"
+  source: "docs/PROTOCOL.md, раздел 3.4; HANDOVER.md, раздел 5"
+  status: confirmed
+  scope: "правовые ограничения поставки"
+  limitations: ["собственный набор промышленного контура практически не собран"]
+  report_sections: ["2.3", "5"]
+
+- id: LOG-RISK-002
+  kind: risk
+  statement: "В QMUL-OpenLogo нет российских брендов, а локальные южноафриканские бренды в публичных наборах не представлены; перенос на целевые рынки публичными наборами не подтверждается"
+  source: "НТО_1_этап.docx, раздел «Публичные наборы данных и правовые ограничения»; docs/ARCHITECTURE.md, раздел 6; data/manifests/logos/qmul_p.json"
+  status: confirmed
+  scope: "региональная специфика"
+  limitations: ["для вывода нужен собственный или партнёрский набор L12"]
+  report_sections: ["2.1"]
+
+- id: LOG-RISK-003
+  kind: risk
+  statement: "В ТЗ не определён знаменатель FPR; одна и та же система даёт разные значения при расчёте по детекциям, кадрам и парам «кадр — бренд»"
+  source: "НТО_1_этап.docx, раздел «Сопоставление с целевыми показателями»; docs/PROTOCOL.md"
+  status: confirmed
+  scope: "методика приёмки"
+  limitations: ["без согласования знаменателя требование FPR ≤ 2 % не проверяется однозначно"]
+  report_sections: ["4.4", "ПМИ 6.2"]
+
+- id: LOG-RISK-004
+  kind: risk
+  statement: "При обработке видео с прореживанием 2–3 кадра в секунду длительность присутствия бренда становится кратной шагу около 0,4 с, а ложные срабатывания систематически завышают экспозицию"
+  source: "НТО_1_этап.docx, раздел «Обработка видеозаписи и экспозиция бренда»"
+  status: migrated
+  scope: "функция измерения экспозиции"
+  limitations: ["требует согласования содержания понятия «длительность присутствия»"]
+  report_sections: ["3.3", "4.4"]
+
+# --- Результаты сессии 20.11.2026 (A10), QMUL 600 кадров -------------------
+
+- id: LOG-MET-020
+  kind: measurement
+  statement: "mAP@0,5 на знакомых брендах, точка «Полнота», уровень брендов"
+  value_ref: "summary:L01.by_scenario.known_recall600.metrics_brands.mAP@0.5 (VOC)"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L01_known_vs_new/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, 47 брендов, 5 эталонов, detector_known + SigLIP known, сид 7"
+  limitations: ["один сид, интервал не построен", "синтетических данных нет — QMUL реальные фото"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-021
+  kind: measurement
+  statement: "mAP@0,5 на новых брендах, точка «Полнота», уровень брендов"
+  value_ref: "summary:L01.by_scenario.new_recall600.metrics_brands.mAP@0.5 (VOC)"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L01_known_vs_new/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, 47 брендов, 5 эталонов, detector_new + SigLIP broad, сид 7"
+  limitations: ["один сид", "бренды зачёта исключены из обеих ступеней"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-022
+  kind: measurement
+  statement: "Разрыв known − new по mAP@0,5, точка «Полнота», процентные пункты"
+  value_ref: "summary:L01.gap.recall.delta_brands.mAP@0.5 (VOC)"
+  format: pp100
+  unit: percent
+  source: "experiments/logos/L01_known_vs_new/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, одна и та же выборка для обоих сценариев"
+  limitations: ["один сид", "разрыв включает и детектор, и кодировщик"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-023
+  kind: measurement
+  statement: "mAP@0,5 на знакомых брендах, точка «Баланс», уровень брендов"
+  value_ref: "summary:L01.by_scenario.known_bal600.metrics_brands.mAP@0.5 (VOC)"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L01_known_vs_new/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, min_final_score 1,3, сид 7"
+  limitations: ["один сид"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-024
+  kind: measurement
+  statement: "mAP@0,5 на новых брендах, точка «Баланс», уровень брендов"
+  value_ref: "summary:L01.by_scenario.new_bal600.metrics_brands.mAP@0.5 (VOC)"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L01_known_vs_new/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, min_final_score 1,3, сид 7"
+  limitations: ["один сид", "порог откалиброван под знакомые бренды"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-025
+  kind: measurement
+  statement: "Разрыв known − new по mAP@0,5, точка «Баланс», процентные пункты"
+  value_ref: "summary:L01.gap.balance.delta_brands.mAP@0.5 (VOC)"
+  format: pp100
+  unit: percent
+  source: "experiments/logos/L01_known_vs_new/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, min_final_score 1,3"
+  limitations: ["один сид", "разрыв усилен порогом, подобранным на знакомых брендах"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-026
+  kind: measurement
+  statement: "mAP@0,5 на знакомых брендах на весах stage1, точка «Полнота»"
+  value_ref: "summary:L01.by_scenario.known_stage1_recall600.metrics_brands.mAP@0.5 (VOC)"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L01_known_vs_new/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, stage1 + SigLIP known, сид 7"
+  limitations: ["stage1 обучен на большем корпусе, чем детекторы L01", "один сид"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-027
+  kind: measurement
+  statement: "Полнота предложений первой ступени на знакомых брендах"
+  value_ref: "summary:L01.by_scenario.known_recall600.metrics.proposal_recall@0.5"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L01_known_vs_new/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, detector_known"
+  limitations: ["один сид"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-028
+  kind: measurement
+  statement: "Полнота предложений первой ступени на новых брендах"
+  value_ref: "summary:L01.by_scenario.new_recall600.metrics.proposal_recall@0.5"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L01_known_vs_new/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, detector_new"
+  limitations: ["один сид"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-029
+  kind: measurement
+  statement: "Точность сопоставления на найденном, знакомые бренды"
+  value_ref: "summary:L01.by_scenario.known_recall600.metrics.classification_accuracy_on_hits"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L01_known_vs_new/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, SigLIP known"
+  limitations: ["один сид"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-030
+  kind: measurement
+  statement: "Точность сопоставления на найденном, новые бренды"
+  value_ref: "summary:L01.by_scenario.new_recall600.metrics.classification_accuracy_on_hits"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L01_known_vs_new/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, SigLIP broad"
+  limitations: ["один сид"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-031
+  kind: measurement
+  statement: "Recall@1 по истинным рамкам, знакомые бренды"
+  value_ref: "summary:L01.by_scenario.known_recall600.metrics.recognition_on_true_boxes"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L01_known_vs_new/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров"
+  limitations: ["один сид"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-032
+  kind: measurement
+  statement: "Recall@1 по истинным рамкам, новые бренды"
+  value_ref: "summary:L01.by_scenario.new_recall600.metrics.recognition_on_true_boxes"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L01_known_vs_new/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров"
+  limitations: ["один сид"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-033
+  kind: measurement
+  statement: "mAP@0,5 на знакомых брендах, строгий уровень вариантов написания"
+  value_ref: "summary:L01.by_scenario.known_recall600.metrics.mAP@0.5 (VOC)"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L01_known_vs_new/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, 56 вариантов написания"
+  limitations: ["варианты adidas и adidas1 считаются разными классами"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-034
+  kind: measurement
+  statement: "mAP@0,5 на новых брендах, строгий уровень вариантов написания"
+  value_ref: "summary:L01.by_scenario.new_recall600.metrics.mAP@0.5 (VOC)"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L01_known_vs_new/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, 56 вариантов написания"
+  limitations: ["варианты считаются разными классами"]
+  report_sections: ["4.2"]
+
+# --- Кодировщики (L03, L13, L18) ------------------------------------------
+
+- id: LOG-MET-040
+  kind: measurement
+  statement: "mAP@0,5 у дообученного SigLIP без брендов зачёта"
+  value_ref: "summary:L03.by_model.enc_siglip_ft.metrics_brands.mAP@0.5 (VOC)"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L03_encoder_transfer/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, detector_new, 5 эталонов, без порогов"
+  limitations: ["один сид"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-041
+  kind: measurement
+  statement: "mAP@0,5 у SigLIP, дообученного с брендами зачёта (потолок)"
+  value_ref: "summary:L03.by_model.enc_siglip_known.metrics_brands.mAP@0.5 (VOC)"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L03_encoder_transfer/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, detector_new"
+  limitations: ["верхняя граница, а не результат на новых брендах"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-042
+  kind: measurement
+  statement: "mAP@0,5 у SigLIP base, zero-shot"
+  value_ref: "summary:L03.by_model.enc_siglip.metrics_brands.mAP@0.5 (VOC)"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L03_encoder_transfer/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, detector_new"
+  limitations: ["один сид"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-043
+  kind: measurement
+  statement: "mAP@0,5 у CLIP ViT-B/32, zero-shot"
+  value_ref: "summary:L03.by_model.enc_clip.metrics_brands.mAP@0.5 (VOC)"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L03_encoder_transfer/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, detector_new"
+  limitations: ["один сид"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-044
+  kind: measurement
+  statement: "mAP@0,5 у SigLIP2 base, zero-shot"
+  value_ref: "summary:L13.by_model.enc_siglip2.metrics_brands.mAP@0.5 (VOC)"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L13_external_encoders/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, detector_new"
+  limitations: ["один сид"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-045
+  kind: measurement
+  statement: "mAP@0,5 у DINOv2 base, только изображения"
+  value_ref: "summary:L13.by_model.enc_dinov2.metrics_brands.mAP@0.5 (VOC)"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L13_external_encoders/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, detector_new"
+  limitations: ["нет текстовой башни, признак логотипности отключён"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-046
+  kind: measurement
+  statement: "mAP@0,5 у CLIP ViT-L/14, zero-shot"
+  value_ref: "summary:L18.by_model.enc2_clip_large.metrics_brands.mAP@0.5 (VOC)"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L18_large_encoders/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, detector_new, 5 эталонов"
+  limitations: ["один сид", "0,46 с/кадр"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-047
+  kind: measurement
+  statement: "mAP@0,5 у SigLIP2 so400m, zero-shot"
+  value_ref: "summary:L18.by_model.enc2_siglip2_so400m.metrics_brands.mAP@0.5 (VOC)"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L18_large_encoders/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, detector_new, 5 эталонов"
+  limitations: ["один сид", "0,74 с/кадр"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-048
+  kind: measurement
+  statement: "mAP@0,5 у MobileCLIP-S1, zero-shot"
+  value_ref: "summary:L18.by_model.enc2_mobileclip.metrics_brands.mAP@0.5 (VOC)"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L18_large_encoders/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, detector_new, 5 эталонов"
+  limitations: ["один сид", "0,08 с/кадр"]
+  report_sections: ["4.2"]
+
+# --- Текст (L04) ----------------------------------------------------------
+
+- id: LOG-MET-050
+  kind: measurement
+  statement: "mAP@0,5 при эталонах и описании бренда"
+  value_ref: "summary:L04.by_model.txt_desc.metrics_brands.mAP@0.5 (VOC)"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L04_text_signal/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, detector_new, SigLIP broad, вес текста 0,1"
+  limitations: ["один сид", "вес текста не подбирался"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-051
+  kind: measurement
+  statement: "mAP@0,5 только по тексту, без визуальных эталонов"
+  value_ref: "summary:L04.by_model.txt_zero_shot.metrics_brands.mAP@0.5 (VOC)"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L04_text_signal/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, zero-shot по названию и описанию"
+  limitations: ["нет фонового класса, поэтому низкая точность"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-052
+  kind: measurement
+  statement: "Recall@1 по истинным рамкам при поиске только по тексту"
+  value_ref: "summary:L04.by_model.txt_zero_shot.metrics.recognition_on_true_boxes"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L04_text_signal/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, zero-shot по тексту"
+  limitations: ["рамки идеальные, детекция не участвует"]
+  report_sections: ["4.2"]
+
+# --- Детекторы на QMUL (L05, L14) ----------------------------------------
+
+- id: LOG-MET-060
+  kind: measurement
+  statement: "mAP@0,5 у Faster R-CNN, обученного со всеми брендами QMUL (потолок)"
+  value_ref: "summary:L05.by_model.det_frcnn_known.metrics_brands.mAP@0.5 (VOC)"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L05_detector_vs_encoder/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, SigLIP broad, без порогов"
+  limitations: ["потолок по знанию брендов, не результат на новых"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-061
+  kind: measurement
+  statement: "mAP@0,5 у OWLv2 по брендам"
+  value_ref: "summary:L05.by_model.det_owlv2.metrics_brands.mAP@0.5 (VOC)"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L05_detector_vs_encoder/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, SigLIP broad"
+  limitations: ["один сид", "1,18 с/кадр"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-062
+  kind: measurement
+  statement: "mAP@0,5 у OWL-ViT по брендам"
+  value_ref: "summary:L05.by_model.det_owlvit.metrics_brands.mAP@0.5 (VOC)"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L05_detector_vs_encoder/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, SigLIP broad"
+  limitations: ["один сид", "0,19 с/кадр"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-063
+  kind: measurement
+  statement: "mAP@0,5 у Faster R-CNN только с весами COCO (контроль без дообучения)"
+  value_ref: "summary:L05.by_model.det_frcnn_coco.metrics_brands.mAP@0.5 (VOC)"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L05_detector_vs_encoder/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров"
+  limitations: ["класс-агностичные рамки COCO"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-064
+  kind: measurement
+  statement: "mAP@0,5 у Grounding DINO tiny по брендам"
+  value_ref: "summary:L14.by_model.det_grounding_dino.metrics_brands.mAP@0.5 (VOC)"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L14_external_detectors/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, SigLIP broad"
+  limitations: ["один сид", "0,24 с/кадр"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-065
+  kind: measurement
+  statement: "mAP@0,5 у YOLO-World v2 по брендам"
+  value_ref: "summary:L14.by_model.det_yolo_world.metrics_brands.mAP@0.5 (VOC)"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L14_external_detectors/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, SigLIP broad"
+  limitations: ["один сид", "AGPL-3.0"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-066
+  kind: measurement
+  statement: "Полнота предложений у OWLv2 на QMUL"
+  value_ref: "summary:L05.by_model.det_owlv2.metrics.proposal_recall@0.5"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L05_detector_vs_encoder/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров"
+  limitations: ["один сид"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-405
+  kind: measurement
+  statement: "Полнота предложений у Faster R-CNN со всеми брендами QMUL"
+  value_ref: "summary:L05.by_model.det_frcnn_known.metrics.proposal_recall@0.5"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L05_detector_vs_encoder/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров"
+  limitations: ["один сид", "потолок по знанию брендов"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-406
+  kind: measurement
+  statement: "Полнота предложений у OWL-ViT на QMUL"
+  value_ref: "summary:L05.by_model.det_owlvit.metrics.proposal_recall@0.5"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L05_detector_vs_encoder/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров"
+  limitations: ["один сид"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-407
+  kind: measurement
+  statement: "Полнота предложений у Grounding DINO tiny на QMUL"
+  value_ref: "summary:L14.by_model.det_grounding_dino.metrics.proposal_recall@0.5"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L14_external_detectors/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров"
+  limitations: ["один сид"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-408
+  kind: measurement
+  statement: "Полнота предложений у YOLO-World v2 на QMUL"
+  value_ref: "summary:L14.by_model.det_yolo_world.metrics.proposal_recall@0.5"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L14_external_detectors/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров"
+  limitations: ["один сид", "AGPL-3.0"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-409
+  kind: measurement
+  statement: "Полнота предложений у Faster R-CNN только с весами COCO"
+  value_ref: "summary:L05.by_model.det_frcnn_coco.metrics.proposal_recall@0.5"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L05_detector_vs_encoder/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров"
+  limitations: ["класс-агностичные рамки COCO"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-418
+  kind: measurement
+  statement: 'QMUL, одноступенчатая схема: mAP@0,5'
+  value: 0.0319
+  format: pct
+  unit: fraction
+  source: experiments/legacy_logo_detection/2026-11-12_three_dataset_model_benchmark/results/summary_screen_qmul.json
+  status: migrated
+  scope: QMUL, 100 кадров, 41 бренд, 1 эталон, 20 негативов; порог 0,05, top-K 10
+  limitations: &id001
+  - диагностическая постановка
+  - бренды выбраны по тестовой подвыборке
+  - 20 негативов недостаточно для FPR
+  report_sections:
+  - '4.2'
+- id: LOG-MET-419
+  kind: measurement
+  statement: 'QMUL, одноступенчатая схема: AP@0,75'
+  value: 0.0238
+  format: pct
+  unit: fraction
+  source: experiments/legacy_logo_detection/2026-11-12_three_dataset_model_benchmark/results/summary_screen_qmul.json
+  status: migrated
+  scope: QMUL, 100 кадров, 41 бренд, 1 эталон, 20 негативов; порог 0,05, top-K 10
+  limitations: *id001
+  report_sections:
+  - '4.2'
+- id: LOG-MET-420
+  kind: measurement
+  statement: 'QMUL, одноступенчатая схема: COCO mAP'
+  value: 0.0222
+  format: pct
+  unit: fraction
+  source: experiments/legacy_logo_detection/2026-11-12_three_dataset_model_benchmark/results/summary_screen_qmul.json
+  status: migrated
+  scope: QMUL, 100 кадров, 41 бренд, 1 эталон, 20 негативов; порог 0,05, top-K 10
+  limitations: *id001
+  report_sections:
+  - '4.2'
+- id: LOG-MET-421
+  kind: measurement
+  statement: 'QMUL, одноступенчатая схема: Точность'
+  value: 0.0045
+  format: pct
+  unit: fraction
+  source: experiments/legacy_logo_detection/2026-11-12_three_dataset_model_benchmark/results/summary_screen_qmul.json
+  status: migrated
+  scope: QMUL, 100 кадров, 41 бренд, 1 эталон, 20 негативов; порог 0,05, top-K 10
+  limitations: *id001
+  report_sections:
+  - '4.2'
+- id: LOG-MET-422
+  kind: measurement
+  statement: 'QMUL, одноступенчатая схема: Полнота'
+  value: 0.5886
+  format: pct
+  unit: fraction
+  source: experiments/legacy_logo_detection/2026-11-12_three_dataset_model_benchmark/results/summary_screen_qmul.json
+  status: migrated
+  scope: QMUL, 100 кадров, 41 бренд, 1 эталон, 20 негативов; порог 0,05, top-K 10
+  limitations: *id001
+  report_sections:
+  - '4.2'
+- id: LOG-MET-423
+  kind: measurement
+  statement: 'QMUL, одноступенчатая схема: FPR 1−P'
+  value: 0.9955
+  format: pct
+  unit: fraction
+  source: experiments/legacy_logo_detection/2026-11-12_three_dataset_model_benchmark/results/summary_screen_qmul.json
+  status: migrated
+  scope: QMUL, 100 кадров, 41 бренд, 1 эталон, 20 негативов; порог 0,05, top-K 10
+  limitations: *id001
+  report_sections:
+  - '4.2'
+- id: LOG-MET-424
+  kind: measurement
+  statement: 'QMUL, одноступенчатая схема: Доля кадров с ложной находкой'
+  value: 0.95
+  format: pct1
+  unit: fraction
+  source: experiments/legacy_logo_detection/2026-11-12_three_dataset_model_benchmark/results/summary_screen_qmul.json
+  status: migrated
+  scope: QMUL, 100 кадров, 41 бренд, 1 эталон, 20 негативов; порог 0,05, top-K 10
+  limitations: *id001
+  report_sections:
+  - '4.2'
+- id: LOG-MET-425
+  kind: measurement
+  statement: 'QMUL, одноступенчатая схема: Ложных на кадр'
+  value: 205.98
+  format: p2
+  unit: count
+  source: experiments/legacy_logo_detection/2026-11-12_three_dataset_model_benchmark/results/summary_screen_qmul.json
+  status: migrated
+  scope: QMUL, 100 кадров, 41 бренд, 1 эталон, 20 негативов; порог 0,05, top-K 10
+  limitations: *id001
+  report_sections:
+  - '4.2'
+- id: LOG-MET-426
+  kind: measurement
+  statement: 'QMUL, двухступенчатая схема: mAP@0,5'
+  value: 0.3241
+  format: pct
+  unit: fraction
+  source: experiments/legacy_logo_detection/2026-11-12_two_stage_paired_screen/results/summary_paired_base_qmul_k1.json
+  status: migrated
+  scope: QMUL, 100 кадров, 41 бренд, 1 эталон, 20 негативов; margin 0,10, logoness 0,015, top-K 10; max_area_fraction 0,6
+  limitations: &id002
+  - диагностическая постановка
+  - 20 негативов недостаточно для FPR
+  - не production preset 0,9
+  report_sections:
+  - '4.2'
+- id: LOG-MET-427
+  kind: measurement
+  statement: 'QMUL, двухступенчатая схема: AP@0,75'
+  value: 0.2363
+  format: pct
+  unit: fraction
+  source: experiments/legacy_logo_detection/2026-11-12_two_stage_paired_screen/results/summary_paired_base_qmul_k1.json
+  status: migrated
+  scope: QMUL, 100 кадров, 41 бренд, 1 эталон, 20 негативов; margin 0,10, logoness 0,015, top-K 10; max_area_fraction 0,6
+  limitations: *id002
+  report_sections:
+  - '4.2'
+- id: LOG-MET-428
+  kind: measurement
+  statement: 'QMUL, двухступенчатая схема: COCO mAP'
+  value: 0.2081
+  format: pct
+  unit: fraction
+  source: experiments/legacy_logo_detection/2026-11-12_two_stage_paired_screen/results/summary_paired_base_qmul_k1.json
+  status: migrated
+  scope: QMUL, 100 кадров, 41 бренд, 1 эталон, 20 негативов; margin 0,10, logoness 0,015, top-K 10; max_area_fraction 0,6
+  limitations: *id002
+  report_sections:
+  - '4.2'
+- id: LOG-MET-429
+  kind: measurement
+  statement: 'QMUL, двухступенчатая схема: Точность'
+  value: 0.4552
+  format: pct
+  unit: fraction
+  source: experiments/legacy_logo_detection/2026-11-12_two_stage_paired_screen/results/summary_paired_base_qmul_k1.json
+  status: migrated
+  scope: QMUL, 100 кадров, 41 бренд, 1 эталон, 20 негативов; margin 0,10, logoness 0,015, top-K 10; max_area_fraction 0,6
+  limitations: *id002
+  report_sections:
+  - '4.2'
+- id: LOG-MET-430
+  kind: measurement
+  statement: 'QMUL, двухступенчатая схема: Полнота'
+  value: 0.4177
+  format: pct
+  unit: fraction
+  source: experiments/legacy_logo_detection/2026-11-12_two_stage_paired_screen/results/summary_paired_base_qmul_k1.json
+  status: migrated
+  scope: QMUL, 100 кадров, 41 бренд, 1 эталон, 20 негативов; margin 0,10, logoness 0,015, top-K 10; max_area_fraction 0,6
+  limitations: *id002
+  report_sections:
+  - '4.2'
+- id: LOG-MET-431
+  kind: measurement
+  statement: 'QMUL, двухступенчатая схема: FPR 1−P'
+  value: 0.5448
+  format: pct
+  unit: fraction
+  source: experiments/legacy_logo_detection/2026-11-12_two_stage_paired_screen/results/summary_paired_base_qmul_k1.json
+  status: migrated
+  scope: QMUL, 100 кадров, 41 бренд, 1 эталон, 20 негативов; margin 0,10, logoness 0,015, top-K 10; max_area_fraction 0,6
+  limitations: *id002
+  report_sections:
+  - '4.2'
+- id: LOG-MET-432
+  kind: measurement
+  statement: 'QMUL, двухступенчатая схема: Доля кадров с ложной находкой'
+  value: 0.0
+  format: pct1
+  unit: fraction
+  source: experiments/legacy_logo_detection/2026-11-12_two_stage_paired_screen/results/summary_paired_base_qmul_k1.json
+  status: migrated
+  scope: QMUL, 100 кадров, 41 бренд, 1 эталон, 20 негативов; margin 0,10, logoness 0,015, top-K 10; max_area_fraction 0,6
+  limitations: *id002
+  report_sections:
+  - '4.2'
+- id: LOG-MET-433
+  kind: measurement
+  statement: 'QMUL, двухступенчатая схема: Ложных на кадр'
+  value: 0.79
+  format: p2
+  unit: count
+  source: experiments/legacy_logo_detection/2026-11-12_two_stage_paired_screen/results/summary_paired_base_qmul_k1.json
+  status: migrated
+  scope: QMUL, 100 кадров, 41 бренд, 1 эталон, 20 негативов; margin 0,10, logoness 0,015, top-K 10; max_area_fraction 0,6
+  limitations: *id002
+  report_sections:
+  - '4.2'
+- id: LOG-MET-434
+  kind: measurement
+  statement: 'FlickrLogos-47, одноступенчатая схема: mAP@0,5'
+  value: 0.0564
+  format: pct
+  unit: fraction
+  source: experiments/legacy_logo_detection/2026-11-12_three_dataset_model_benchmark/results/summary_screen_flickr47.json
+  status: migrated
+  scope: FlickrLogos-47, 100 кадров, 45 брендов, 1 эталон, 20 негативов; порог 0,05, top-K 10
+  limitations: &id003
+  - диагностическая постановка
+  - бренды выбраны по тестовой подвыборке
+  - 20 негативов недостаточно для FPR
+  report_sections:
+  - '4.2'
+- id: LOG-MET-435
+  kind: measurement
+  statement: 'FlickrLogos-47, одноступенчатая схема: AP@0,75'
+  value: 0.0474
+  format: pct
+  unit: fraction
+  source: experiments/legacy_logo_detection/2026-11-12_three_dataset_model_benchmark/results/summary_screen_flickr47.json
+  status: migrated
+  scope: FlickrLogos-47, 100 кадров, 45 брендов, 1 эталон, 20 негативов; порог 0,05, top-K 10
+  limitations: *id003
+  report_sections:
+  - '4.2'
+- id: LOG-MET-436
+  kind: measurement
+  statement: 'FlickrLogos-47, одноступенчатая схема: COCO mAP'
+  value: 0.0407
+  format: pct
+  unit: fraction
+  source: experiments/legacy_logo_detection/2026-11-12_three_dataset_model_benchmark/results/summary_screen_flickr47.json
+  status: migrated
+  scope: FlickrLogos-47, 100 кадров, 45 брендов, 1 эталон, 20 негативов; порог 0,05, top-K 10
+  limitations: *id003
+  report_sections:
+  - '4.2'
+- id: LOG-MET-437
+  kind: measurement
+  statement: 'FlickrLogos-47, одноступенчатая схема: Точность'
+  value: 0.0044
+  format: pct
+  unit: fraction
+  source: experiments/legacy_logo_detection/2026-11-12_three_dataset_model_benchmark/results/summary_screen_flickr47.json
+  status: migrated
+  scope: FlickrLogos-47, 100 кадров, 45 брендов, 1 эталон, 20 негативов; порог 0,05, top-K 10
+  limitations: *id003
+  report_sections:
+  - '4.2'
+- id: LOG-MET-438
+  kind: measurement
+  statement: 'FlickrLogos-47, одноступенчатая схема: Полнота'
+  value: 0.3985
+  format: pct
+  unit: fraction
+  source: experiments/legacy_logo_detection/2026-11-12_three_dataset_model_benchmark/results/summary_screen_flickr47.json
+  status: migrated
+  scope: FlickrLogos-47, 100 кадров, 45 брендов, 1 эталон, 20 негативов; порог 0,05, top-K 10
+  limitations: *id003
+  report_sections:
+  - '4.2'
+- id: LOG-MET-439
+  kind: measurement
+  statement: 'FlickrLogos-47, одноступенчатая схема: FPR 1−P'
+  value: 0.9956
+  format: pct
+  unit: fraction
+  source: experiments/legacy_logo_detection/2026-11-12_three_dataset_model_benchmark/results/summary_screen_flickr47.json
+  status: migrated
+  scope: FlickrLogos-47, 100 кадров, 45 брендов, 1 эталон, 20 негативов; порог 0,05, top-K 10
+  limitations: *id003
+  report_sections:
+  - '4.2'
+- id: LOG-MET-440
+  kind: measurement
+  statement: 'FlickrLogos-47, одноступенчатая схема: Доля кадров с ложной находкой'
+  value: 0.95
+  format: pct1
+  unit: fraction
+  source: experiments/legacy_logo_detection/2026-11-12_three_dataset_model_benchmark/results/summary_screen_flickr47.json
+  status: migrated
+  scope: FlickrLogos-47, 100 кадров, 45 брендов, 1 эталон, 20 негативов; порог 0,05, top-K 10
+  limitations: *id003
+  report_sections:
+  - '4.2'
+- id: LOG-MET-441
+  kind: measurement
+  statement: 'FlickrLogos-47, одноступенчатая схема: Ложных на кадр'
+  value: 234.03
+  format: p2
+  unit: count
+  source: experiments/legacy_logo_detection/2026-11-12_three_dataset_model_benchmark/results/summary_screen_flickr47.json
+  status: migrated
+  scope: FlickrLogos-47, 100 кадров, 45 брендов, 1 эталон, 20 негативов; порог 0,05, top-K 10
+  limitations: *id003
+  report_sections:
+  - '4.2'
+- id: LOG-MET-442
+  kind: measurement
+  statement: 'FlickrLogos-47, двухступенчатая схема: mAP@0,5'
+  value: 0.4043
+  format: pct
+  unit: fraction
+  source: experiments/legacy_logo_detection/2026-11-12_two_stage_paired_screen/results/summary_paired_base_flickr47_k1.json
+  status: migrated
+  scope: FlickrLogos-47, 100 кадров, 45 брендов, 1 эталон, 20 негативов; margin 0,10, logoness 0,015, top-K 10; max_area_fraction
+    0,6
+  limitations: &id004
+  - диагностическая постановка
+  - 20 негативов недостаточно для FPR
+  - не production preset 0,9
+  report_sections:
+  - '4.2'
+- id: LOG-MET-443
+  kind: measurement
+  statement: 'FlickrLogos-47, двухступенчатая схема: AP@0,75'
+  value: 0.295
+  format: pct
+  unit: fraction
+  source: experiments/legacy_logo_detection/2026-11-12_two_stage_paired_screen/results/summary_paired_base_flickr47_k1.json
+  status: migrated
+  scope: FlickrLogos-47, 100 кадров, 45 брендов, 1 эталон, 20 негативов; margin 0,10, logoness 0,015, top-K 10; max_area_fraction
+    0,6
+  limitations: *id004
+  report_sections:
+  - '4.2'
+- id: LOG-MET-444
+  kind: measurement
+  statement: 'FlickrLogos-47, двухступенчатая схема: COCO mAP'
+  value: 0.257
+  format: pct
+  unit: fraction
+  source: experiments/legacy_logo_detection/2026-11-12_two_stage_paired_screen/results/summary_paired_base_flickr47_k1.json
+  status: migrated
+  scope: FlickrLogos-47, 100 кадров, 45 брендов, 1 эталон, 20 негативов; margin 0,10, logoness 0,015, top-K 10; max_area_fraction
+    0,6
+  limitations: *id004
+  report_sections:
+  - '4.2'
+- id: LOG-MET-445
+  kind: measurement
+  statement: 'FlickrLogos-47, двухступенчатая схема: Точность'
+  value: 0.4746
+  format: pct
+  unit: fraction
+  source: experiments/legacy_logo_detection/2026-11-12_two_stage_paired_screen/results/summary_paired_base_flickr47_k1.json
+  status: migrated
+  scope: FlickrLogos-47, 100 кадров, 45 брендов, 1 эталон, 20 негативов; margin 0,10, logoness 0,015, top-K 10; max_area_fraction
+    0,6
+  limitations: *id004
+  report_sections:
+  - '4.2'
+- id: LOG-MET-446
+  kind: measurement
+  statement: 'FlickrLogos-47, двухступенчатая схема: Полнота'
+  value: 0.3218
+  format: pct
+  unit: fraction
+  source: experiments/legacy_logo_detection/2026-11-12_two_stage_paired_screen/results/summary_paired_base_flickr47_k1.json
+  status: migrated
+  scope: FlickrLogos-47, 100 кадров, 45 брендов, 1 эталон, 20 негативов; margin 0,10, logoness 0,015, top-K 10; max_area_fraction
+    0,6
+  limitations: *id004
+  report_sections:
+  - '4.2'
+- id: LOG-MET-447
+  kind: measurement
+  statement: 'FlickrLogos-47, двухступенчатая схема: FPR 1−P'
+  value: 0.5254
+  format: pct
+  unit: fraction
+  source: experiments/legacy_logo_detection/2026-11-12_two_stage_paired_screen/results/summary_paired_base_flickr47_k1.json
+  status: migrated
+  scope: FlickrLogos-47, 100 кадров, 45 брендов, 1 эталон, 20 негативов; margin 0,10, logoness 0,015, top-K 10; max_area_fraction
+    0,6
+  limitations: *id004
+  report_sections:
+  - '4.2'
+- id: LOG-MET-448
+  kind: measurement
+  statement: 'FlickrLogos-47, двухступенчатая схема: Доля кадров с ложной находкой'
+  value: 0.0
+  format: pct1
+  unit: fraction
+  source: experiments/legacy_logo_detection/2026-11-12_two_stage_paired_screen/results/summary_paired_base_flickr47_k1.json
+  status: migrated
+  scope: FlickrLogos-47, 100 кадров, 45 брендов, 1 эталон, 20 негативов; margin 0,10, logoness 0,015, top-K 10; max_area_fraction
+    0,6
+  limitations: *id004
+  report_sections:
+  - '4.2'
+- id: LOG-MET-449
+  kind: measurement
+  statement: 'FlickrLogos-47, двухступенчатая схема: Ложных на кадр'
+  value: 0.93
+  format: p2
+  unit: count
+  source: experiments/legacy_logo_detection/2026-11-12_two_stage_paired_screen/results/summary_paired_base_flickr47_k1.json
+  status: migrated
+  scope: FlickrLogos-47, 100 кадров, 45 брендов, 1 эталон, 20 негативов; margin 0,10, logoness 0,015, top-K 10; max_area_fraction
+    0,6
+  limitations: *id004
+  report_sections:
+  - '4.2'
+
+# --- Свободный поиск (L15) ------------------------------------------------
+
+- id: LOG-MET-070
+  kind: measurement
+  statement: "Recall@10 по кадрам для поиска по описанию без названия бренда"
+  value_ref: "summary:L15.by_group.visual.text.frame_recall@10"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L15_multimodal_search/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 596 кадров, 27 запросов-описаний, SigLIP broad"
+  limitations: ["запросы написаны авторами", "один сид"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-071
+  kind: measurement
+  statement: "Recall@10 по кадрам при случайном ранжировании (ориентир)"
+  value_ref: "summary:L15.by_group.visual.random_frame_recall@10"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L15_multimodal_search/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 27 запросов"
+  limitations: ["аналитическая оценка, не прогон"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-072
+  kind: measurement
+  statement: "MRR@10 для поиска по описанию"
+  value_ref: "summary:L15.by_group.visual.text.mrr@10"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L15_multimodal_search/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 27 запросов"
+  limitations: ["низкий MRR: верный бренд чаще в конце десятки"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-073
+  kind: measurement
+  statement: "Recall@10 по кадрам для поиска по названию бренда"
+  value_ref: "summary:L15.by_group.name.text.frame_recall@10"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L15_multimodal_search/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 8 запросов-названий"
+  limitations: ["верхняя граница текстового поиска"]
+  report_sections: ["4.2"]
+
+# --- Африканские наборы (L16, L17) ---------------------------------------
+
+- id: LOG-MET-080
+  kind: measurement
+  statement: "mAP@0,5 у OWLv2 на синтетике ЮАР, уровень брендов"
+  value_ref: "summary:L16.by_model.za_owlv2.metrics_brands.mAP@0.5 (VOC)"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L16_za_detector_matrix/summary.json"
+  status: confirmed
+  scope: "za_synth, 517 кадров, 130 брендов, 1 эталон"
+  limitations: ["синтетика", "один сид"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-081
+  kind: measurement
+  statement: "mAP@0,5 у нашего Faster R-CNN на синтетике ЮАР"
+  value_ref: "summary:L16.by_model.za_frcnn_new.metrics_brands.mAP@0.5 (VOC)"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L16_za_detector_matrix/summary.json"
+  status: confirmed
+  scope: "za_synth, 517 кадров"
+  limitations: ["синтетика", "домен отличается от QMUL"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-082
+  kind: measurement
+  statement: "mAP@0,5 у Grounding DINO на синтетике ЮАР по брендам"
+  value_ref: "summary:L16.by_model.za_grounding_dino.metrics_brands.mAP@0.5 (VOC)"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L16_za_detector_matrix/summary.json"
+  status: confirmed
+  scope: "za_synth, 517 кадров"
+  limitations: ["высокая полнота предложений при низком mAP"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-083
+  kind: measurement
+  statement: "mAP@0,5 у YOLO-World на синтетике ЮАР по брендам"
+  value_ref: "summary:L16.by_model.za_yolo_world.metrics_brands.mAP@0.5 (VOC)"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L16_za_detector_matrix/summary.json"
+  status: confirmed
+  scope: "za_synth, 517 кадров"
+  limitations: ["один сид"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-084
+  kind: measurement
+  statement: "mAP@0,5 у Faster R-CNN только COCO на синтетике ЮАР"
+  value_ref: "summary:L16.by_model.za_frcnn_coco.metrics_brands.mAP@0.5 (VOC)"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L16_za_detector_matrix/summary.json"
+  status: confirmed
+  scope: "za_synth, 517 кадров"
+  limitations: ["контроль без дообучения"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-085
+  kind: measurement
+  statement: "mAP@0,5 у нашего Faster R-CNN на 14 африканских брендах LogoDet"
+  value_ref: "summary:L17.by_model.af_frcnn_new.metrics_brands.mAP@0.5 (VOC)"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L17_africa_logodet_detectors/summary.json"
+  status: confirmed
+  scope: "logodet_africa, 348 тестовых кадров, 3 эталона"
+  limitations: ["маленькая выборка", "один сид"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-086
+  kind: measurement
+  statement: "mAP@0,5 у OWLv2 на 14 африканских брендах LogoDet"
+  value_ref: "summary:L17.by_model.af_owlv2.metrics_brands.mAP@0.5 (VOC)"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L17_africa_logodet_detectors/summary.json"
+  status: confirmed
+  scope: "logodet_africa, 348 тестовых кадров"
+  limitations: ["0,88 с/кадр", "один сид"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-087
+  kind: measurement
+  statement: "mAP@0,5 у Grounding DINO на 14 африканских брендах LogoDet"
+  value_ref: "summary:L17.by_model.af_grounding_dino.metrics_brands.mAP@0.5 (VOC)"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L17_africa_logodet_detectors/summary.json"
+  status: confirmed
+  scope: "logodet_africa, 348 тестовых кадров"
+  limitations: ["один сид"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-088
+  kind: measurement
+  statement: "mAP@0,5 у Faster R-CNN только COCO на африканских брендах LogoDet"
+  value_ref: "summary:L17.by_model.af_frcnn_coco.metrics_brands.mAP@0.5 (VOC)"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L17_africa_logodet_detectors/summary.json"
+  status: confirmed
+  scope: "logodet_africa, 348 тестовых кадров"
+  limitations: ["контроль без дообучения"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-089
+  kind: measurement
+  statement: "mAP@0,5 у Faster R-CNN со всеми брендами QMUL на африканских брендах LogoDet"
+  value_ref: "summary:L17.by_model.af_frcnn_known.metrics_brands.mAP@0.5 (VOC)"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L17_africa_logodet_detectors/summary.json"
+  status: confirmed
+  scope: "logodet_africa, 348 тестовых кадров"
+  limitations: ["этих брендов модель не видела: это не потолок по знанию брендов"]
+  report_sections: ["4.2"]
+
+# --- Статусы --------------------------------------------------------------
+
+- id: LOG-STA-004
+  kind: status
+  statement: "L01 выполнен на 600 кадрах с одинаковым бюджетом детекторов и двумя рабочими точками"
+  source: "experiments/logos/L01_known_vs_new/summary.json"
+  status: confirmed
+  scope: "QMUL-P, сиды 7 и 8"
+  limitations: ["два разбиения, не распределение", "сид 9 не прогонялся"]
+  report_sections: ["4.2"]
+
+- id: LOG-STA-005
+  kind: status
+  statement: "Внешние модели измерены на тех же кадрах: SigLIP2, DINOv2, CLIP-L, MobileCLIP, OWLv2, Grounding DINO, YOLO-World"
+  source: "experiments/logos/L13_external_encoders/summary.json; experiments/logos/L14_external_detectors/summary.json; experiments/logos/L18_large_encoders/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров"
+  limitations: ["предобучение внешних моделей могло пересекаться с брендами"]
+  report_sections: ["4.2"]
+
+- id: LOG-STA-006
+  kind: status
+  statement: "Африканские наборы измерены: синтетика za_synth и 14 брендов LogoDet"
+  source: "experiments/logos/L16_za_detector_matrix/summary.json; experiments/logos/L17_africa_logodet_detectors/summary.json"
+  status: confirmed
+  scope: "za_synth 517 кадров; logodet_africa 348 кадров"
+  limitations: ["синтетика", "маленькая выборка LogoDet-африки"]
+  report_sections: ["4.2"]
+
+- id: LOG-STA-007
+  kind: status
+  statement: "Свободный мультимодальный поиск измерен на 35 запросах"
+  source: "experiments/logos/L15_multimodal_search/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 596 кадров"
+  limitations: ["запросы написаны авторами", "один сид"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-035
+  kind: measurement
+  statement: "Разрыв known − new по полноте предложений, точка «Полнота», процентные пункты"
+  value_ref: "summary:L01.gap.recall.delta.proposal_recall@0.5"
+  format: pp100
+  unit: percent
+  source: "experiments/logos/L01_known_vs_new/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, одинаковый бюджет детекторов"
+  limitations: ["один сид"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-036
+  kind: measurement
+  statement: "Разрыв known − new по точности сопоставления на найденном, процентные пункты"
+  value_ref: "summary:L01.gap.recall.delta.classification_accuracy_on_hits"
+  format: pp100
+  unit: percent
+  source: "experiments/logos/L01_known_vs_new/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров"
+  limitations: ["один сид", "считается только по объектам, которые детектор нашёл"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-037
+  kind: measurement
+  statement: "Разрыв known − new по Recall@1 на истинных рамках, процентные пункты"
+  value_ref: "summary:L01.gap.recall.delta.recognition_on_true_boxes"
+  format: pp100
+  unit: percent
+  source: "experiments/logos/L01_known_vs_new/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров"
+  limitations: ["один сид"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-067
+  kind: measurement
+  statement: "mAP@0,5 у нашего Faster R-CNN без брендов зачёта на QMUL"
+  value_ref: "summary:L05.by_model.det_frcnn_new.metrics_brands.mAP@0.5 (VOC)"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L05_detector_vs_encoder/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, SigLIP broad, без порогов"
+  limitations: ["один сид"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-100
+  kind: measurement
+  statement: "Нижняя граница 95% CI mAP@0,5 на знакомых брендах, точка «Полнота», уровень брендов"
+  value_ref: "summary:L01.analysis.points.recall.ci.known.mAP_brand.ci_low"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L01_known_vs_new/analysis/ci_pr.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, парный кластерный bootstrap по кадрам, 10 000 ресэмплов"
+  limitations: ["порог точки «Полнота» = 0", "один сид разбиения"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-101
+  kind: measurement
+  statement: "Верхняя граница 95% CI mAP@0,5 на знакомых брендах, точка «Полнота», уровень брендов"
+  value_ref: "summary:L01.analysis.points.recall.ci.known.mAP_brand.ci_high"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L01_known_vs_new/analysis/ci_pr.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, парный кластерный bootstrap по кадрам, 10 000 ресэмплов"
+  limitations: ["порог точки «Полнота» = 0", "один сид разбиения"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-102
+  kind: measurement
+  statement: "Нижняя граница 95% CI mAP@0,5 на новых брендах, точка «Полнота», уровень брендов"
+  value_ref: "summary:L01.analysis.points.recall.ci.new.mAP_brand.ci_low"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L01_known_vs_new/analysis/ci_pr.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, парный кластерный bootstrap по кадрам, 10 000 ресэмплов"
+  limitations: ["порог точки «Полнота» = 0", "один сид разбиения"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-103
+  kind: measurement
+  statement: "Верхняя граница 95% CI mAP@0,5 на новых брендах, точка «Полнота», уровень брендов"
+  value_ref: "summary:L01.analysis.points.recall.ci.new.mAP_brand.ci_high"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L01_known_vs_new/analysis/ci_pr.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, парный кластерный bootstrap по кадрам, 10 000 ресэмплов"
+  limitations: ["порог точки «Полнота» = 0", "один сид разбиения"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-104
+  kind: measurement
+  statement: "Нижняя граница 95% CI разрыва known − new, mAP@0,5, точка «Полнота», п.п."
+  value_ref: "summary:L01.analysis.points.recall.ci.gap.mAP_brand.ci_low"
+  format: pp100
+  unit: percent
+  source: "experiments/logos/L01_known_vs_new/analysis/ci_pr.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, парный bootstrap: одни и те же кадры для known и new"
+  limitations: ["один сид разбиения"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-105
+  kind: measurement
+  statement: "Верхняя граница 95% CI разрыва known − new, mAP@0,5, точка «Полнота», п.п."
+  value_ref: "summary:L01.analysis.points.recall.ci.gap.mAP_brand.ci_high"
+  format: pp100
+  unit: percent
+  source: "experiments/logos/L01_known_vs_new/analysis/ci_pr.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, парный bootstrap: одни и те же кадры для known и new"
+  limitations: ["один сид разбиения"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-108
+  kind: measurement
+  statement: "Нижняя граница 95% CI разрыва known − new, точка «Баланс», п.п."
+  value_ref: "summary:L01.analysis.points.balance.ci.gap.mAP_brand.ci_low"
+  format: pp100
+  unit: percent
+  source: "experiments/logos/L01_known_vs_new/analysis/ci_pr.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, min_final_score 1,3, парный bootstrap"
+  limitations: ["разрыв зависит от порога; это не свойство модели"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-109
+  kind: measurement
+  statement: "Верхняя граница 95% CI разрыва known − new, точка «Баланс», п.п."
+  value_ref: "summary:L01.analysis.points.balance.ci.gap.mAP_brand.ci_high"
+  format: pp100
+  unit: percent
+  source: "experiments/logos/L01_known_vs_new/analysis/ci_pr.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, min_final_score 1,3, парный bootstrap"
+  limitations: ["разрыв зависит от порога; это не свойство модели"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-160
+  kind: dataset
+  statement: "Число кадров в прогоне L15"
+  value_ref: "summary:L15.frames"
+  format: raw
+  unit: count
+  source: "experiments/logos/L15_multimodal_search/summary.json"
+  status: confirmed
+  scope: "QMUL-P, отложенные кадры"
+  report_sections: ["2.3", "4.4"]
+
+- id: LOG-MET-161
+  kind: measurement
+  statement: "Число областей-кандидатов в индексе L15"
+  value_ref: "summary:L15.regions"
+  format: raw
+  unit: count
+  source: "experiments/logos/L15_multimodal_search/summary.json"
+  status: confirmed
+  scope: "QMUL-P, предложения detector_new, top-10"
+  report_sections: ["2.3", "4.4"]
+
+- id: LOG-MET-162
+  kind: measurement
+  statement: "Число запросов L15: 27 описаний без названия бренда и 8 названий"
+  value_ref: "summary:L15.queries"
+  format: raw
+  unit: count
+  source: "experiments/logos/L15_multimodal_search/summary.json"
+  status: confirmed
+  scope: "35 запросов, один сид"
+  limitations: ["запросы написаны авторами, не эксплуатантом", "языки ЮАР не проверялись"]
+  report_sections: ["2.3", "4.4"]
+
+- id: LOG-MET-163
+  kind: measurement
+  statement: "Recall@10 по областям для текстового запроса без названия бренда"
+  value_ref: "summary:L15.by_group.visual.text.region_recall@10"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L15_multimodal_search/summary.json"
+  status: confirmed
+  scope: "27 описаний, 4 143 области, 596 кадров"
+  limitations: ["потолок ограничен полнотой предложений первой ступени", "один сид"]
+  report_sections: ["4.4"]
+
+- id: LOG-MET-167
+  kind: measurement
+  statement: "MRR@10 комбинации текста и визуальных эталонов для описаний"
+  value_ref: "summary:L15.by_group.visual.combined.mrr@10"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L15_multimodal_search/summary.json"
+  status: confirmed
+  scope: "27 описаний, визуальные эталоны — те же бренды"
+  limitations: ["визуальный сигнал тривиально находит свой класс; 1,0 — потолок, а не качество поиска"]
+  report_sections: ["4.4"]
+
+- id: LOG-MET-110
+  kind: measurement
+  statement: "Precision на знакомых брендах, точка «Полнота»"
+  value_ref: "summary:L01.analysis.points.recall.known.precision"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L01_known_vs_new/analysis/ci_pr.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, min_final_score 0"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-111
+  kind: measurement
+  statement: "Recall на знакомых брендах, точка «Полнота»"
+  value_ref: "summary:L01.analysis.points.recall.known.recall"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L01_known_vs_new/analysis/ci_pr.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, min_final_score 0"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-112
+  kind: measurement
+  statement: "Precision на новых брендах, точка «Полнота»"
+  value_ref: "summary:L01.analysis.points.recall.new.precision"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L01_known_vs_new/analysis/ci_pr.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, min_final_score 0"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-113
+  kind: measurement
+  statement: "Recall на новых брендах, точка «Полнота»"
+  value_ref: "summary:L01.analysis.points.recall.new.recall"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L01_known_vs_new/analysis/ci_pr.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, min_final_score 0"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-114
+  kind: measurement
+  statement: "Precision на знакомых брендах, точка «Баланс»"
+  value_ref: "summary:L01.analysis.points.balance.known.precision"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L01_known_vs_new/analysis/ci_pr.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, min_final_score 1,3"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-115
+  kind: measurement
+  statement: "Recall на знакомых брендах, точка «Баланс»"
+  value_ref: "summary:L01.analysis.points.balance.known.recall"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L01_known_vs_new/analysis/ci_pr.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, min_final_score 1,3"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-116
+  kind: measurement
+  statement: "Precision на новых брендах, точка «Баланс»"
+  value_ref: "summary:L01.analysis.points.balance.new.precision"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L01_known_vs_new/analysis/ci_pr.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, min_final_score 1,3"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-117
+  kind: measurement
+  statement: "Recall на новых брендах, точка «Баланс»"
+  value_ref: "summary:L01.analysis.points.balance.new.recall"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L01_known_vs_new/analysis/ci_pr.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, min_final_score 1,3"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-118
+  kind: measurement
+  statement: "Нижняя граница 95% CI mAP@0,5 на знакомых брендах, точка «Баланс», уровень брендов"
+  value_ref: "summary:L01.analysis.points.balance.ci.known.mAP_brand.ci_low"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L01_known_vs_new/analysis/ci_pr.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, min_final_score 1,3, bootstrap по кадрам"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-119
+  kind: measurement
+  statement: "Верхняя граница 95% CI mAP@0,5 на знакомых брендах, точка «Баланс», уровень брендов"
+  value_ref: "summary:L01.analysis.points.balance.ci.known.mAP_brand.ci_high"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L01_known_vs_new/analysis/ci_pr.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, min_final_score 1,3, bootstrap по кадрам"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-120
+  kind: measurement
+  statement: "Нижняя граница 95% CI mAP@0,5 на новых брендах, точка «Баланс», уровень брендов"
+  value_ref: "summary:L01.analysis.points.balance.ci.new.mAP_brand.ci_low"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L01_known_vs_new/analysis/ci_pr.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, min_final_score 1,3, bootstrap по кадрам"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-121
+  kind: measurement
+  statement: "Верхняя граница 95% CI mAP@0,5 на новых брендах, точка «Баланс», уровень брендов"
+  value_ref: "summary:L01.analysis.points.balance.ci.new.mAP_brand.ci_high"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L01_known_vs_new/analysis/ci_pr.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, min_final_score 1,3, bootstrap по кадрам"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-168
+  kind: measurement
+  statement: "Среднее пересечение значимых слов запросов L15 с описаниями брендов"
+  value_ref: "summary:L15.query_overlap.mean"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L15_multimodal_search/summary.json"
+  status: confirmed
+  scope: "35 запросов, Jaccard по значимым словам"
+  report_sections: ["2.3"]
+
+- id: LOG-MET-169
+  kind: measurement
+  statement: "Максимальное пересечение значимых слов запросов L15 с описаниями брендов"
+  value_ref: "summary:L15.query_overlap.max"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L15_multimodal_search/summary.json"
+  status: confirmed
+  scope: "35 запросов, Jaccard по значимым словам"
+  report_sections: ["2.3"]
+
+- id: LOG-MET-170
+  kind: measurement
+  statement: "Recall@10 по областям для визуальных эталонов в L15 — потолок протокола"
+  value_ref: "summary:L15.by_group.visual.visual.region_recall@10"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L15_multimodal_search/summary.json"
+  status: confirmed
+  scope: "27 описаний, эталоны из тех же брендов"
+  limitations: ["эталоны и запросы относятся к одним брендам, поэтому 1,0 — потолок, а не качество поиска"]
+  report_sections: ["4.4"]
+
+- id: LOG-MET-180
+  kind: measurement
+  statement: "mAP@0,5 на брендах, Soft-NMS(D0+D2), L19 без правила"
+  value_ref: "summary:L19.by_model.ens_soft_nms.metrics_brands.mAP@0.5 (VOC)"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L19_detector_ensemble/summary.json"
+  status: confirmed
+  scope: "QMUL-P new, 600 кадров, 5 эталонов, калибровка на dev, сид 7"
+  limitations: ["один сид", "без правила оценки", "stage1 не используется"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-181
+  kind: measurement
+  statement: "mAP@0,5 на брендах, WBF(D0+D2), L19 без правила"
+  value_ref: "summary:L19.by_model.ens_wbf.metrics_brands.mAP@0.5 (VOC)"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L19_detector_ensemble/summary.json"
+  status: confirmed
+  scope: "QMUL-P new, 600 кадров, 5 эталонов, калибровка на dev, сид 7"
+  limitations: ["один сид", "без правила оценки"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-182
+  kind: measurement
+  statement: "mAP@0,5 на брендах, Faster R-CNN detector_new, L19"
+  value_ref: "summary:L19.by_model.ens_frcnn_new.metrics_brands.mAP@0.5 (VOC)"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L19_detector_ensemble/summary.json"
+  status: confirmed
+  scope: "QMUL-P new, 600 кадров, 5 эталонов, сид 7"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-183
+  kind: measurement
+  statement: "Полнота предложений WBF(D0+D2), L19"
+  value_ref: "summary:L19.by_model.ens_wbf.metrics.proposal_recall@0.5"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L19_detector_ensemble/summary.json"
+  status: confirmed
+  scope: "QMUL-P new, 600 кадров, IoU 0,5"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-184
+  kind: measurement
+  statement: "mAP@0,5 на брендах, Soft-NMS, L20 с правилом 0,06"
+  value_ref: "summary:L20.by_model.ens_soft_nms.metrics_brands.mAP@0.5 (VOC)"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L20_detector_ensemble_rule/summary.json"
+  status: confirmed
+  scope: "QMUL-P new, 600 кадров, 3 эталона, негативы SigLIP, logoness 0,015"
+  limitations: ["один сид", "другая рабочая точка, не сравнивать напрямую с L19"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-185
+  kind: measurement
+  statement: "mAP@0,5 на брендах, WBF, L20 с правилом 0,06"
+  value_ref: "summary:L20.by_model.ens_wbf.metrics_brands.mAP@0.5 (VOC)"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L20_detector_ensemble_rule/summary.json"
+  status: confirmed
+  scope: "QMUL-P new, 600 кадров, 3 эталона, негативы SigLIP"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-186
+  kind: measurement
+  statement: "Средний mAP@0,5 на синтетике ЮАР, k=3"
+  value_ref: "summary:L12.by_k.3.mean"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L12_za_local/summary.json"
+  status: confirmed
+  scope: "za_synth, 517 кадров, 130 брендов, сиды 7/8/9"
+  limitations: ["синтетика, не реальные улицы ЮАР", "k=3 — 1 реальный + 2 синтетических эталона"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-187
+  kind: measurement
+  statement: "Средний mAP@0,5 на синтетике ЮАР, k=1"
+  value_ref: "summary:L12.by_k.1.mean"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L12_za_local/summary.json"
+  status: confirmed
+  scope: "za_synth, 517 кадров, 130 брендов, сиды 7/8/9"
+  limitations: ["синтетика, не реальные улицы ЮАР"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-188
+  kind: measurement
+  statement: "Доля чистых фонов ЮАР с ложной находкой, сид 7"
+  value_ref: "summary:L12.fpr.7.FPR_photo"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L12_za_local/summary.json"
+  status: confirmed
+  scope: "za_synth negatives, 60 кадров"
+  limitations: ["60 кадров — малая выборка", "значение 0 не доказывает FPR ≤ 10 %"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-189
+  kind: measurement
+  statement: "Средний mAP@0,5 на синтетике ЮАР, k=5"
+  value_ref: "summary:L12.by_k.5.mean"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L12_za_local/summary.json"
+  status: confirmed
+  scope: "za_synth, 517 кадров, 130 брендов, сиды 7/8/9"
+  limitations: ["синтетика, не реальные улицы ЮАР", "k=5 — 1 реальный + 4 синтетических эталона"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-190
+  kind: measurement
+  statement: "mAP@0,5 на FlickrLogos-47, OWL-ViT + zero-shot SigLIP"
+  value_ref: "summary:L06.by_dataset.flickr47.by_run.flickr47_base_k3.mAP@0.5"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L06_external_datasets/summary.json"
+  status: confirmed
+  scope: "FlickrLogos-47, 1402 кадра, 3 эталона"
+  limitations: ["FlickrLogos-47 — знакомые бренды на новых кадрах"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-191
+  kind: measurement
+  statement: "mAP@0,5 на LogoDet-3K, OWL-ViT + zero-shot SigLIP"
+  value_ref: "summary:L06.by_dataset.logodet.by_run.logodet_base_k3.mAP@0.5"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L06_external_datasets/summary.json"
+  status: confirmed
+  scope: "LogoDet-3K, 1000 кадров, 48 брендов, 3 эталона"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-192
+  kind: measurement
+  statement: "mAP@0,5 на FlickrLogos-47, detector_new + дообученный SigLIP, k=5"
+  value_ref: "summary:L06.by_dataset.flickr47.by_run.flickr47_ens_k5.mAP@0.5"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L06_external_datasets/summary.json"
+  status: confirmed
+  scope: "FlickrLogos-47, 1402 кадра, 5 эталонов"
+  limitations: ["специализированная связка переносится хуже базовой"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-193
+  kind: measurement
+  statement: "mAP@0,5 на LogoDet-3K, detector_new + дообученный SigLIP, k=5"
+  value_ref: "summary:L06.by_dataset.logodet.by_run.logodet_ens_k5.mAP@0.5"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L06_external_datasets/summary.json"
+  status: confirmed
+  scope: "LogoDet-3K, 1000 кадров, 48 брендов, 5 эталонов"
+  limitations: ["специализированная связка переносится хуже базовой"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-200
+  kind: measurement
+  statement: "FPR_photo на 500 чистых фото, рабочая точка «Баланс»"
+  value_ref: "summary:L08.by_area.0.9.negative.FPR_photo"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L08_operations/summary.json"
+  status: confirmed
+  scope: "picsum, 500 фото без логотипов, max_area 0,9"
+  limitations: ["501 фото — не приёмочная выборка"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-201
+  kind: measurement
+  statement: "FPR = 1 − precision на QMUL, рабочая точка «Баланс»"
+  value_ref: "summary:L08.by_area.0.9.positive.FPR_1_minus_precision"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L08_operations/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, min_final_score 1,3"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-202
+  kind: measurement
+  statement: "Секунд на кадр в рабочей точке «Баланс»"
+  value_ref: "summary:L08.by_area.0.9.positive.sec_per_image"
+  format: sec
+  unit: seconds
+  source: "experiments/logos/L08_operations/summary.json"
+  status: confirmed
+  scope: "A10, детектор + кодировщик"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-203
+  kind: measurement
+  statement: "mAP@0,5 на брендах в рабочей точке «Баланс», L08"
+  value_ref: "summary:L08.by_area.0.9.positive.mAP_brands"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L08_operations/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, 5 эталонов"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-210
+  kind: measurement
+  statement: "mAP@0,5 по брендам, known, точка «Полнота», сид 7"
+  value_ref: "summary:L01.seeds.7.known_recall.mAP_brand"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L01_known_vs_new/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, 47 брендов, 5 эталонов, detector_known + SigLIP known"
+  limitations: ["одно разбиение"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-211
+  kind: measurement
+  statement: "mAP@0,5 по брендам, known, точка «Полнота», сид 8"
+  value_ref: "summary:L01.seeds.8.known_recall.mAP_brand"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L01_known_vs_new/summary.json"
+  status: confirmed
+  scope: "QMUL-P, другие 600 кадров и эталоны, detector_known + SigLIP known"
+  limitations: ["одно разбиение"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-212
+  kind: measurement
+  statement: "mAP@0,5 по брендам, new, точка «Полнота», сид 7"
+  value_ref: "summary:L01.seeds.7.new_recall.mAP_brand"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L01_known_vs_new/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, 47 брендов, 5 эталонов, detector_new + SigLIP broad"
+  limitations: ["одно разбиение"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-213
+  kind: measurement
+  statement: "mAP@0,5 по брендам, new, точка «Полнота», сид 8"
+  value_ref: "summary:L01.seeds.8.new_recall.mAP_brand"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L01_known_vs_new/summary.json"
+  status: confirmed
+  scope: "QMUL-P, другие 600 кадров и эталоны, detector_new + SigLIP broad"
+  limitations: ["одно разбиение"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-214
+  kind: measurement
+  statement: "Разрыв known − new по mAP@0,5 в точке «Полнота», сид 8"
+  value_ref: "summary:L01.seeds.8.gap_recall_pp"
+  format: pp
+  unit: percent
+  source: "experiments/logos/L01_known_vs_new/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, другое разбиение"
+  limitations: ["два разбиения — не распределение"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-215
+  kind: measurement
+  statement: "Средний разрыв known − new по mAP@0,5 в точке «Полнота», сиды 7 и 8"
+  value_ref: "summary:L01.seed_gaps.recall_pp.mean"
+  format: pp
+  unit: percent
+  source: "experiments/logos/L01_known_vs_new/summary.json"
+  status: confirmed
+  scope: "QMUL-P, два разбиения"
+  limitations: ["среднее по двум значениям, не оценка распределения"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-216
+  kind: measurement
+  statement: "Нижняя граница разрыва known − new в точке «Полнота» по сидам"
+  value_ref: "summary:L01.seed_gaps.recall_pp.range.0"
+  format: pp
+  unit: percent
+  source: "experiments/logos/L01_known_vs_new/summary.json"
+  status: confirmed
+  scope: "QMUL-P, два разбиения"
+  limitations: ["два разбиения — не распределение"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-217
+  kind: measurement
+  statement: "Верхняя граница разрыва known − new в точке «Полнота» по сидам"
+  value_ref: "summary:L01.seed_gaps.recall_pp.range.1"
+  format: pp
+  unit: percent
+  source: "experiments/logos/L01_known_vs_new/summary.json"
+  status: confirmed
+  scope: "QMUL-P, два разбиения"
+  limitations: ["два разбиения — не распределение"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-218
+  kind: measurement
+  statement: "Разрыв known − new по mAP@0,5 в точке «Баланс», сид 8"
+  value_ref: "summary:L01.seeds.8.gap_balance_pp"
+  format: pp
+  unit: percent
+  source: "experiments/logos/L01_known_vs_new/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, порог min_final_score 1,3"
+  limitations: ["порог откалиброван на знакомых брендах"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-219
+  kind: measurement
+  statement: "Средний разрыв known − new по mAP@0,5 в точке «Баланс», сиды 7 и 8"
+  value_ref: "summary:L01.seed_gaps.balance_pp.mean"
+  format: pp
+  unit: percent
+  source: "experiments/logos/L01_known_vs_new/summary.json"
+  status: confirmed
+  scope: "QMUL-P, два разбиения, порог min_final_score 1,3"
+  limitations: ["среднее по двум значениям", "разброс определяется положением порога"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-220
+  kind: measurement
+  statement: "mAP@0,5 по брендам, new, точка «Баланс», сид 8"
+  value_ref: "summary:L01.seeds.8.new_balance.mAP_brand"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L01_known_vs_new/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, порог min_final_score 1,3"
+  limitations: ["порог откалиброван на знакомых брендах"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-221
+  kind: measurement
+  statement: "mAP@0,5 по брендам, known, точка «Баланс», сид 8"
+  value_ref: "summary:L01.seeds.8.known_balance.mAP_brand"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L01_known_vs_new/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, порог min_final_score 1,3"
+  limitations: ["одно разбиение"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-230
+  kind: measurement
+  statement: "Максимальная полнота при FPR_photo не более 2 %"
+  value_ref: "summary:L08.fpr_curve.max_recall_at_photo_le_2pct.recall"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L08_operations/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, сырые находки, 500 чистых фото"
+  limitations: ["501 фото — не приёмочная выборка"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-231
+  kind: measurement
+  statement: "Порог, при котором FPR_photo не более 2 % и полнота максимальна"
+  value_ref: "summary:L08.fpr_curve.max_recall_at_photo_le_2pct.threshold"
+  format: p2
+  unit: score
+  source: "experiments/logos/L08_operations/summary.json"
+  status: confirmed
+  scope: "итоговая оценка после правила"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-232
+  kind: measurement
+  statement: "Precision при пороге, где FPR_photo не более 2 %"
+  value_ref: "summary:L08.fpr_curve.max_recall_at_photo_le_2pct.precision"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L08_operations/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-233
+  kind: measurement
+  statement: "Максимальная полнота при 1 − precision не более 2 %"
+  value_ref: "summary:L08.fpr_curve.max_recall_at_1_minus_precision_le_2pct.recall"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L08_operations/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, сырые находки"
+  limitations: ["на этом наборе цель в таком толковании достижима только при нулевой полноте"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-234
+  kind: measurement
+  statement: "Порог, при котором 1 − precision не более 2 %"
+  value_ref: "summary:L08.fpr_curve.max_recall_at_1_minus_precision_le_2pct.threshold"
+  format: p2
+  unit: score
+  source: "experiments/logos/L08_operations/summary.json"
+  status: confirmed
+  scope: "итоговая оценка после правила"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-235
+  kind: measurement
+  statement: "Precision при пороге 1,5 на кривой FPR"
+  value_ref: "summary:L08.fpr_curve.t150.precision"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L08_operations/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-236
+  kind: measurement
+  statement: "Полнота при пороге 1,5 на кривой FPR"
+  value_ref: "summary:L08.fpr_curve.t150.recall"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L08_operations/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-237
+  kind: measurement
+  statement: "1 − precision при пороге 1,5 на кривой FPR"
+  value_ref: "summary:L08.fpr_curve.t150.FPR_1_minus_precision"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L08_operations/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-238
+  kind: measurement
+  statement: "FPR_photo при пороге 1,5 на кривой FPR"
+  value_ref: "summary:L08.fpr_curve.t150.FPR_photo"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L08_operations/summary.json"
+  status: confirmed
+  scope: "500 чистых фото"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-239
+  kind: measurement
+  statement: "Чистых фото в наборе для FPR_photo"
+  value_ref: "summary:L08.fpr_curve.negative_images"
+  format: raw
+  unit: images
+  source: "experiments/logos/L08_operations/summary.json"
+  status: confirmed
+  scope: "picsum"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-240
+  kind: measurement
+  statement: "mAP@0,5 базы с порогами, подобранными на dev, known"
+  value: 0.5981
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L01_known_vs_new/results/seed8/bayes_gate_known.json"
+  status: confirmed
+  scope: "dev 200 кадров → test 600 кадров, сид 8"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-241
+  kind: measurement
+  statement: "mAP@0,5 байесовского гейта, known"
+  value: 0.579
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L01_known_vs_new/results/seed8/bayes_gate_known.json"
+  status: confirmed
+  scope: "калибровка на dev, проверка на test, сид 8"
+  limitations: ["гейт снижает mAP: перенос идеи из другого проекта не подтвердился"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-242
+  kind: measurement
+  statement: "Разница mAP гейт минус база, known"
+  value: -0.02
+  format: pp100
+  unit: percent
+  source: "experiments/logos/L01_known_vs_new/results/seed8/bayes_gate_known.json"
+  status: confirmed
+  scope: "bootstrap по кадрам, 1000 ресэмплов"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-243
+  kind: measurement
+  statement: "Нижняя граница 95% интервала разницы гейт минус база, known"
+  value: -0.0351
+  format: pp100
+  unit: percent
+  source: "experiments/logos/L01_known_vs_new/results/seed8/bayes_gate_known.json"
+  status: confirmed
+  scope: "bootstrap по кадрам"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-244
+  kind: measurement
+  statement: "Верхняя граница 95% интервала разницы гейт минус база, known"
+  value: -0.0039
+  format: pp100
+  unit: percent
+  source: "experiments/logos/L01_known_vs_new/results/seed8/bayes_gate_known.json"
+  status: confirmed
+  scope: "bootstrap по кадрам"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-245
+  kind: measurement
+  statement: "Precision базы на test, known"
+  value: 0.5037
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L01_known_vs_new/results/seed8/bayes_gate_known.json"
+  status: confirmed
+  scope: "пороги margin и логотипность подобраны на dev"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-246
+  kind: measurement
+  statement: "Precision байесовского гейта на test, known"
+  value: 0.739
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L01_known_vs_new/results/seed8/bayes_gate_known.json"
+  status: confirmed
+  scope: "калибровка на dev, проверка на test"
+  limitations: ["рост precision куплен падением полноты"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-247
+  kind: measurement
+  statement: "mAP@0,5 базы с порогами, подобранными на dev, new"
+  value: 0.4278
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L01_known_vs_new/results/seed8/bayes_gate_new.json"
+  status: confirmed
+  scope: "dev 200 кадров → test 600 кадров, сид 8"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-248
+  kind: measurement
+  statement: "mAP@0,5 байесовского гейта, new"
+  value: 0.4252
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L01_known_vs_new/results/seed8/bayes_gate_new.json"
+  status: confirmed
+  scope: "калибровка на dev, проверка на test, сид 8"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-249
+  kind: measurement
+  statement: "Разница mAP гейт минус база, new"
+  value: -0.0039
+  format: pp100
+  unit: percent
+  source: "experiments/logos/L01_known_vs_new/results/seed8/bayes_gate_new.json"
+  status: confirmed
+  scope: "bootstrap по кадрам, 1000 ресэмплов"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-250
+  kind: measurement
+  statement: "Нижняя граница 95% интервала разницы гейт минус база, new"
+  value: -0.0226
+  format: pp100
+  unit: percent
+  source: "experiments/logos/L01_known_vs_new/results/seed8/bayes_gate_new.json"
+  status: confirmed
+  scope: "bootstrap по кадрам"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-251
+  kind: measurement
+  statement: "Верхняя граница 95% интервала разницы гейт минус база, new"
+  value: 0.0109
+  format: pp100
+  unit: percent
+  source: "experiments/logos/L01_known_vs_new/results/seed8/bayes_gate_new.json"
+  status: confirmed
+  scope: "bootstrap по кадрам"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-252
+  kind: measurement
+  statement: "Precision базы на test, new"
+  value: 0.4506
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L01_known_vs_new/results/seed8/bayes_gate_new.json"
+  status: confirmed
+  scope: "пороги margin и логотипность подобраны на dev"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-253
+  kind: measurement
+  statement: "Precision байесовского гейта на test, new"
+  value: 0.5813
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L01_known_vs_new/results/seed8/bayes_gate_new.json"
+  status: confirmed
+  scope: "калибровка на dev, проверка на test"
+  limitations: ["рост precision куплен падением полноты"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-260
+  kind: measurement
+  statement: "Порог, выбранный на dev по F1, known"
+  value: 1.55
+  format: p2
+  unit: score
+  source: "experiments/logos/L01_known_vs_new/results/seed8/dev_threshold_known.json"
+  status: confirmed
+  scope: "dev 200 кадров, сид 8"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-261
+  kind: measurement
+  statement: "mAP@0,5 по брендам на test при пороге, выбранном на dev по F1, known"
+  value: 0.6501
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L01_known_vs_new/results/seed8/dev_threshold_known.json"
+  status: confirmed
+  scope: "порог 1,55, test 600 кадров"
+  limitations: ["перенос порога с dev ухудшает mAP относительно 1,3"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-262
+  kind: measurement
+  statement: "Порог, выбранный на dev по F1, new"
+  value: 1.3
+  format: p2
+  unit: score
+  source: "experiments/logos/L01_known_vs_new/results/seed8/dev_threshold_new.json"
+  status: confirmed
+  scope: "dev 200 кадров, сид 8"
+  limitations: ["совпал с рабочей точкой «Баланс»"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-263
+  kind: measurement
+  statement: "mAP@0,5 по брендам на test при пороге, выбранном на dev по F1, new"
+  value: 0.4594
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L01_known_vs_new/results/seed8/dev_threshold_new.json"
+  status: confirmed
+  scope: "порог 1,3, test 600 кадров"
+  report_sections: ["4.2"]
+
+- id: LOG-DEC-005
+  kind: decision
+  statement: "Порог min_final_score выбирается по F1 или требованию к precision, а не по mAP: AP не зависит от порога отсечения"
+  source: "scripts/research/tune_threshold_dev.py; experiments/logos/L01_known_vs_new/results/seed8/dev_threshold_known.json"
+  status: confirmed
+  scope: "методика выбора рабочей точки"
+  limitations: ["на dev new критерий F1 воспроизводит 1,3; на known даёт 1,55 и не переносится"]
+  report_sections: ["4.2"]
+
+- id: LOG-DEC-006
+  kind: decision
+  statement: "Байесовский гейт не улучшает mAP на нашем протоколе; фиксируется как отрицательный результат"
+  source: "experiments/logos/L01_known_vs_new/results/seed8/bayes_gate_known.json; bayes_gate_new.json"
+  status: confirmed
+  scope: "dev → test, сид 8, known и new"
+  limitations: ["гейт перераспределяет полноту в precision", "в оригинале эффект получен на другом наборе и протоколе"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-270
+  kind: measurement
+  statement: "FPR_photo на весах сида 8 при пороге 1,3"
+  value_ref: "summary:L08.fpr_curve_seed8.t130.FPR_photo"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L08_operations/summary.json"
+  status: confirmed
+  scope: "500 чистых фото, detector_new и SigLIP сида 8"
+  limitations: ["цель 2 % при этом пороге не выполняется"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-271
+  kind: measurement
+  statement: "Precision на весах сида 8 при пороге 1,3"
+  value_ref: "summary:L08.fpr_curve_seed8.t130.precision"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L08_operations/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-272
+  kind: measurement
+  statement: "Полнота на весах сида 8 при пороге 1,3"
+  value_ref: "summary:L08.fpr_curve_seed8.t130.recall"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L08_operations/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-273
+  kind: measurement
+  statement: "Порог на весах сида 8, при котором FPR_photo не более 2 % и полнота максимальна"
+  value_ref: "summary:L08.fpr_curve_seed8.max_recall_at_photo_le_2pct.threshold"
+  format: p2
+  unit: score
+  source: "experiments/logos/L08_operations/summary.json"
+  status: confirmed
+  scope: "итоговая оценка после правила"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-274
+  kind: measurement
+  statement: "Полнота на весах сида 8 при пороге, где FPR_photo не более 2 %"
+  value_ref: "summary:L08.fpr_curve_seed8.max_recall_at_photo_le_2pct.recall"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L08_operations/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-275
+  kind: measurement
+  statement: "1 − precision на весах сида 8 при пороге, где FPR_photo не более 2 %"
+  value_ref: "summary:L08.fpr_curve_seed8.max_recall_at_photo_le_2pct.FPR_1_minus_precision"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L08_operations/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров"
+  report_sections: ["4.2"]
+
+- id: LOG-DEC-007
+  kind: decision
+  statement: "FPR_photo контролируется выбором порога на наборе чистых фото; фиксированный порог 1,3 между обучениями не переносится"
+  source: "experiments/logos/L08_operations/summary.json -> fpr_curve, fpr_curve_seed8"
+  status: confirmed
+  scope: "сиды 7 и 8, 500 чистых фото"
+  limitations: ["501 фото — не приёмочная выборка", "на весах сида 8 при пороге 1,3 FPR_photo 3,4 %"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-280
+  kind: measurement
+  statement: "mAP@0,5 по брендам, known, точка «Полнота», сид 9"
+  value_ref: "summary:L01.seeds.9.known_recall.mAP_brand"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L01_known_vs_new/summary.json"
+  status: confirmed
+  scope: "QMUL-P, третье разбиение, detector_known + SigLIP known"
+  limitations: ["одно разбиение"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-281
+  kind: measurement
+  statement: "mAP@0,5 по брендам, new, точка «Полнота», сид 9"
+  value_ref: "summary:L01.seeds.9.new_recall.mAP_brand"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L01_known_vs_new/summary.json"
+  status: confirmed
+  scope: "QMUL-P, третье разбиение, detector_new + SigLIP broad"
+  limitations: ["одно разбиение"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-282
+  kind: measurement
+  statement: "Разрыв known − new по mAP@0,5 в точке «Полнота», сид 9"
+  value_ref: "summary:L01.seeds.9.gap_recall_pp"
+  format: pp
+  unit: percent
+  source: "experiments/logos/L01_known_vs_new/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, третье разбиение"
+  limitations: ["три разбиения — не распределение"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-283
+  kind: measurement
+  statement: "mAP@0,5 по брендам, new, точка «Баланс», сид 9"
+  value_ref: "summary:L01.seeds.9.new_balance.mAP_brand"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L01_known_vs_new/summary.json"
+  status: confirmed
+  scope: "QMUL-P, порог min_final_score 1,3"
+  limitations: ["порог откалиброван на знакомых брендах"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-284
+  kind: measurement
+  statement: "Разрыв known − new по mAP@0,5 в точке «Баланс», сид 9"
+  value_ref: "summary:L01.seeds.9.gap_balance_pp"
+  format: pp
+  unit: percent
+  source: "experiments/logos/L01_known_vs_new/summary.json"
+  status: confirmed
+  scope: "QMUL-P, порог min_final_score 1,3"
+  limitations: ["порог откалиброван на знакомых брендах"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-285
+  kind: measurement
+  statement: "mAP@0,5 по брендам, known, точка «Баланс», сид 9"
+  value_ref: "summary:L01.seeds.9.known_balance.mAP_brand"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L01_known_vs_new/summary.json"
+  status: confirmed
+  scope: "QMUL-P, порог min_final_score 1,3"
+  limitations: ["одно разбиение"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-290
+  kind: measurement
+  statement: "mAP@0,5 по брендам при k=0 эталонов (только текст)"
+  value_ref: "summary:L02.by_k.0.mAP_brand"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L02_exemplar_count/summary.json"
+  status: confirmed
+  scope: "QMUL-P new, 600 кадров, detector_new + SigLIP broad"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-291
+  kind: measurement
+  statement: "mAP@0,5 по брендам при k=1 эталоне"
+  value_ref: "summary:L02.by_k.1.mAP_brand"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L02_exemplar_count/summary.json"
+  status: confirmed
+  scope: "QMUL-P new, 600 кадров"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-292
+  kind: measurement
+  statement: "mAP@0,5 по брендам при k=3 эталонах"
+  value_ref: "summary:L02.by_k.3.mAP_brand"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L02_exemplar_count/summary.json"
+  status: confirmed
+  scope: "QMUL-P new, 600 кадров"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-293
+  kind: measurement
+  statement: "mAP@0,5 по брендам при k=5 эталонах"
+  value_ref: "summary:L02.by_k.5.mAP_brand"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L02_exemplar_count/summary.json"
+  status: confirmed
+  scope: "QMUL-P new, 600 кадров"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-294
+  kind: measurement
+  statement: "Recall@1 на истинных рамках при k=0"
+  value_ref: "summary:L02.by_k.0.R@1_true_boxes"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L02_exemplar_count/summary.json"
+  status: confirmed
+  scope: "QMUL-P new"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-295
+  kind: measurement
+  statement: "Recall@1 на истинных рамках при k=5"
+  value_ref: "summary:L02.by_k.5.R@1_true_boxes"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L02_exemplar_count/summary.json"
+  status: confirmed
+  scope: "QMUL-P new"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-300
+  kind: measurement
+  statement: "mAP@0,5 на LogoDet-3K, база k=3 (без синтетики)"
+  value_ref: "summary:L09.by_variant.base_k3.mAP@0.5"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L09_negative_results/summary.json"
+  status: confirmed
+  scope: "48 брендов, 1000 кадров, detector_new + SigLIP broad, правило"
+  limitations: ["один сид", "интервал не построен: truth по кадрам не сохраняется"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-301
+  kind: measurement
+  statement: "mAP@0,5 на LogoDet-3K, k=3 + синтетика (4 варианта на эталон)"
+  value_ref: "summary:L09.by_variant.synthetic4_k3.mAP@0.5"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L09_negative_results/summary.json"
+  status: confirmed
+  scope: "48 брендов, 1000 кадров, те же искажения ТЗ"
+  limitations: ["один сид"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-302
+  kind: measurement
+  statement: "Разница mAP синтетика минус база на LogoDet-3K"
+  value_ref: "summary:L09.delta_mAP_synthetic_minus_base"
+  format: pp2
+  unit: percent
+  source: "experiments/logos/L09_negative_results/summary.json"
+  status: confirmed
+  scope: "LogoDet-3K, один сид"
+  limitations: ["в пределах шума; интервал не построен"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-310
+  kind: measurement
+  statement: "mAP@0,5 при галерее 47 брендов (QMUL)"
+  value_ref: "summary:L11.by_size.47.mAP@0.5"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L11_gallery_scale/summary.json"
+  status: confirmed
+  scope: "600 кадров QMUL, new, detector_new + SigLIP broad"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-311
+  kind: measurement
+  statement: "mAP@0,5 при галерее 500 брендов"
+  value_ref: "summary:L11.by_size.500.mAP@0.5"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L11_gallery_scale/summary.json"
+  status: confirmed
+  scope: "600 кадров QMUL, 453 бренда OSLD как отвлекающие"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-312
+  kind: measurement
+  statement: "mAP@0,5 при галерее 2 000 брендов"
+  value_ref: "summary:L11.by_size.2000.mAP@0.5"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L11_gallery_scale/summary.json"
+  status: confirmed
+  scope: "600 кадров QMUL, 1 953 бренда OSLD"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-313
+  kind: measurement
+  statement: "mAP@0,5 при галерее 12 140 брендов"
+  value_ref: "summary:L11.by_size.12140.mAP@0.5"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L11_gallery_scale/summary.json"
+  status: confirmed
+  scope: "600 кадров QMUL, 12 093 бренда OSLD"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-314
+  kind: measurement
+  statement: "Разница mAP при росте галереи 47 → 12 140 брендов"
+  value_ref: "summary:L11.bootstrap_first_vs_last.mean"
+  format: pp100
+  unit: percent
+  source: "experiments/logos/L11_gallery_scale/summary.json"
+  status: confirmed
+  scope: "bootstrap по кадрам, 1000 ресэмплов"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-315
+  kind: measurement
+  statement: "Нижняя граница 95% интервала разницы mAP 47 → 12 140"
+  value_ref: "summary:L11.bootstrap_first_vs_last.p2_5"
+  format: pp100
+  unit: percent
+  source: "experiments/logos/L11_gallery_scale/summary.json"
+  status: confirmed
+  scope: "bootstrap по кадрам"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-316
+  kind: measurement
+  statement: "Верхняя граница 95% интервала разницы mAP 47 → 12 140"
+  value_ref: "summary:L11.bootstrap_first_vs_last.p97_5"
+  format: pp100
+  unit: percent
+  source: "experiments/logos/L11_gallery_scale/summary.json"
+  status: confirmed
+  scope: "bootstrap по кадрам"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-317
+  kind: measurement
+  statement: "Секунд на кадр при галерее 12 140 брендов"
+  value_ref: "summary:L11.by_size.12140.sec_per_image_detection_and_embedding"
+  format: sec
+  unit: seconds
+  source: "experiments/logos/L11_gallery_scale/summary.json"
+  status: confirmed
+  scope: "A10, детектор + кодировщик"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-318
+  kind: measurement
+  statement: "Секунд на сопоставление со всей галереей 12 140 брендов"
+  value_ref: "summary:L11.by_size.12140.sec_matching"
+  format: sec
+  unit: seconds
+  source: "experiments/logos/L11_gallery_scale/summary.json"
+  status: confirmed
+  scope: "A10, без детектора"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-330
+  kind: measurement
+  statement: "Разница mAP по брендам между Soft-NMS и WBF на сиде 9"
+  value: 0.0015
+  format: pp100
+  unit: percent
+  source: "experiments/logos/L19_detector_ensemble/summary_seed9.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, третье разбиение"
+  limitations: ["в пределах шума"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-331
+  kind: measurement
+  statement: "mAP@0,5 по брендам у Soft-NMS на сиде 9"
+  value: 0.4939
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L19_detector_ensemble/summary_seed9.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-332
+  kind: measurement
+  statement: "mAP@0,5 по брендам у WBF на сиде 9"
+  value: 0.4924
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L19_detector_ensemble/summary_seed9.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-340
+  kind: measurement
+  statement: "Порог, выбранный на чистых фото под FPR 2 %, веса сида 7"
+  value: 0.954
+  format: p2
+  unit: score
+  source: "experiments/logos/L08_operations/results/fpr_calibration.json"
+  status: confirmed
+  scope: "250 чистых фото на калибровку"
+  limitations: ["порог зависит от обучения"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-341
+  kind: measurement
+  statement: "FPR на калибровочной половине чистых фото, веса сида 7"
+  value: 0.02
+  format: pct1
+  unit: percent
+  source: "experiments/logos/L08_operations/results/fpr_calibration.json"
+  status: confirmed
+  scope: "250 фото"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-342
+  kind: measurement
+  statement: "FPR на контрольной половине чистых фото, веса сида 7"
+  value: 0.008
+  format: pct1
+  unit: percent
+  source: "experiments/logos/L08_operations/results/fpr_calibration.json"
+  status: confirmed
+  scope: "250 фото"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-343
+  kind: measurement
+  statement: "Полнота на QMUL при пороге, выбранном на чистых фото, веса сида 7"
+  value: 0.405
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L08_operations/results/fpr_calibration.json"
+  status: confirmed
+  scope: "600 кадров QMUL"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-344
+  kind: measurement
+  statement: "mAP@0,5 на QMUL при пороге, выбранном на чистых фото, веса сида 7"
+  value: 0.3543
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L08_operations/results/fpr_calibration.json"
+  status: confirmed
+  scope: "600 кадров QMUL"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-345
+  kind: measurement
+  statement: "Порог, выбранный на чистых фото под FPR 2 %, веса сида 8"
+  value: 1.4257
+  format: p2
+  unit: score
+  source: "experiments/logos/L08_operations/results/fpr8_calibration.json"
+  status: confirmed
+  scope: "250 чистых фото на калибровку"
+  limitations: ["порог зависит от обучения"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-346
+  kind: measurement
+  statement: "FPR на калибровочной половине чистых фото, веса сида 8"
+  value: 0.02
+  format: pct1
+  unit: percent
+  source: "experiments/logos/L08_operations/results/fpr8_calibration.json"
+  status: confirmed
+  scope: "250 фото"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-347
+  kind: measurement
+  statement: "FPR на контрольной половине чистых фото, веса сида 8"
+  value: 0.024
+  format: pct1
+  unit: percent
+  source: "experiments/logos/L08_operations/results/fpr8_calibration.json"
+  status: confirmed
+  scope: "250 фото"
+  limitations: ["выход за цель 2 % из-за объёма выборки"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-348
+  kind: measurement
+  statement: "Полнота на QMUL при пороге, выбранном на чистых фото, веса сида 8"
+  value: 0.4421
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L08_operations/results/fpr8_calibration.json"
+  status: confirmed
+  scope: "600 кадров QMUL"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-349
+  kind: measurement
+  statement: "mAP@0,5 на QMUL при пороге, выбранном на чистых фото, веса сида 8"
+  value: 0.3731
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L08_operations/results/fpr8_calibration.json"
+  status: confirmed
+  scope: "600 кадров QMUL"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-350
+  kind: measurement
+  statement: "mAP@0,5 по брендам, known, k=0 эталонов (только текст)"
+  value_ref: "summary:L02.scenarios.known.0.mAP_brand"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L02_exemplar_count/summary_known.json"
+  status: confirmed
+  scope: "QMUL-P known, 600 кадров, detector_known + SigLIP known"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-351
+  kind: measurement
+  statement: "mAP@0,5 по брендам, known, k=1 эталон"
+  value_ref: "summary:L02.scenarios.known.1.mAP_brand"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L02_exemplar_count/summary_known.json"
+  status: confirmed
+  scope: "QMUL-P known, 600 кадров"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-352
+  kind: measurement
+  statement: "mAP@0,5 по брендам, known, k=3 эталона"
+  value_ref: "summary:L02.scenarios.known.3.mAP_brand"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L02_exemplar_count/summary_known.json"
+  status: confirmed
+  scope: "QMUL-P known, 600 кадров"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-353
+  kind: measurement
+  statement: "mAP@0,5 по брендам, known, k=5 эталонов"
+  value_ref: "summary:L02.scenarios.known.5.mAP_brand"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L02_exemplar_count/summary_known.json"
+  status: confirmed
+  scope: "QMUL-P known, 600 кадров"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-354
+  kind: measurement
+  statement: "Recall@1 на истинных рамках, known, k=0"
+  value_ref: "summary:L02.scenarios.known.0.R@1_true_boxes"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L02_exemplar_count/summary_known.json"
+  status: confirmed
+  scope: "QMUL-P known"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-355
+  kind: measurement
+  statement: "Recall@1 на истинных рамках, known, k=5"
+  value_ref: "summary:L02.scenarios.known.5.R@1_true_boxes"
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L02_exemplar_count/summary_known.json"
+  status: confirmed
+  scope: "QMUL-P known"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-360
+  kind: measurement
+  statement: "mAP@0,5 по брендам у Soft-NMS на сиде 9, режим прежнего проекта"
+  value: 0.2453
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L20_detector_ensemble_rule/summary_seed9.json"
+  status: confirmed
+  scope: "QMUL-P, 3 эталона, правило 0,06"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-361
+  kind: measurement
+  statement: "mAP@0,5 по брендам у WBF на сиде 9, режим прежнего проекта"
+  value: 0.2425
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L20_detector_ensemble_rule/summary_seed9.json"
+  status: confirmed
+  scope: "QMUL-P, 3 эталона, правило 0,06"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-362
+  kind: measurement
+  statement: "Разница mAP Soft-NMS минус WBF на сиде 9, режим прежнего проекта"
+  value: 0.0028
+  format: pp100
+  unit: percent
+  source: "experiments/logos/L20_detector_ensemble_rule/summary_seed9.json"
+  status: confirmed
+  scope: "QMUL-P, третье разбиение"
+  limitations: ["в пределах шума"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-370
+  kind: measurement
+  statement: "Разница mAP гейт минус база на сиде 9, known"
+  value: -0.022
+  format: pp100
+  unit: percent
+  source: "experiments/logos/L01_known_vs_new/results/seed9/bayes_gate_known.json"
+  status: confirmed
+  scope: "dev 200 → test 600, третье разбиение"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-371
+  kind: measurement
+  statement: "Нижняя граница 95% интервала разницы гейт минус база, сид 9, known"
+  value: -0.0376
+  format: pp100
+  unit: percent
+  source: "experiments/logos/L01_known_vs_new/results/seed9/bayes_gate_known.json"
+  status: confirmed
+  scope: "bootstrap по кадрам"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-372
+  kind: measurement
+  statement: "Верхняя граница 95% интервала разницы гейт минус база, сид 9, known"
+  value: -0.0065
+  format: pp100
+  unit: percent
+  source: "experiments/logos/L01_known_vs_new/results/seed9/bayes_gate_known.json"
+  status: confirmed
+  scope: "bootstrap по кадрам"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-373
+  kind: measurement
+  statement: "Разница mAP гейт минус база на сиде 9, new"
+  value: -0.0007
+  format: pp100
+  unit: percent
+  source: "experiments/logos/L01_known_vs_new/results/seed9/bayes_gate_new.json"
+  status: confirmed
+  scope: "dev 200 → test 600, третье разбиение"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-374
+  kind: measurement
+  statement: "Нижняя граница 95% интервала разницы гейт минус база, сид 9, new"
+  value: -0.0145
+  format: pp100
+  unit: percent
+  source: "experiments/logos/L01_known_vs_new/results/seed9/bayes_gate_new.json"
+  status: confirmed
+  scope: "bootstrap по кадрам"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-375
+  kind: measurement
+  statement: "Верхняя граница 95% интервала разницы гейт минус база, сид 9, new"
+  value: 0.0152
+  format: pp100
+  unit: percent
+  source: "experiments/logos/L01_known_vs_new/results/seed9/bayes_gate_new.json"
+  status: confirmed
+  scope: "bootstrap по кадрам"
+  report_sections: ["4.2"]
+
+- id: LOG-LEG-160
+  kind: measurement
+  statement: "mAP@0,5 сервисной базы на первом этапе (QMUL, 32 бренда)"
+  value: 0.4853
+  format: p4
+  unit: fraction
+  source: "logo_detection/experiments/2026-11-17_bayes_gate/results/report.json"
+  status: migrated
+  scope: "QMUL-OpenLogo, 320 тестовых кадров, 32 бренда, 3 эталона"
+  limitations: ["ранний контур: другие веса и 48 брендов", "не смешивается с текущими числами"]
+  report_sections: ["4.2"]
+
+- id: LOG-LEG-161
+  kind: measurement
+  statement: "mAP@0,5 байесовского гейта на первом этапе (цена ошибки 1:1)"
+  value: 0.5591
+  format: p4
+  unit: fraction
+  source: "logo_detection/experiments/2026-11-17_bayes_gate/results/report.json"
+  status: migrated
+  scope: "QMUL-OpenLogo, 320 кадров"
+  limitations: ["ранний контур; в нашем протоколе прирост не воспроизвёлся"]
+  report_sections: ["4.2"]
+
+- id: LOG-LEG-162
+  kind: measurement
+  statement: "Разница mAP гейт минус сервисная база на первом этапе"
+  value: 0.0722
+  format: pp100
+  unit: percent
+  source: "logo_detection/experiments/2026-11-17_bayes_gate/results/report.json"
+  status: migrated
+  scope: "bootstrap 1000, 320 кадров"
+  limitations: ["ранний контур"]
+  report_sections: ["4.2"]
+
+- id: LOG-LEG-163
+  kind: measurement
+  statement: "Нижняя граница 95% интервала разницы гейт минус база на первом этапе"
+  value: 0.0249
+  format: pp100
+  unit: percent
+  source: "logo_detection/experiments/2026-11-17_bayes_gate/results/report.json"
+  status: migrated
+  scope: "bootstrap по кадрам"
+  report_sections: ["4.2"]
+
+- id: LOG-LEG-164
+  kind: measurement
+  statement: "Верхняя граница 95% интервала разницы гейт минус база на первом этапе"
+  value: 0.1191
+  format: pp100
+  unit: percent
+  source: "logo_detection/experiments/2026-11-17_bayes_gate/results/report.json"
+  status: migrated
+  scope: "bootstrap по кадрам"
+  report_sections: ["4.2"]
+
+- id: LOG-LEG-165
+  kind: measurement
+  statement: "Size-adaptive fusion: mAP до сдвига весов, первый этап"
+  value: 0.5904
+  format: p4
+  unit: fraction
+  source: "logo_detection/experiments/2026-11-02_size_adaptive_fusion/README.md"
+  status: migrated
+  scope: "LogoDet-3K, новые бренды, 48 брендов"
+  limitations: ["ранний контур; в нашем протоколе не реализовано"]
+  report_sections: ["4.2"]
+
+- id: LOG-LEG-166
+  kind: measurement
+  statement: "Size-adaptive fusion: mAP после сдвига весов, первый этап"
+  value: 0.5842
+  format: p4
+  unit: fraction
+  source: "logo_detection/experiments/2026-11-02_size_adaptive_fusion/README.md"
+  status: migrated
+  scope: "LogoDet-3K, новые бренды"
+  limitations: ["изменение в пределах шума; коэффициенты 0,7/1,3 не рекомендованы"]
+  report_sections: ["4.2"]
+
+- id: LOG-LEG-167
+  kind: measurement
+  statement: "Фото на бренд 10, mAP@0,5, первый этап (сид 7)"
+  value: 0.54
+  format: p4
+  unit: fraction
+  source: "logo_detection/experiments/2026-10-13_photos_per_brand/results/summary_photos_p10_s7.json"
+  status: migrated
+  scope: "QMUL-OpenLogo, 600 кадров, 48 брендов"
+  limitations: ["ранний контур: другие веса и 48 брендов"]
+  report_sections: ["4.2"]
+
+- id: LOG-LEG-168
+  kind: measurement
+  statement: "Фото на бренд 25, mAP@0,5, первый этап (сид 7)"
+  value: 0.5697
+  format: p4
+  unit: fraction
+  source: "logo_detection/experiments/2026-10-13_photos_per_brand/results/summary_photos_p25_s7.json"
+  status: migrated
+  scope: "QMUL-OpenLogo, 600 кадров"
+  limitations: ["дальнейший рост до 45 фото не даёт прироста"]
+  report_sections: ["4.2"]
+
+- id: LOG-DAT-001
+  kind: measurement
+  statement: "Ориентир по объёму данных для дообучения кодировщика"
+  value: "около 100 брендов и 25 фото на бренд"
+  format: raw
+  unit: text
+  source: "logo_detection/experiments/2026-10-12_encoder_brand_curve_v2/README.md; logo_detection/experiments/2026-10-13_photos_per_brand/README.md"
+  status: migrated
+  scope: "QMUL-OpenLogo, 600 кадров оценки, 48 незнакомых брендов, 3 эталона"
+  limitations: ["перенесённые кривые более ранних экспериментов этапа 1", "отдельный L07 не оформлялся"]
+  report_sections: ["4.2"]
+
+- id: LOG-LEG-170
+  kind: measurement
+  statement: "QMUL-OpenLogo, закрытая постановка, 352 класса: опубликованный mAP@0,5"
+  value: 0.483
+  format: pct1
+  unit: percent
+  source: "Su H. et al. Open Logo Detection Challenge. BMVC, 2018 [12]"
+  status: migrated
+  scope: "23 222 кадра, официальное разбиение"
+  limitations: ["чужая постановка, не наш протокол"]
+  report_sections: ["4.2"]
+
+- id: LOG-LEG-171
+  kind: measurement
+  statement: "QMUL-OpenLogo, открытая постановка, zero-shot: опубликованный mAP@0,5"
+  value: 0.131
+  format: pct1
+  unit: percent
+  source: "Su H. et al. Open Logo Detection Challenge. BMVC, 2018 [12]; YOLOv2+CAL"
+  status: migrated
+  scope: "32 класса с обучением, 320 без обучения"
+  limitations: ["zero-shot, не 1-shot"]
+  report_sections: ["4.2"]
+
+- id: LOG-LEG-172
+  kind: measurement
+  statement: "QMUL-OpenLogo, закрытая постановка: mAP@0,5 у Scaled-YOLOv4"
+  value: 0.619
+  format: pct1
+  unit: percent
+  source: "Wang C.-Y. et al. Scaled-YOLOv4. CVPR, 2021 [56]"
+  status: migrated
+  scope: "352 класса, официальный тест"
+  report_sections: ["4.2"]
+
+- id: LOG-LEG-173
+  kind: measurement
+  statement: "QMUL-OpenLogo-100, 5 эталонов: mAP@0,5 у FSCE"
+  value: 0.424
+  format: pct1
+  unit: percent
+  source: "Sun B. et al. FSCE. CVPR, 2021 [26]"
+  status: migrated
+  scope: "малопримерная постановка, 5 эталонов"
+  limitations: ["разбиение нужно воспроизвести"]
+  report_sections: ["4.2"]
+
+- id: LOG-LEG-174
+  kind: measurement
+  statement: "QMUL-OpenLogo-100, 5 эталонов: mAP@0,5 у DCH-FSLogo"
+  value: 0.393
+  format: pct1
+  unit: percent
+  source: "DCH-FSLogo, по данным обзора [18]"
+  status: migrated
+  scope: "малопримерная постановка, 5 эталонов"
+  report_sections: ["4.2"]
+
+- id: LOG-LEG-175
+  kind: measurement
+  statement: "QMUL-OpenLogo-100, 10 эталонов: mAP@0,5 у FSCE"
+  value: 0.509
+  format: pct1
+  unit: percent
+  source: "Sun B. et al. FSCE. CVPR, 2021 [26]"
+  status: migrated
+  scope: "малопримерная постановка, 10 эталонов"
+  report_sections: ["4.2"]
+
+- id: LOG-LEG-177
+  kind: measurement
+  statement: "LogoDet-3K-3000, закрытая постановка: mAP@0,5 у YOLOv4"
+  value: 0.6998
+  format: pct1
+  unit: percent
+  source: "Bochkovskiy A. et al. YOLOv4. arXiv:2004.10934 [57]"
+  status: migrated
+  scope: "3000 классов, официальный тест"
+  limitations: ["требует closed-set обучения, не наш контур"]
+  report_sections: ["4.2"]
+
+- id: LOG-LEG-178
+  kind: measurement
+  statement: "LogoDet-3K-3000, закрытая постановка: mAP@0,5 у Trinity-Yolo"
+  value: 0.7268
+  format: pct1
+  unit: percent
+  source: "Trinity-Yolo, по данным обзора [29]"
+  status: migrated
+  scope: "3000 классов, официальный тест"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-380
+  kind: measurement
+  statement: "AP@0,5 на мелких логотипах, known, сид 8"
+  value: 0.4537
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L01_known_vs_new/results/seed8/known_recall600/summary_known_recall600.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, площадь < 32²"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-381
+  kind: measurement
+  statement: "AP@0,5 на средних логотипах, known, сид 8"
+  value: 0.617
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L01_known_vs_new/results/seed8/known_recall600/summary_known_recall600.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, площадь 32²–96²"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-382
+  kind: measurement
+  statement: "AP@0,5 на крупных логотипах, known, сид 8"
+  value: 0.7465
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L01_known_vs_new/results/seed8/known_recall600/summary_known_recall600.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, площадь > 96²"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-383
+  kind: measurement
+  statement: "AP@0,5 на мелких логотипах, new, сид 8"
+  value: 0.3233
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L01_known_vs_new/results/seed8/new_recall600/summary_new_recall600.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, площадь < 32²"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-384
+  kind: measurement
+  statement: "AP@0,5 на средних логотипах, new, сид 8"
+  value: 0.489
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L01_known_vs_new/results/seed8/new_recall600/summary_new_recall600.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, площадь 32²–96²"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-385
+  kind: measurement
+  statement: "AP@0,5 на крупных логотипах, new, сид 8"
+  value: 0.5701
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L01_known_vs_new/results/seed8/new_recall600/summary_new_recall600.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, площадь > 96²"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-386
+  kind: measurement
+  statement: "Разрыв known − new на мелких логотипах, сид 8"
+  value: 0.1304
+  format: pp100
+  unit: percent
+  source: "experiments/logos/L01_known_vs_new/results/seed8/known_recall600/summary_known_recall600.json, new_recall600"
+  status: confirmed
+  scope: "QMUL-P, площадь < 32²"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-387
+  kind: measurement
+  statement: "Разрыв known − new на средних логотипах, сид 8"
+  value: 0.128
+  format: pp100
+  unit: percent
+  source: "experiments/logos/L01_known_vs_new/results/seed8/known_recall600/summary_known_recall600.json, new_recall600"
+  status: confirmed
+  scope: "QMUL-P, площадь 32²–96²"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-388
+  kind: measurement
+  statement: "Разрыв known − new на крупных логотипах, сид 8"
+  value: 0.1764
+  format: pp100
+  unit: percent
+  source: "experiments/logos/L01_known_vs_new/results/seed8/known_recall600/summary_known_recall600.json, new_recall600"
+  status: confirmed
+  scope: "QMUL-P, площадь > 96²"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-390
+  kind: measurement
+  statement: "AP@0,5 на мелких логотипах у Soft-NMS(D0+D2), сид 8"
+  value: 0.3254
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L19_detector_ensemble/results/seed8/summary_ens_soft_nms.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, площадь < 32²"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-391
+  kind: measurement
+  statement: "AP@0,5 на средних логотипах у Soft-NMS(D0+D2), сид 8"
+  value: 0.4559
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L19_detector_ensemble/results/seed8/summary_ens_soft_nms.json"
+  status: confirmed
+  scope: "QMUL-P, площадь 32²–96²"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-392
+  kind: measurement
+  statement: "AP@0,5 на крупных логотипах у Soft-NMS(D0+D2), сид 8"
+  value: 0.5691
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L19_detector_ensemble/results/seed8/summary_ens_soft_nms.json"
+  status: confirmed
+  scope: "QMUL-P, площадь > 96²"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-393
+  kind: measurement
+  statement: "AP@0,5 на мелких логотипах у WBF(D0+D2), сид 8"
+  value: 0.3215
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L19_detector_ensemble/results/seed8/summary_ens_wbf.json"
+  status: confirmed
+  scope: "QMUL-P, площадь < 32²"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-394
+  kind: measurement
+  statement: "AP@0,5 на крупных логотипах у WBF(D0+D2), сид 8"
+  value: 0.5403
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L19_detector_ensemble/results/seed8/summary_ens_wbf.json"
+  status: confirmed
+  scope: "QMUL-P, площадь > 96²"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-395
+  kind: measurement
+  statement: "AP@0,5 на мелких логотипах у detector_new, сид 8"
+  value: 0.236
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L19_detector_ensemble/results/seed8/summary_ens_frcnn_new.json"
+  status: confirmed
+  scope: "QMUL-P, площадь < 32²"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-396
+  kind: measurement
+  statement: "AP@0,5 на средних логотипах у detector_new, сид 8"
+  value: 0.4401
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L19_detector_ensemble/results/seed8/summary_ens_frcnn_new.json"
+  status: confirmed
+  scope: "QMUL-P, площадь 32²–96²"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-397
+  kind: measurement
+  statement: "AP@0,5 на крупных логотипах у detector_new, сид 8"
+  value: 0.5448
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L19_detector_ensemble/results/seed8/summary_ens_frcnn_new.json"
+  status: confirmed
+  scope: "QMUL-P, площадь > 96²"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-398
+  kind: measurement
+  statement: "AP@0,5 на мелких логотипах у OWL-ViT, сид 8"
+  value: 0.2984
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L19_detector_ensemble/results/seed8/summary_ens_owlvit.json"
+  status: confirmed
+  scope: "QMUL-P, площадь < 32²"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-399
+  kind: measurement
+  statement: "AP@0,5 на крупных логотипах у OWL-ViT, сид 8"
+  value: 0.5814
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L19_detector_ensemble/results/seed8/summary_ens_owlvit.json"
+  status: confirmed
+  scope: "QMUL-P, площадь > 96²"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-400
+  kind: measurement
+  statement: "AP@0,5 на мелких логотипах у ProbEn(D0+D2), сид 8"
+  value: 0.3355
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L19_detector_ensemble/results/seed8/summary_ens_proben.json"
+  status: confirmed
+  scope: "QMUL-P, площадь < 32²"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-401
+  kind: measurement
+  statement: "AP@0,5 на средних логотипах у WBF(D0+D2), сид 8"
+  value: 0.4512
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L19_detector_ensemble/results/seed8/summary_ens_wbf.json"
+  status: confirmed
+  scope: "QMUL-P, площадь 32²–96²"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-402
+  kind: measurement
+  statement: "AP@0,5 на средних логотипах у ProbEn(D0+D2), сид 8"
+  value: 0.4496
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L19_detector_ensemble/results/seed8/summary_ens_proben.json"
+  status: confirmed
+  scope: "QMUL-P, площадь 32²–96²"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-403
+  kind: measurement
+  statement: "AP@0,5 на крупных логотипах у ProbEn(D0+D2), сид 8"
+  value: 0.5279
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L19_detector_ensemble/results/seed8/summary_ens_proben.json"
+  status: confirmed
+  scope: "QMUL-P, площадь > 96²"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-404
+  kind: measurement
+  statement: "AP@0,5 на средних логотипах у OWL-ViT, сид 8"
+  value: 0.427
+  format: p4
+  unit: fraction
+  source: "experiments/logos/L19_detector_ensemble/results/seed8/summary_ens_owlvit.json"
+  status: confirmed
+  scope: "QMUL-P, площадь 32²–96²"
+  report_sections: ["4.2"]
+
+- id: LOG-TGT-003
+  kind: target
+  statement: "Целевое время ввода нового логотипа на класс"
+  value: 5
+  unit: minutes
+  format: p1
+  source: "Заявка Zaf-547564, проект ТЗ"
+  status: confirmed
+  scope: "пакетная обработка 15+ логотипов: 1–5 эталонов, синтетика, регистрация"
+  report_sections: ["1.9", "ПМИ 6.1"]
+
+- id: LOG-TGT-004
+  kind: target
+  statement: "Целевой NDCG@10 гибридного поиска"
+  value: 0.8
+  format: p2
+  source: "Заявка Zaf-547564, проект ТЗ"
+  status: confirmed
+  report_sections: ["1.9"]
+
+- id: LOG-TGT-005
+  kind: target
+  statement: "Целевой Recall@10 гибридного поиска"
+  value: 0.85
+  format: p2
+  source: "Заявка Zaf-547564, проект ТЗ"
+  status: confirmed
+  report_sections: ["1.9"]
+
+- id: LOG-TGT-006
+  kind: target
+  statement: "Целевая медиана времени мультимодального поиска"
+  value: 2.0
+  unit: seconds
+  format: sec
+  source: "Заявка Zaf-547564, проект ТЗ"
+  status: confirmed
+  scope: "индекс не менее 10 млн объектов"
+  report_sections: ["1.9"]
+
+- id: LOG-TGT-007
+  kind: target
+  statement: "Целевой P95 времени мультимодального поиска"
+  value: 3.0
+  unit: seconds
+  format: sec
+  source: "Заявка Zaf-547564, проект ТЗ"
+  status: confirmed
+  scope: "индекс не менее 10 млн объектов"
+  report_sections: ["1.9"]
+
+- id: LOG-TGT-008
+  kind: target
+  statement: "Целевая скорость видеоиндексации относительно реального времени"
+  value: 2
+  unit: x
+  format: raw
+  source: "Заявка Zaf-547564, проект ТЗ"
+  status: confirmed
+  scope: "1080p, 30 fps"
+  report_sections: ["1.9"]
+
+- id: LOG-TGT-009
+  kind: target
+  statement: "Целевой F1 детекции сцен в видео"
+  value: 0.85
+  format: p2
+  source: "Заявка Zaf-547564, проект ТЗ"
+  status: confirmed
+  report_sections: ["1.9"]
+
+- id: LOG-TGT-010
+  kind: target
+  statement: "Целевая ёмкость векторного индекса на 10 млн эмбеддингов"
+  value: 20
+  unit: GB
+  format: raw
+  source: "Заявка Zaf-547564, проект ТЗ"
+  status: confirmed
+  scope: "512D, компрессия IVF-PQ/FP16"
+  report_sections: ["1.9"]
+
+- id: LOG-MET-410
+  kind: measurement
+  statement: "Время регистрации одного класса в галерее"
+  value: 0.0466
+  unit: seconds
+  format: sec
+  source: "experiments/logos/L01_known_vs_new/results/seed8/known_recall600/summary_known_recall600.json"
+  status: confirmed
+  scope: "53 класса, 5 эталонов, без синтетики"
+  limitations: ["без генерации синтетики и пакетной загрузки интерфейса"]
+  report_sections: ["1.9"]
+
+- id: LOG-MET-411
+  kind: measurement
+  statement: "Секунд на кадр у Faster R-CNN, обученного со всеми брендами QMUL (потолок)"
+  value_ref: "summary:L05.by_model.det_frcnn_known.metrics.sec_per_image"
+  format: p2
+  unit: seconds
+  source: "experiments/logos/L05_detector_vs_encoder/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, A10, инференс детектора и кодировщика"
+  report_sections: ["4.2.3"]
+
+- id: LOG-MET-412
+  kind: measurement
+  statement: "Секунд на кадр у нашего Faster R-CNN без брендов зачёта"
+  value_ref: "summary:L05.by_model.det_frcnn_new.metrics.sec_per_image"
+  format: p2
+  unit: seconds
+  source: "experiments/logos/L05_detector_vs_encoder/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, A10, инференс детектора и кодировщика"
+  report_sections: ["4.2.3"]
+
+- id: LOG-MET-413
+  kind: measurement
+  statement: "Секунд на кадр у OWLv2"
+  value_ref: "summary:L05.by_model.det_owlv2.metrics.sec_per_image"
+  format: p2
+  unit: seconds
+  source: "experiments/logos/L05_detector_vs_encoder/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, A10, инференс детектора и кодировщика"
+  report_sections: ["4.2.3"]
+
+- id: LOG-MET-414
+  kind: measurement
+  statement: "Секунд на кадр у OWL-ViT"
+  value_ref: "summary:L05.by_model.det_owlvit.metrics.sec_per_image"
+  format: p2
+  unit: seconds
+  source: "experiments/logos/L05_detector_vs_encoder/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, A10, инференс детектора и кодировщика"
+  report_sections: ["4.2.3"]
+
+- id: LOG-MET-415
+  kind: measurement
+  statement: "Секунд на кадр у Grounding DINO tiny"
+  value_ref: "summary:L14.by_model.det_grounding_dino.metrics.sec_per_image"
+  format: p2
+  unit: seconds
+  source: "experiments/logos/L14_external_detectors/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, инференс детектора и кодировщика"
+  report_sections: ["4.2.3"]
+
+- id: LOG-MET-416
+  kind: measurement
+  statement: "Секунд на кадр у YOLO-World v2"
+  value_ref: "summary:L14.by_model.det_yolo_world.metrics.sec_per_image"
+  format: p2
+  unit: seconds
+  source: "experiments/logos/L14_external_detectors/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, инференс детектора и кодировщика"
+  report_sections: ["4.2.3"]
+
+- id: LOG-MET-417
+  kind: measurement
+  statement: "Секунд на кадр у Faster R-CNN только с весами COCO"
+  value_ref: "summary:L05.by_model.det_frcnn_coco.metrics.sec_per_image"
+  format: p2
+  unit: seconds
+  source: "experiments/logos/L05_detector_vs_encoder/summary.json"
+  status: confirmed
+  scope: "QMUL-P, 600 кадров, A10, инференс детектора и кодировщика"
+  report_sections: ["4.2.3"]
+
+- id: LOG-LEG-179
+  kind: measurement
+  statement: "OSLD, галерея 500 классов: AP"
+  value: 0.863
+  format: pct1
+  unit: percent
+  source: "Bastan M. et al. Large Scale Open-Set Deep Logo Detection [13]"
+  status: migrated
+  scope: "OSLD, 500 классов"
+  limitations: ["чужая постановка", "AP, а не mAP@0,5 на брендах"]
+  report_sections: ["4.2"]
+
+- id: LOG-LEG-180
+  kind: measurement
+  statement: "OSLD, галерея 12 141 класса: AP"
+  value: 0.771
+  format: pct1
+  unit: percent
+  source: "Bastan M. et al. Large Scale Open-Set Deep Logo Detection [13]"
+  status: migrated
+  scope: "OSLD, 12 141 класс"
+  limitations: ["чужая постановка", "AP, а не mAP@0,5 на брендах"]
+  report_sections: ["4.2"]
+
+- id: LOG-LEG-181
+  kind: measurement
+  statement: "SCL, TopLogo-10: обучение только на синтетике, mAP"
+  value: 0.073
+  format: pct1
+  unit: percent
+  source: "Su H., Zhu X., Gong S. Data Expansion by Synthesising Context [31]"
+  status: migrated
+  scope: "TopLogo-10, синтетика 10 классов"
+  limitations: ["чужая постановка", "детектор обучен на синтетике, а не галерея"]
+  report_sections: ["4.2"]
+
+- id: LOG-LEG-182
+  kind: measurement
+  statement: "SCL, TopLogo-10: обучение только на 10 реальных изображениях, mAP"
+  value: 0.285
+  format: pct1
+  unit: percent
+  source: "Su H., Zhu X., Gong S. Data Expansion by Synthesising Context [31]"
+  status: migrated
+  scope: "TopLogo-10, 10 реальных изображений на класс"
+  limitations: ["чужая постановка"]
+  report_sections: ["4.2"]
+
+- id: LOG-LEG-183
+  kind: measurement
+  statement: "SCL, TopLogo-10: синтетика 463 классов и дообучение на реальных, mAP"
+  value: 0.418
+  format: pct1
+  unit: percent
+  source: "Su H., Zhu X., Gong S. Data Expansion by Synthesising Context [31]"
+  status: migrated
+  scope: "TopLogo-10, 10 реальных изображений на класс"
+  limitations: ["чужая постановка"]
+  report_sections: ["4.2"]
+
+- id: LOG-LEG-186
+  kind: measurement
+  statement: "Отношение площади повёрнутой рамки к выровненной по осям при наклоне 55–60°"
+  value: 0.4
+  format: p2
+  unit: ratio
+  source: "Sarkhoosh M. H. et al. ExposureEngine [44]"
+  status: migrated
+  scope: "повёрнутые логотипы в спортивных трансляциях"
+  report_sections: ["3.4"]
+
+- id: LOG-LEG-187
+  kind: measurement
+  statement: "mAP@0,5 у OBB и HBB в ExposureEngine"
+  value: "0,859 против 0,865"
+  format: raw
+  unit: text
+  source: "Sarkhoosh M. H. et al. ExposureEngine [44]"
+  status: migrated
+  scope: "670 классов, футбольные трансляции"
+  report_sections: ["3.4"]
+
+- id: LOG-LEG-188
+  kind: measurement
+  statement: "OSLD, 12 141 класс: BBox-AP по истинным и предсказанным рамкам"
+  value: "85,4 против 70,4"
+  format: raw
+  unit: text
+  source: "Bastan M. et al. Large Scale Open-Set Deep Logo Detection [13]"
+  status: migrated
+  scope: "OSLD, 12 141 класс"
+  report_sections: ["4.2"]
+
+- id: LOG-LEG-210
+  kind: measurement
+  statement: "Ранняя серия: QMUL, знакомые бренды, WBF-ансамбль и правило оценки, 3 эталона, mAP@0,5"
+  value: 0.7927
+  format: pct1
+  unit: percent
+  source: "logo_detection/experiments/2026-10-27_external_datasets/results/summary_qmul_ens_k3.json, metrics_rule"
+  status: migrated
+  scope: "600 кадров, 48 брендов, 3 эталона, WBF + правило"
+  limitations: ["не та конфигурация, что указана в таблице v7", "число получено на 3 эталонах, а не на 5"]
+  report_sections: ["4.2"]
+
+- id: LOG-LEG-211
+  kind: measurement
+  statement: "Ранняя серия: тот же прогон QMUL без правила оценки, mAP@0,5"
+  value: 0.7032
+  format: pct1
+  unit: percent
+  source: "logo_detection/experiments/2026-10-27_external_datasets/results/summary_qmul_ens_k3.json, metrics"
+  status: migrated
+  scope: "600 кадров, 48 брендов, 3 эталона, WBF без правила"
+  limitations: ["показывает вклад правила оценки, а не модели"]
+  report_sections: ["4.2"]
+
+- id: LOG-LEG-212
+  kind: measurement
+  statement: "Ранняя серия: logoness_fix, WBF, 5 эталонов, mAP@0,5"
+  value: 0.7007
+  format: pct1
+  unit: percent
+  source: "logo_detection/experiments/2026-10-12_logoness_fix/results/summary_known_wbf_enc_k5_nolog.json"
+  status: migrated
+  scope: "600 кадров, 48 брендов, 5 эталонов, WBF"
+  limitations: ["сопоставимая по конфигурации точка, в отличие от 79,3 %"]
+  report_sections: ["4.2"]
+
+- id: LOG-LEG-213
+  kind: measurement
+  statement: "Ранняя серия: FlickrLogos-47, WBF и правило оценки, 3 эталона, mAP@0,5"
+  value: 0.5904
+  format: pct1
+  unit: percent
+  source: "logo_detection/experiments/2026-10-27_external_datasets/results/summary_flickr47_ens_k3.json"
+  status: migrated
+  scope: "1 402 кадра, 47 брендов, 3 эталона, WBF + правило"
+  limitations: ["знакомые бренды на новых кадрах"]
+  report_sections: ["4.2"]
+
+- id: LOG-LEG-214
+  kind: measurement
+  statement: "Ранняя серия: LogoDet-3K, 45 новых брендов, WBF и правило оценки, 3 эталона, mAP@0,5"
+  value: 0.6147
+  format: pct1
+  unit: percent
+  source: "logo_detection/experiments/2026-10-27_external_datasets/results/summary_logodet_ens_k3.json"
+  status: migrated
+  scope: "1 000 кадров, 45 новых брендов, 3 эталона, WBF + правило"
+  limitations: ["WBF включает OWL-ViT, поэтому переносится лучше одиночного детектора"]
+  report_sections: ["4.2"]
+
+- id: LOG-LEG-215
+  kind: measurement
+  statement: "Ранняя серия: FPR доля кадров с ложной находкой 1,8 % при полноте 69,8 %"
+  value: "1,8 % при полноте 69,8 %"
+  format: raw
+  unit: text
+  source: "logo_detection/experiments/2026-10-11_fpr_negatives"
+  status: migrated
+  scope: "495 негативных фото, отдельная рабочая точка"
+  limitations: ["не та рабочая точка, что в таблице 4 v7 (37,98 %)"]
+  report_sections: ["4.2"]
+
+- id: LOG-LEG-216
+  kind: measurement
+  statement: "Ранняя серия: FPR 1 − precision 56,0 % при полноте 69,8 %"
+  value: "56,0 % при полноте 69,8 %"
+  format: raw
+  unit: text
+  source: "logo_detection/experiments/2026-10-11_fpr_negatives"
+  status: migrated
+  scope: "положительная контрольная выборка, отдельная рабочая точка"
+  limitations: ["не та рабочая точка, что в текущем отчёте"]
+  report_sections: ["4.2"]
+
+- id: LOG-LEG-217
+  kind: measurement
+  statement: "Ранняя серия: FPR доля кадров с ложной находкой 37,98 % в контрольном прогоне QMUL"
+  value: "37,98 %"
+  format: raw
+  unit: percent
+  source: "logo_detection/experiments/2026-10-27_external_datasets/results/summary_qmul_ens_k3.json, fpr"
+  status: migrated
+  scope: "та же конфигурация WBF, что дала 79,27 %"
+  limitations: ["другой порог и другой набор негативов, чем 1,8 %"]
+  report_sections: ["4.2"]
+
+- id: LOG-LEG-218
+  kind: measurement
+  statement: "Ранняя серия: logoness_fix, WBF, 5 эталонов, mAP@0,5 (VOC) на уровне вариантов"
+  value: 0.7139
+  format: pct1
+  unit: percent
+  source: "logo_detection/experiments/2026-10-12_logoness_fix/results/summary_known_wbf_enc_k5_nolog.json, mAP@0.5 (VOC)"
+  status: migrated
+  scope: "600 кадров, 48 брендов, 5 эталонов, WBF без правила"
+  limitations: ["уровень вариантов, не брендов"]
+  report_sections: ["4.2"]
+
+- id: LOG-LEG-219
+  kind: measurement
+  statement: "Ранняя серия: logoness_fix, детектор и кодировщик, 5 эталонов, правило оценки, mAP@0,5 (VOC) на уровне вариантов"
+  value: 0.7927
+  format: pct1
+  unit: percent
+  source: "logo_detection/experiments/2026-10-12_logoness_fix/results/fixed_rule.json, known_det_enc_k5_nolog"
+  status: migrated
+  scope: "QMUL-OpenLogo, 600 кадров, 48 брендов, 5 эталонов, знакомые бренды"
+  limitations: ["публичные данные", "знакомые бренды", "уровень вариантов", "правило оценки"]
+  report_sections: ["4.2"]
+
+- id: LOG-LEG-220
+  kind: measurement
+  statement: "Ранняя серия: тот же прогон без правила оценки, mAP@0,5 (VOC) на уровне вариантов"
+  value: 0.7355
+  format: pct1
+  unit: percent
+  source: "logo_detection/experiments/2026-10-12_logoness_fix/results/summary_known_det_enc_k5_nolog.json, mAP@0.5 (VOC)"
+  status: migrated
+  scope: "QMUL-OpenLogo, 600 кадров, 48 брендов, 5 эталонов, знакомые бренды"
+  limitations: ["без правила оценки", "уровень вариантов"]
+  report_sections: ["4.2"]
+
+- id: LOG-MET-500
+  kind: measurement
+  statement: "Нижняя граница 95% CI FPR фото на контрольной половине, веса разбиения 8"
+  value: 0.0089
+  format: pct1
+  unit: percent
+  source: "experiments/logos/L08_operations/summary.json"
+  status: confirmed
+  scope: "250 чистых фото, контроль, точечная оценка 6/250"
+  report_sections: ["4.2"]
+
+- id: LOG-MET-501
+  kind: measurement
+  statement: "Верхняя граница 95% CI FPR фото на контрольной половине, веса разбиения 8"
+  value: 0.0515
+  format: pct1
+  unit: percent
+  source: "experiments/logos/L08_operations/summary.json"
+  status: confirmed
+  scope: "250 чистых фото, контроль, точечная оценка 6/250"
+  report_sections: ["4.2"]

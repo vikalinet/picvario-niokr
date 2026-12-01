@@ -1,0 +1,155 @@
+{
+  "experiment": "F11_illumination_aug",
+  "domain": "faces",
+  "created_at": "2026-11-23T16:02:09+00:00",
+  "primary_metric": "TAR@FAR=1e-3",
+  "by_model": {
+    "M0": {
+      "label": "MobileFaceNet (buffalo_s)",
+      "by_level": {
+        "none": {
+          "run_id": "buffalo_s_none",
+          "TAR": 0.8438,
+          "gap": 18.01,
+          "TAR_ci": [
+            0.8327,
+            0.8549
+          ],
+          "gap_ci": [
+            13.6005,
+            22.5851
+          ],
+          "images": 20000,
+          "people": 800,
+          "delta_tar_pp": 0.0,
+          "delta_gap_pp": 0.0
+        },
+        "gamma_light": {
+          "run_id": "buffalo_s_gamma_light",
+          "TAR": 0.8427,
+          "gap": 18.1,
+          "TAR_ci": [
+            0.8315,
+            0.8537
+          ],
+          "gap_ci": [
+            13.6716,
+            22.6557
+          ],
+          "images": 20000,
+          "people": 800,
+          "delta_tar_pp": -0.11,
+          "delta_gap_pp": 0.09
+        },
+        "gamma_strong": {
+          "run_id": "buffalo_s_gamma_strong",
+          "TAR": 0.8303,
+          "gap": 18.17,
+          "TAR_ci": [
+            0.819,
+            0.8414
+          ],
+          "gap_ci": [
+            13.8019,
+            22.6867
+          ],
+          "images": 20000,
+          "people": 800,
+          "delta_tar_pp": -1.35,
+          "delta_gap_pp": 0.16
+        },
+        "blur": {
+          "run_id": "buffalo_s_blur",
+          "TAR": 0.8333,
+          "gap": 17.78,
+          "TAR_ci": [
+            0.8221,
+            0.8444
+          ],
+          "gap_ci": [
+            13.3431,
+            22.3716
+          ],
+          "images": 20000,
+          "people": 800,
+          "delta_tar_pp": -1.05,
+          "delta_gap_pp": -0.23
+        }
+      }
+    },
+    "M1": {
+      "label": "ResNet50 (buffalo_l)",
+      "by_level": {
+        "none": {
+          "run_id": "buffalo_l_none",
+          "TAR": 0.8975,
+          "gap": 12.51,
+          "TAR_ci": [
+            0.8869,
+            0.9078
+          ],
+          "gap_ci": [
+            8.9942,
+            17.2085
+          ],
+          "images": 20000,
+          "people": 800,
+          "delta_tar_pp": 0.0,
+          "delta_gap_pp": 0.0
+        },
+        "gamma_light": {
+          "run_id": "buffalo_l_gamma_light",
+          "TAR": 0.8971,
+          "gap": 12.63,
+          "TAR_ci": [
+            0.8864,
+            0.9074
+          ],
+          "gap_ci": [
+            9.0676,
+            17.3177
+          ],
+          "images": 20000,
+          "people": 800,
+          "delta_tar_pp": -0.04,
+          "delta_gap_pp": 0.12
+        },
+        "gamma_strong": {
+          "run_id": "buffalo_l_gamma_strong",
+          "TAR": 0.8936,
+          "gap": 12.82,
+          "TAR_ci": [
+            0.8829,
+            0.9039
+          ],
+          "gap_ci": [
+            9.2493,
+            17.5097
+          ],
+          "images": 20000,
+          "people": 800,
+          "delta_tar_pp": -0.39,
+          "delta_gap_pp": 0.31
+        },
+        "blur": {
+          "run_id": "buffalo_l_blur",
+          "TAR": 0.8952,
+          "gap": 12.62,
+          "TAR_ci": [
+            0.8846,
+            0.9055
+          ],
+          "gap_ci": [
+            9.0478,
+            17.3107
+          ],
+          "images": 20000,
+          "people": 800,
+          "delta_tar_pp": -0.23,
+          "delta_gap_pp": 0.11
+        }
+      }
+    }
+  },
+  "note": "Группировка по модели и уровню аугментации; дельта — к контролю none. Прогоны одного уровня — один сид, поэтому интервал по людям, а не между сидами."
+}

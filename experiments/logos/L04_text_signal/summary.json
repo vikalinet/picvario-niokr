@@ -1,0 +1,140 @@
+{
+  "experiment": "L04_text_signal",
+  "domain": "logos",
+  "scenario": "text_signal",
+  "created_at": "2026-11-20T11:13:06+00:00",
+  "seed": 7,
+  "exemplars": 5,
+  "top_k": 10,
+  "limit": 0,
+  "images": 600,
+  "classes": 56,
+  "scoring": "ранжирование по близости без порогов и правила оценки",
+  "manifest": {
+    "path": "data/raw/qmul_openlogo/subset_manifest.json",
+    "sha256": "70294055f318e971a711524f55ea2cd0c3ada15b67dc579ae307e66e8737bdac"
+  },
+  "by_model": {
+    "txt_desc": {
+      "label": "Эталоны + описание логотипа (T2)",
+      "role": "candidate",
+      "run_id": "20261120T110351Z_txt_desc",
+      "metrics": {
+        "mAP@0.5 (VOC)": 0.4217,
+        "precision": 0.2086,
+        "recall": 0.4992,
+        "FPR (1 - precision)": 0.7914,
+        "proposal_recall@0.5": 0.6395,
+        "classification_accuracy_on_hits": 0.8502,
+        "recognition_on_true_boxes": 0.779,
+        "sec_per_image": 0.08
+      },
+      "metrics_brands": {
+        "mAP@0.5 (VOC)": 0.4885,
+        "brands": 47,
+        "variants": 62
+      }
+    },
+    "txt_both": {
+      "label": "Эталоны + название и описание (T3)",
+      "role": "candidate",
+      "run_id": "20261120T110351Z_txt_both",
+      "metrics": {
+        "mAP@0.5 (VOC)": 0.4212,
+        "precision": 0.208,
+        "recall": 0.4966,
+        "FPR (1 - precision)": 0.792,
+        "proposal_recall@0.5": 0.6395,
+        "classification_accuracy_on_hits": 0.8463,
+        "recognition_on_true_boxes": 0.7773,
+        "sec_per_image": 0.08
+      },
+      "metrics_brands": {
+        "mAP@0.5 (VOC)": 0.4873,
+        "brands": 47,
+        "variants": 62
+      }
+    },
+    "txt_name": {
+      "label": "Эталоны + название бренда (T1)",
+      "role": "candidate",
+      "run_id": "20261120T105354Z_txt_name",
+      "metrics": {
+        "mAP@0.5 (VOC)": 0.4208,
+        "precision": 0.2086,
+        "recall": 0.4966,
+        "FPR (1 - precision)": 0.7914,
+        "proposal_recall@0.5": 0.6395,
+        "classification_accuracy_on_hits": 0.8463,
+        "recognition_on_true_boxes": 0.7748,
+        "sec_per_image": 0.08
+      },
+      "metrics_brands": {
+        "mAP@0.5 (VOC)": 0.4865,
+        "brands": 47,
+        "variants": 62
+      }
+    },
+    "txt_none": {
+      "label": "Только эталоны, без текста (T0)",
+      "role": "main",
+      "run_id": "20261120T105354Z_txt_none",
+      "metrics": {
+        "mAP@0.5 (VOC)": 0.4198,
+        "precision": 0.2101,
+        "recall": 0.4975,
+        "FPR (1 - precision)": 0.7899,
+        "proposal_recall@0.5": 0.6395,
+        "classification_accuracy_on_hits": 0.8436,
+        "recognition_on_true_boxes": 0.7714,
+        "sec_per_image": 0.1
+      },
+      "metrics_brands": {
+        "mAP@0.5 (VOC)": 0.4856,
+        "brands": 47,
+        "variants": 62
+      }
+    },
+    "txt_none_3ex": {
+      "label": "Только 3 эталона, без текста (контроль к 2026-10-17)",
+      "role": "reference",
+      "run_id": "20261120T111220Z_txt_none_3ex",
+      "metrics": {
+        "mAP@0.5 (VOC)": 0.4127,
+        "precision": 0.2201,
+        "recall": 0.4924,
+        "FPR (1 - precision)": 0.7799,
+        "proposal_recall@0.5": 0.6395,
+        "classification_accuracy_on_hits": 0.8318,
+        "recognition_on_true_boxes": 0.758,
+        "sec_per_image": 0.05
+      },
+      "metrics_brands": {
+        "mAP@0.5 (VOC)": 0.4761,
+        "brands": 47,
+        "variants": 62
+      }
+    },
+    "txt_zero_shot": {
+      "label": "Только текст, без эталонов (zero-shot)",
+      "role": "reference",
+      "run_id": "20261120T110351Z_txt_zero_shot",
+      "metrics": {
+        "mAP@0.5 (VOC)": 0.2772,
+        "precision": 0.1507,
+        "recall": 0.4412,
+        "FPR (1 - precision)": 0.8493,
+        "proposal_recall@0.5": 0.6395,
+        "classification_accuracy_on_hits": 0.8134,
+        "recognition_on_true_boxes": 0.7588,
+        "sec_per_image": 0.08
+      },
+      "metrics_brands": {
+        "mAP@0.5 (VOC)": 0.3668,
+        "brands": 47,
+        "variants": 62
+      }
+    }
+  },
+  "note": "Сравнение моделей при прочих равных: один манифест, одни эталоны, один сид. Пороги не применяются, потому что они подбираются под конкретный кодировщик."
+}

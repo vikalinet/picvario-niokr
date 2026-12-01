@@ -1,0 +1,1008 @@
+{
+  "frozen": false,
+  "note": "Правила — docs/PROTOCOL.md. Внешние числа доказательствами не считаются; нужен собственный прогон. Префикс ID задаёт домен: L — логотипы, F — лица.",
+  "domains": {
+    "logos": {
+      "prefix": "L",
+      "primary_metric": "mAP@0.5 (VOC)",
+      "constants": "config/constants.json",
+      "spec_dir": "experiments/logos",
+      "protocol_version": "v1"
+    },
+    "faces": {
+      "prefix": "F",
+      "primary_metric": "TAR@FAR=1e-3",
+      "constants": "config/faces/constants.json",
+      "spec_dir": "experiments/faces",
+      "protocol_version": "v1"
+    }
+  },
+  "statistics": {
+    "seeds_training": [
+      7,
+      8,
+      9
+    ],
+    "bootstrap_samples": 10000,
+    "ci": 0.95,
+    "noise_threshold_pp_training": 1.0,
+    "noise_threshold_pp_eval_only": 0.5
+  },
+  "experiments": [
+    {
+      "id": "L00",
+      "domain": "logos",
+      "slug": "smoke",
+      "question": "Пишутся ли артефакты, считаются ли метрики из предсказаний",
+      "status": "draft",
+      "spec": "experiments/logos/L00_smoke/experiment.json",
+      "datasets": [
+        "qmul_p"
+      ],
+      "models": [
+        "D0+E1+S0+T0"
+      ],
+      "exemplars": [
+        1
+      ],
+      "seeds": [
+        7
+      ],
+      "images_limit": 20,
+      "claim": "инфраструктурная проверка, научных выводов не даёт"
+    },
+    {
+      "id": "L01",
+      "domain": "logos",
+      "slug": "known_vs_new",
+      "question": "Достигается ли цель mAP@0.5 >= 0.78 на знакомых брендах и каков разрыв на новых",
+      "status": "done",
+      "spec": "experiments/logos/L01_known_vs_new/experiment.json",
+      "datasets": [
+        "qmul_p_known",
+        "qmul_p_new"
+      ],
+      "models": [
+        "D2+E2+S1",
+        "D2+E3+S1"
+      ],
+      "exemplars": [
+        5
+      ],
+      "seeds": [
+        7,
+        8,
+        9
+      ],
+      "metrics": [
+        "mAP@0.5 (VOC)",
+        "precision",
+        "recall",
+        "FPPI",
+        "FPR"
+      ],
+      "claim": "главный результат по ТЗ"
+    },
+    {
+      "id": "L02",
+      "domain": "logos",
+      "slug": "exemplar_count",
+      "question": "Каково качество zero-shot (только текст) и как оно растёт с числом реальных эталонов 1-5",
+      "status": "done",
+      "spec": "experiments/logos/L02_exemplar_count/experiment.json",
+      "datasets": [
+        "qmul_p_new"
+      ],
+      "models": [
+        "best_from_L01"
+      ],
+      "exemplars": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "seeds": [
+        7,
+        8,
+        9
+      ],
+      "metrics": [
+        "mAP@0.5 (VOC)",
+        "Recall@1 (GT)"
+      ],
+      "claim": "few-shot кривая: основной скачок 1→2"
+    },
+    {
+      "id": "L03",
+      "domain": "logos",
+      "slug": "encoder_transfer",
+      "question": "Переносится ли дообучение SigLIP с широкого корпуса других брендов на зачётные новые бренды",
+      "status": "done",
+      "spec": "experiments/logos/L03_encoder_transfer/experiment.json",
+      "datasets": [
+        "qmul_p_new"
+      ],
+      "models": [
+        "D2+E0+S0",
+        "D2+E1+S0",
+        "D2+E3+S0",
+        "D2+E2+S0"
+      ],
+      "exemplars": [
+        5
+      ],
+      "seeds": [
+        7,
+        8,
+        9
+      ],
+      "metrics": [
+        "mAP@0.5 (VOC)",
+        "Recall@1 (GT)",
+        "AP@0.5 small"
+      ],
+      "claim": "научная новизна: перенос есть, в отличие от обучения на искомых брендах"
+    },
+    {
+      "id": "L04",
+      "domain": "logos",
+      "slug": "text_signal",
+      "question": "Что даёт текст бренда: название, описание или оба, и на каких типах логотипов",
+      "status": "done",
+      "spec": "experiments/logos/L04_text_signal/experiment.json",
+      "datasets": [
+        "qmul_p_new"
+      ],
+      "models": [
+        "D2+E3+S0+T0",
+        "D2+E3+S0+T1",
+        "D2+E3+S0+T2",
+        "D2+E3+S0+T3"
+      ],
+      "exemplars": [
+        0,
+        5
+      ],
+      "seeds": [
+        7,
+        8,
+        9
+      ],
+      "metrics": [
+        "Recall@1 (GT)",
+        "mAP@0.5 (VOC)",
+        "precision",
+        "FPPI"
+      ],
+      "claim": "описание помогает знакам без слов; цена — ложные"
+    },
+    {
+      "id": "L05",
+      "domain": "logos",
+      "slug": "detector_vs_encoder",
+      "question": "Где теряется перенос: в первой ступени или во второй",
+      "status": "done",
+      "spec": "experiments/logos/L05_detector_vs_encoder/experiment.json",
+      "datasets": [
+        "qmul_p_new",
+        "flickr47",
+        "logodet3k"
+      ],
+      "models": [
+        "D0+E3+S0",
+        "D1+E3+S0",
+        "D2+E3+S0",
+        "D7+E3+S0"
+      ],
+      "exemplars": [
+        5
+      ],
+      "seeds": [
+        7,
+        8,
+        9
+      ],
+      "metrics": [
+        "mAP@0.5 (VOC)",
+        "proposal recall@0.5",
+        "Recall@1 (GT)"
+      ],
+      "claim": "детектор переносится хуже кодировщика"
+    },
+    {
+      "id": "L06",
+      "domain": "logos",
+      "slug": "external_datasets",
+      "question": "Сохраняются ли выводы на FlickrLogos-47 и LogoDet-3K",
+      "status": "done",
+      "spec": "experiments/logos/L06_external_datasets/experiment.json",
+      "datasets": [
+        "flickr47",
+        "logodet3k"
+      ],
+      "models": [
+        "D0+E1+S0/S1",
+        "D3+E3+S1"
+      ],
+      "exemplars": [
+        1,
+        3,
+        5
+      ],
+      "seeds": [
+        7
+      ],
+      "metrics": [
+        "mAP@0.5 (VOC)",
+        "FPR",
+        "sec_per_image"
+      ],
+      "claim": "границы обобщения; внешние числа ниже QMUL"
+    },
+    {
+      "id": "L07",
+      "domain": "logos",
+      "slug": "data_budget",
+      "question": "Сколько брендов и фотографий на бренд нужно для переноса",
+      "status": "draft",
+      "spec": "experiments/logos/L07_data_budget/experiment.json",
+      "datasets": [
+        "qmul_p_new"
+      ],
+      "models": [
+        "D0+E3+S1"
+      ],
+      "exemplars": [
+        3
+      ],
+      "seeds": [
+        7,
+        8,
+        9
+      ],
+      "factors": {
+        "brands": [
+          25,
+          50,
+          100,
+          258
+        ],
+        "photos_per_brand": [
+          10,
+          25,
+          45
+        ]
+      },
+      "metrics": [
+        "mAP@0.5 (VOC)",
+        "Recall@1 (GT)"
+      ],
+      "claim": "практический ориентир: около 100 брендов и 25 фото на бренд (более ранние эксперименты этапа 1; отдельный L07 не оформлялся)"
+    },
+    {
+      "id": "L08",
+      "domain": "logos",
+      "slug": "operations",
+      "question": "FPR, верхний предел площади и скорость в рабочей точке",
+      "status": "done",
+      "spec": "experiments/logos/L08_operations/experiment.json",
+      "datasets": [
+        "qmul_p",
+        "negatives_500"
+      ],
+      "models": [
+        "best_from_L01"
+      ],
+      "exemplars": [
+        5
+      ],
+      "seeds": [
+        7,
+        8,
+        9
+      ],
+      "factors": {
+        "max_area_fraction": [
+          0.6,
+          0.9
+        ]
+      },
+      "metrics": [
+        "mAP@0.5 (VOC)",
+        "FPR_photo",
+        "FPR_1_minus_precision",
+        "sec_per_image"
+      ],
+      "claim": "цель FPR <= 2% достижима в толковании «доля чистых фото»"
+    },
+    {
+      "id": "L09",
+      "domain": "logos",
+      "slug": "negative_results",
+      "question": "Что не сработало: синтетика на чужом наборе, size-adaptive fusion",
+      "status": "done",
+      "spec": "experiments/logos/L09_negative_results/experiment.json",
+      "datasets": [
+        "qmul_p_new",
+        "logodet3k"
+      ],
+      "models": [
+        "D2+E3+S1",
+        "D3+E3+S1"
+      ],
+      "exemplars": [
+        3
+      ],
+      "seeds": [
+        7,
+        8
+      ],
+      "metrics": [
+        "mAP@0.5 (VOC)"
+      ],
+      "claim": "отрицательный результат фиксируется, а не удаляется"
+    },
+    {
+      "id": "F00",
+      "domain": "faces",
+      "slug": "smoke",
+      "question": "Считаются ли метрики лиц из готовых эмбеддингов и пишутся ли артефакты",
+      "status": "draft",
+      "spec": "experiments/faces/F00_smoke/experiment.json",
+      "datasets": [
+        "bfw"
+      ],
+      "models": [
+        "M0+DET0+A0+C0"
+      ],
+      "metrics": [
+        "TAR@FAR=1e-3",
+        "Recall@5"
+      ],
+      "seeds": [
+        7
+      ],
+      "claim": "инфраструктурная проверка домена лиц, научных выводов не даёт",
+      "people_limit": 200
+    },
+    {
+      "id": "F01",
+      "domain": "faces",
+      "slug": "target_tar",
+      "question": "Достигается ли цель ТЗ: TAR@FAR=1e-3 >= 0,90 и Recall@5 в малой галерее",
+      "status": "draft",
+      "spec": "experiments/faces/F01_target_tar/experiment.json",
+      "datasets": [
+        "bfw"
+      ],
+      "models": [
+        "M0+DET0+A0+C0",
+        "M1+DET0+A0+C0",
+        "M2+DET0+A0+C0"
+      ],
+      "shots": [
+        1,
+        3,
+        5
+      ],
+      "seeds": [
+        7,
+        8,
+        9
+      ],
+      "metrics": [
+        "TAR@FAR=1e-3",
+        "Recall@1",
+        "Recall@5",
+        "sec_per_image"
+      ],
+      "claim": "главный результат по ТЗ для лиц"
+    },
+    {
+      "id": "F02",
+      "domain": "faces",
+      "slug": "subgroup_gap",
+      "question": "Какова величина разрыва по подгруппам и совпадает ли она с оценкой по ITA",
+      "status": "draft",
+      "spec": "experiments/faces/F02_subgroup_gap/experiment.json",
+      "datasets": [
+        "bfw"
+      ],
+      "models": [
+        "M0+DET0+A0+C0",
+        "M1+DET0+A0+C0"
+      ],
+      "seeds": [
+        7,
+        8,
+        9
+      ],
+      "metrics": [
+        "TAR@FAR=1e-3",
+        "subgroup_gap_pp"
+      ],
+      "claim": "ITA не заменяет метку подгруппы; разрыв устойчив между моделями"
+    },
+    {
+      "id": "F03",
+      "domain": "faces",
+      "slug": "calibration",
+      "question": "Закрывает ли разрыв калибровка порога и нормализация оценок",
+      "status": "done",
+      "spec": "experiments/faces/F03_calibration/experiment.json",
+      "datasets": [
+        "bfw"
+      ],
+      "models": [
+        "M1+DET0+A0+C0",
+        "M1+DET0+A0+C1",
+        "M1+DET0+A0+C2"
+      ],
+      "seeds": [
+        7,
+        8,
+        9
+      ],
+      "metrics": [
+        "TAR@FAR=1e-3",
+        "subgroup_gap_pp"
+      ],
+      "claim": "калибровка меняет разрыв, но не устраняет его полностью"
+    },
+    {
+      "id": "F04",
+      "domain": "faces",
+      "slug": "rfw_transfer",
+      "question": "Переносится ли вывод о разрыве с BFW на RFW",
+      "status": "draft",
+      "spec": "experiments/faces/F04_rfw_transfer/experiment.json",
+      "datasets": [
+        "rfw"
+      ],
+      "models": [
+        "M0+DET0+A0+C0",
+        "M1+DET0+A0+C0",
+        "M2+DET0+A0+C0"
+      ],
+      "seeds": [
+        7,
+        8,
+        9
+      ],
+      "metrics": [
+        "TAR@FAR=1e-3",
+        "subgroup_gap_pp"
+      ],
+      "claim": "величина разрыва зависит от набора; направление — нет"
+    },
+    {
+      "id": "F05",
+      "domain": "faces",
+      "slug": "shots_curve",
+      "question": "Как растёт Recall@K с числом снимков человека в галерее (k=1…5)",
+      "status": "draft",
+      "spec": "experiments/faces/F05_shots_curve/experiment.json",
+      "datasets": [
+        "bfw"
+      ],
+      "models": [
+        "M1+DET0+A0+C0"
+      ],
+      "shots": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "seeds": [
+        7,
+        8,
+        9
+      ],
+      "metrics": [
+        "Recall@1",
+        "Recall@5"
+      ],
+      "claim": "второй снимок даёт основной прирост"
+    },
+    {
+      "id": "F06",
+      "domain": "faces",
+      "slug": "cascade_gallery",
+      "question": "Выдерживает ли каскад лёгкая→тяжёлая модель рост галереи до 100 тыс.",
+      "status": "done",
+      "spec": "experiments/faces/F06_cascade_gallery/experiment.json",
+      "datasets": [
+        "bfw"
+      ],
+      "models": [
+        "K0",
+        "M1"
+      ],
+      "gallery_sizes": [
+        1000,
+        10000,
+        100000
+      ],
+      "seeds": [
+        7,
+        8,
+        9
+      ],
+      "metrics": [
+        "Recall@5",
+        "sec_per_image"
+      ],
+      "claim": "при N>=20 кандидатов каскад не хуже полного прогона и дешевле"
+    },
+    {
+      "id": "F07",
+      "domain": "faces",
+      "slug": "quantization",
+      "question": "Сколько качества теряет int8 и растёт ли при этом разрыв по подгруппам",
+      "status": "draft",
+      "spec": "experiments/faces/F07_quantization/experiment.json",
+      "datasets": [
+        "bfw"
+      ],
+      "models": [
+        "M0",
+        "M1",
+        "M3"
+      ],
+      "seeds": [
+        7,
+        8,
+        9
+      ],
+      "metrics": [
+        "TAR@FAR=1e-3",
+        "subgroup_gap_pp",
+        "sec_per_image"
+      ],
+      "claim": "int8 бьёт по лёгкой модели и по равномерности, тяжёлая почти не страдает"
+    },
+    {
+      "id": "F08",
+      "domain": "faces",
+      "slug": "video_tracking",
+      "question": "Даёт ли трекинг лиц в видео устойчивую галерею без ручного отбора кадров",
+      "status": "draft",
+      "spec": "experiments/faces/F08_video_tracking/experiment.json",
+      "datasets": [
+        "customer_video"
+      ],
+      "models": [
+        "M1+T0"
+      ],
+      "seeds": [
+        7
+      ],
+      "metrics": [
+        "Recall@5",
+        "sec_per_image"
+      ],
+      "claim": "трекер снижает долю дублей; данных пока нет — спека без прогона"
+    },
+    {
+      "id": "F09",
+      "domain": "faces",
+      "slug": "privacy_blur",
+      "question": "Как влияет обязательный блюр и минимизация данных на качество",
+      "status": "done",
+      "spec": "experiments/faces/F09_privacy_blur/experiment.json",
+      "datasets": [
+        "bfw"
+      ],
+      "models": [
+        "M1+P0",
+        "M1+P1"
+      ],
+      "seeds": [
+        7,
+        8,
+        9
+      ],
+      "metrics": [
+        "TAR@FAR=1e-3",
+        "subgroup_gap_pp"
+      ],
+      "claim": "блюр фона не влияет; блюр лица делает задачу нерешаемой — фиксируется как ограничение"
+    },
+    {
+      "id": "F10",
+      "domain": "faces",
+      "slug": "new_backbones_gap",
+      "question": "Снижают ли современные архитектуры (IR-152/WebFace42M, GhostFaceNFS, ViT) разрыв между подгруппами",
+      "status": "draft",
+      "spec": "experiments/faces/F10_new_backbones_gap/experiment.json",
+      "datasets": [
+        "bfw"
+      ],
+      "models": [
+        "M1+DET0+A0+C0",
+        "M5+DET0+A0+C0",
+        "M6+DET0+A0+C0",
+        "M7+DET0+A0+C0"
+      ],
+      "seeds": [
+        7,
+        8,
+        9
+      ],
+      "metrics": [
+        "TAR@FAR=1e-3",
+        "TAR@FAR=1e-4",
+        "Recall@5",
+        "subgroup_gap_pp",
+        "sec_per_image"
+      ],
+      "claim": "разрыв определяется составом данных, а не архитектурой — если M5 не лучше M1"
+    },
+    {
+      "id": "F11",
+      "domain": "faces",
+      "slug": "illumination_aug",
+      "question": "Компенсирует ли аугментация условий съёмки разрыв между подгруппами сильнее, чем поднимает средний TAR",
+      "status": "done",
+      "spec": "experiments/faces/F11_illumination_aug/experiment.json",
+      "datasets": [
+        "bfw"
+      ],
+      "models": [
+        "M0+DET0+A0+C0",
+        "M1+DET0+A0+C0"
+      ],
+      "factors": {
+        "augmentation": [
+          "none",
+          "gamma_light",
+          "gamma_strong",
+          "blur"
+        ]
+      },
+      "seeds": [
+        7,
+        8,
+        9
+      ],
+      "metrics": [
+        "TAR@FAR=1e-3",
+        "subgroup_gap_pp",
+        "sec_per_image"
+      ],
+      "claim": "часть разрыва объясняется условиями съёмки; выигрыш в равномерности куплен точностью"
+    },
+    {
+      "id": "F12",
+      "domain": "faces",
+      "slug": "ensemble_agreement",
+      "question": "Согласуются ли решения разных моделей на проблемных подгруппах и даёт ли ансамбль равномерность",
+      "status": "done",
+      "spec": "experiments/faces/F12_ensemble_agreement/experiment.json",
+      "datasets": [
+        "bfw"
+      ],
+      "models": [
+        "M0+DET0+A0+C0",
+        "M1+DET0+A0+C0",
+        "M2+DET0+A0+C0"
+      ],
+      "seeds": [
+        7,
+        8,
+        9
+      ],
+      "metrics": [
+        "TAR@FAR=1e-3",
+        "subgroup_gap_pp",
+        "agreement_rate",
+        "Recall@5"
+      ],
+      "claim": "расхождение моделей — прокси проблемных подгрупп без разметки этничности"
+    },
+    {
+      "id": "F14",
+      "domain": "faces",
+      "slug": "subgroup_fmr",
+      "question": "Кто именно создаёт межгрупповой разрыв и как при этом меняется FMR по подгруппам",
+      "status": "done",
+      "spec": "experiments/faces/F14_subgroup_fmr/experiment.json",
+      "datasets": [
+        "bfw"
+      ],
+      "models": [
+        "M0+DET0+A0+C0",
+        "M1+DET0+A0+C0",
+        "M2+DET0+A0+C0"
+      ],
+      "seeds": [
+        7
+      ],
+      "metrics": [
+        "TAR@FAR=1e-3",
+        "FMR",
+        "FNMR",
+        "FMR@FNMR"
+      ],
+      "claim": "при выравнивании FNMR расхождение FMR сильнее, чем по TAR; FMR различает группы там, где TAR уже нет"
+    },
+    {
+      "id": "L11",
+      "domain": "logos",
+      "slug": "gallery_scale",
+      "question": "Как деградирует распознавание при росте галереи unseen-классов до тысяч брендов",
+      "status": "done",
+      "spec": "experiments/logos/L11_gallery_scale/experiment.json",
+      "datasets": [
+        "osld",
+        "qmul_p"
+      ],
+      "models": [],
+      "metrics": [
+        "mAP@0.5 (VOC)",
+        "FPPI",
+        "sec_per_image"
+      ],
+      "seeds": [
+        7
+      ],
+      "claim": ""
+    },
+    {
+      "id": "L12",
+      "domain": "logos",
+      "slug": "za_local",
+      "question": "Узнаётся ли знак южноафриканского бренда на уличной сцене ЮАР, если эталон взят из открытого логотипа, а кадр собран синтетически (compose)?",
+      "status": "done",
+      "spec": "experiments/logos/L12_za_local/experiment.json",
+      "datasets": [],
+      "models": [],
+      "metrics": [
+        "mAP@0.5 (VOC)"
+      ],
+      "seeds": [
+        7,
+        8,
+        9
+      ],
+      "claim": ""
+    },
+    {
+      "id": "L13",
+      "domain": "logos",
+      "slug": "external_encoders",
+      "question": "Насколько сторонние открытые кодировщики SigLIP2 и DINOv2 приближаются к нашему дообученному SigLIP на новых брендах",
+      "status": "done",
+      "spec": "experiments/logos/L13_external_encoders/experiment.json",
+      "datasets": [
+        "qmul_p_new"
+      ],
+      "models": [
+        "D2+E3+S0",
+        "D2+E5+S0",
+        "D2+E6+S0"
+      ],
+      "exemplars": [
+        5
+      ],
+      "seeds": [
+        7,
+        8,
+        9
+      ],
+      "metrics": [
+        "mAP@0.5 (VOC)",
+        "Recall@1 (GT)"
+      ],
+      "claim": "дообучение кодировщика даёт выигрыш перед готовыми моделями"
+    },
+    {
+      "id": "L14",
+      "domain": "logos",
+      "slug": "external_detectors",
+      "question": "Насколько сторонние открытые детекторы Grounding DINO и YOLO-World приближаются к нашему Faster R-CNN на новых брендах",
+      "status": "done",
+      "spec": "experiments/logos/L14_external_detectors/experiment.json",
+      "datasets": [
+        "qmul_p_new"
+      ],
+      "models": [
+        "D5+E3+S0",
+        "D6+E3+S0",
+        "D2+E3+S0"
+      ],
+      "exemplars": [
+        5
+      ],
+      "seeds": [
+        7,
+        8,
+        9
+      ],
+      "metrics": [
+        "mAP@0.5 (VOC)",
+        "proposal recall@0.5"
+      ],
+      "claim": "дообученный детектор лучше готовых zero-shot моделей на новых брендах"
+    },
+    {
+      "id": "L15",
+      "domain": "logos",
+      "slug": "multimodal_search",
+      "question": "Работает ли свободный поиск по описанию без названия бренда",
+      "status": "done",
+      "spec": "experiments/logos/L15_multimodal_search/experiment.json",
+      "datasets": [
+        "qmul_p"
+      ],
+      "models": [
+        "D2+E3+S0+T2"
+      ],
+      "exemplars": [
+        5
+      ],
+      "seeds": [
+        7
+      ],
+      "metrics": [
+        "Recall@10",
+        "MRR@10"
+      ],
+      "claim": "описание находит бренд лучше случайного, но слабее названия"
+    },
+    {
+      "id": "L16",
+      "domain": "logos",
+      "slug": "za_detector_matrix",
+      "question": "Какой детектор лучше находит южноафриканские логотипы на синтетических уличных сценах",
+      "status": "done",
+      "spec": "experiments/logos/L16_za_detector_matrix/experiment.json",
+      "datasets": [
+        "za_synth"
+      ],
+      "models": [
+        "D0+E3+S0",
+        "D1+E3+S0",
+        "D2+E3+S0",
+        "D7+E3+S0",
+        "D5+E3+S0",
+        "D6+E3+S0"
+      ],
+      "exemplars": [
+        1
+      ],
+      "seeds": [
+        7
+      ],
+      "metrics": [
+        "proposal recall@0.5",
+        "mAP@0.5 (VOC)"
+      ],
+      "claim": "дообученный детектор переносится на южноафриканские бренды лучше готовых"
+    },
+    {
+      "id": "L17",
+      "domain": "logos",
+      "slug": "africa_logodet_detectors",
+      "question": "Какой детектор лучше находит 14 африканских брендов LogoDet-3K",
+      "status": "done",
+      "spec": "experiments/logos/L17_africa_logodet_detectors/experiment.json",
+      "datasets": [
+        "logodet_africa"
+      ],
+      "models": [
+        "D0+E3+S0",
+        "D1+E3+S0",
+        "D2+E3+S0",
+        "D7+E3+S0",
+        "D5+E3+S0",
+        "D6+E3+S0"
+      ],
+      "exemplars": [
+        3
+      ],
+      "seeds": [
+        7
+      ],
+      "metrics": [
+        "proposal recall@0.5",
+        "mAP@0.5 (VOC)"
+      ],
+      "claim": "дообученный детектор переносится на африканские бренды"
+    },
+    {
+      "id": "L18",
+      "domain": "logos",
+      "slug": "large_encoders",
+      "question": "Дают ли крупные и быстрые кодировщики выигрыш против дообученного SigLIP",
+      "status": "done",
+      "spec": "experiments/logos/L18_large_encoders/experiment.json",
+      "datasets": [
+        "qmul_p_new"
+      ],
+      "models": [
+        "D2+E3+S0",
+        "D2+E7+S0",
+        "D2+E8+S0",
+        "D2+E9+S0"
+      ],
+      "exemplars": [
+        5
+      ],
+      "seeds": [
+        7
+      ],
+      "metrics": [
+        "mAP@0.5 (VOC)",
+        "Recall@1 (GT)",
+        "sec_per_image"
+      ],
+      "claim": "крупные zero-shot модели не обгоняют дообученный SigLIP"
+    },
+    {
+      "id": "L19",
+      "domain": "logos",
+      "slug": "detector_ensemble",
+      "question": "Даёт ли WBF(D0+D2) выигрыш на новых брендах, если калибровка зафиксирована на dev",
+      "status": "done",
+      "spec": "experiments/logos/L19_detector_ensemble/experiment.json",
+      "datasets": [
+        "qmul_p_new"
+      ],
+      "models": [
+        "D0+E3+S1",
+        "D2+E3+S1",
+        "D3+E3+S1"
+      ],
+      "exemplars": [
+        5
+      ],
+      "seeds": [
+        7,
+        8,
+        9
+      ],
+      "metrics": [
+        "mAP@0.5 (VOC)",
+        "proposal_recall@0.5",
+        "Recall@1 (GT)",
+        "sec_per_image"
+      ],
+      "claim": "WBF не закрывает разрыв, но может дать единицы п.п.; stage1 в сценарии new не используется"
+    },
+    {
+      "id": "L20",
+      "domain": "logos",
+      "slug": "detector_ensemble_rule",
+      "question": "Меняется ли порядок способов слияния, если включить правило оценки и конфигурацию прежнего проекта",
+      "status": "done",
+      "spec": "experiments/logos/L20_detector_ensemble_rule/experiment.json",
+      "datasets": [
+        "qmul_p_new"
+      ],
+      "models": [
+        "D0+E3+S1",
+        "D2+E3+S1",
+        "D3+E3+S1"
+      ],
+      "exemplars": [
+        3
+      ],
+      "seeds": [
+        7
+      ],
+      "metrics": [
+        "mAP@0.5 (VOC)",
+        "proposal_recall@0.5",
+        "Recall@1 (GT)",
+        "sec_per_image"
+      ],
+      "claim": "при правиле оценки WBF может обогнать Soft-NMS; проверка объясняет расхождение с logo_detection"
+    }
+  ]
+}

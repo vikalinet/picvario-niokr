@@ -1,0 +1,68 @@
+{
+  "experiment_id": "F00",
+  "embeddings": "emb_buffalo_s_n200.npz",
+  "images": 200,
+  "people": 8,
+  "subgroups_present": [
+    "asian_females"
+  ],
+  "pairs_used": 2677,
+  "pairs_skipped": 921221,
+  "verification": {
+    "TAR@FAR": 0.7091,
+    "FAR": 0.001,
+    "threshold": 0.250035,
+    "genuine_pairs": 2420,
+    "impostor_pairs": 257,
+    "per_fold": [
+      {
+        "fold": 1,
+        "tar": 0.5714
+      },
+      {
+        "fold": 3,
+        "tar": 0.6839
+      },
+      {
+        "fold": 4,
+        "tar": 0.9338
+      }
+    ],
+    "per_subgroup": {
+      "asian_females": 0.7091
+    },
+    "subgroup_gap_pp": null,
+    "folds_used": 5
+  },
+  "identification": {
+    "k=1": {
+      "Recall@1": 0.8177,
+      "Recall@5": 0.9635,
+      "gallery": 8,
+      "queries": 192,
+      "people": 8
+    },
+    "k=3": {
+      "Recall@1": 0.9148,
+      "Recall@5": 0.9489,
+      "gallery": 24,
+      "queries": 176,
+      "people": 8
+    },
+    "k=5": {
+      "Recall@1": 0.9313,
+      "Recall@5": 0.975,
+      "gallery": 40,
+      "queries": 160,
+      "people": 8
+    }
+  },
+  "TAR@FAR=1e-3": 0.7091,
+  "subgroup_gap_pp": null,
+  "Recall@1 (k=1)": 0.8177,
+  "Recall@5 (k=1)": 0.9635,
+  "Recall@1 (k=3)": 0.9148,
+  "Recall@5 (k=3)": 0.9489,
+  "Recall@1 (k=5)": 0.9313,
+  "Recall@5 (k=5)": 0.975
+}

@@ -1,0 +1,64 @@
+{
+  "id": "L13",
+  "protocol_version": "v1",
+  "domain": "logos",
+  "slug": "external_encoders",
+  "status": "done",
+  "question": "Насколько сторонние открытые кодировщики SigLIP2 и DINOv2 приближаются к нашему дообученному SigLIP на новых брендах",
+  "hypotheses": [
+    "H1: дообученный SigLIP выше SigLIP2 base и DINOv2 base по mAP@0,5 (VOC) при одном детекторе и одних эталонах",
+    "H1: DINOv2 без текстовой башни проигрывает сильнее, чем SigLIP2",
+    "H0: различия не превышают 1,0 п.п. — дообучение не даёт выигрыша перед готовыми моделями"
+  ],
+  "estimand": "средний AP@0,5 (VOC) по 600 кадрам QMUL-P для 47 брендов зачёта при регистрации по 5 эталонам; детектор фиксирован (detector_new)",
+  "unit_of_analysis": "кадр (кластер), иерархически бренд",
+  "datasets": [
+    "qmul_p_new"
+  ],
+  "pipeline": {
+    "detector": "D2 (detector_new: Faster R-CNN без брендов зачёта)",
+    "encoder": "E3 наш SigLIP | E5 SigLIP2 base | E6 DINOv2 base",
+    "text": null,
+    "scoring": "S0, без порогов",
+    "calibration": null,
+    "synthetic": null,
+    "max_area_fraction": 0.9
+  },
+  "exemplars": [
+    5
+  ],
+  "shots": [],
+  "gallery_sizes": [],
+  "k_values": [],
+  "subgroups": [],
+  "seeds": [
+    7,
+    8,
+    9
+  ],
+  "metrics": [
+    "mAP@0.5 (VOC)",
+    "precision",
+    "recall",
+    "proposal recall@0.5",
+    "classification accuracy on hits",
+    "Recall@1 (GT)",
+    "sec_per_image"
+  ],
+  "statistics": {
+    "bootstrap_samples": 10000,
+    "ci": 0.95,
+    "cluster": "кадр"
+  },
+  "outputs": [
+    "summary.json",
+    "matrix.md",
+    "figures/"
+  ],
+  "notes": "Сторонние модели не дообучались на логотипах вовсе: сравнивается готовое качество, а не потенциал после обучения. DINOv2 не имеет текстовой башни, поэтому признак логотипности для него отключён (ноль), а не подменён суррогатом. Пороги оценки не применяются.",
+  "models": [
+    "D2+E3+S0",
+    "D2+E5+S0",
+    "D2+E6+S0"
+  ]
+}

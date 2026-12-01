@@ -1,0 +1,73 @@
+{
+  "id": "L17",
+  "protocol_version": "v1",
+  "domain": "logos",
+  "slug": "africa_logodet_detectors",
+  "status": "done",
+  "question": "Какой детектор лучше находит 14 африканских брендов из LogoDet-3K, если кодировщик и эталоны зафиксированы",
+  "hypotheses": [
+    "H1: дообученный Faster R-CNN без брендов зачёта выше OWL-ViT и OWLv2 по полноте предложений@0,5",
+    "H1: Faster R-CNN только с весами COCO резко проигрывает дообученному — обучение на QMUL переносится на африканские бренды",
+    "H1: Grounding DINO и YOLO-World ниже нашего детектора",
+    "H0: различия между детекторами не превышают 1,0 п.п."
+  ],
+  "estimand": "полнота предложений@0,5 и средний AP@0,5 (VOC) на 348 тестовых кадрах поднабора LogoDet-3K (14 африканских брендов) при 3 эталонах на бренд",
+  "unit_of_analysis": "кадр (кластер), иерархически бренд",
+  "datasets": [
+    "logodet_africa"
+  ],
+  "pipeline": {
+    "detector": "D0 OWL-ViT | D1 OWLv2 | D2 Faster R-CNN без брендов | D7 только COCO | D5 Grounding DINO | D6 YOLO-World",
+    "encoder": "E3 SigLIP без брендов зачёта",
+    "text": null,
+    "scoring": "S0, без порогов",
+    "calibration": null,
+    "synthetic": null,
+    "max_area_fraction": 0.9
+  },
+  "exemplars": [
+    3
+  ],
+  "shots": [],
+  "gallery_sizes": [],
+  "k_values": [],
+  "subgroups": [],
+  "seeds": [
+    7
+  ],
+  "metrics": [
+    "proposal recall@0.5",
+    "mAP@0.5 (VOC)",
+    "classification accuracy on hits",
+    "Recall@1 (GT)",
+    "sec_per_image"
+  ],
+  "statistics": {
+    "bootstrap_samples": 1000,
+    "ci": 0.95,
+    "cluster": "кадр"
+  },
+  "outputs": [
+    "summary.json",
+    "matrix.md"
+  ],
+  "notes": "Набор собран из сырого LogoDet-3K скриптом scripts/research/build_logodet_africa.py: 14 брендов, 719 кадров, сплит md5, эталоны из обучающей части. Бренды не входили ни в QMUL, ни в проектную выборку 48 брендов LogoDet, поэтому для детектора и кодировщика они новые. Строка «все бренды QMUL» — не потолок по знанию этих брендов: их не видела ни одна из наших моделей, различие только в разнообразии брендов QMUL при обучении. Выборка небольшая (348 тестовых кадров, у Cresta — 3), поэтому выводы делаются по совокупности, а не по отдельным брендам.",
+  "conditions": {
+    "dataset": "LogoDet-3K, 14 африканских брендов, 719 кадров, 348 test",
+    "split": "md5(relative_path)[0] -> test",
+    "overlap_qmul": "0 из 14 брендов встречаются в разметке QMUL (проверены все 27 083 XML, 353 имени)",
+    "detector_training": "QMUL, 4 000 кадров; ни detector_new, ни detector_known эти бренды не видели",
+    "encoder_training": "SigLIP дообучен на QMUL train (258 брендов); эти бренды не видел",
+    "external_models": "предобучение публичное, пересечение с LogoDet исключить нельзя",
+    "hardware": "NVIDIA A10, torch 2.14.0+cu130, transformers 5.17",
+    "seed": 7
+  },
+  "models": [
+    "D0+E3+S0",
+    "D1+E3+S0",
+    "D2+E3+S0",
+    "D7+E3+S0",
+    "D5+E3+S0",
+    "D6+E3+S0"
+  ]
+}

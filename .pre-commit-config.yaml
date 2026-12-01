@@ -1,0 +1,11 @@
+# Хуки отчётного контура: не дают закоммитить устаревшую карту,
+# расхождение реестра фактов и DOCX-маркеры.
+repos:
+  - repo: local
+    hooks:
+      - id: report-check
+        name: Проверка сборки отчёта
+        entry: python scripts/report/build.py --check
+        language: system
+        files: ^(docs/report/|facts/|scripts/report/).*
+        pass_filenames: false

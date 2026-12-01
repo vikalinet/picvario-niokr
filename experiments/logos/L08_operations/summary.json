@@ -1,0 +1,117 @@
+{
+  "experiment": "L08_operations",
+  "domain": "logos",
+  "created_at": "2026-11-23T23:10:37+00:00",
+  "primary_metric": "FPR_photo",
+  "by_area": {
+    "0.6": {
+      "negative": {
+        "run_id": "ops_a0.6_neg",
+        "FPR_photo": 0.002,
+        "images": 500,
+        "images_with_predictions": 1
+      },
+      "positive": {
+        "run_id": "ops_a0.6_pos",
+        "mAP@0.5": 0.2188,
+        "mAP_brands": 0.2671,
+        "precision": 0.7848,
+        "recall": 0.2605,
+        "FPR_1_minus_precision": 0.2152,
+        "sec_per_image": 0.13,
+        "images": 600
+      }
+    },
+    "0.9": {
+      "negative": {
+        "run_id": "ops_a0.9_neg",
+        "FPR_photo": 0.002,
+        "images": 500,
+        "images_with_predictions": 1
+      },
+      "positive": {
+        "run_id": "ops_a0.9_pos",
+        "mAP@0.5": 0.2191,
+        "mAP_brands": 0.2676,
+        "precision": 0.7854,
+        "recall": 0.2613,
+        "FPR_1_minus_precision": 0.2146,
+        "sec_per_image": 0.13,
+        "images": 600
+      }
+    }
+  },
+  "note": "FPR_1_minus_precision — на QMUL; FPR_photo — доля чистых фото с находкой.",
+  "fpr_curve": {
+    "negative_images": 500,
+    "positive_objects": 1190,
+    "max_recall_at_photo_le_2pct": {
+      "threshold": 0.9163,
+      "recall": 0.4134,
+      "precision": 0.6104,
+      "FPR_1_minus_precision": 0.3896,
+      "FPR_photo": 0.02,
+      "images_with_predictions": 10
+    },
+    "max_recall_at_1_minus_precision_le_2pct": {
+      "threshold": 1.8114,
+      "recall": 0.0008,
+      "precision": 1.0,
+      "FPR_1_minus_precision": 0.0,
+      "FPR_photo": 0.0,
+      "images_with_predictions": 0
+    },
+    "t130": {
+      "threshold": 1.2992,
+      "recall": 0.2613,
+      "precision": 0.7834,
+      "FPR_1_minus_precision": 0.2166,
+      "FPR_photo": 0.002,
+      "images_with_predictions": 1
+    },
+    "t150": {
+      "threshold": 1.4994,
+      "recall": 0.0916,
+      "precision": 0.8195,
+      "FPR_1_minus_precision": 0.1805,
+      "FPR_photo": 0.0,
+      "images_with_predictions": 0
+    }
+  },
+  "fpr_curve_seed8": {
+    "negative_images": 500,
+    "positive_objects": 1183,
+    "max_recall_at_photo_le_2pct": {
+      "threshold": 1.4266,
+      "recall": 0.4421,
+      "precision": 0.6256,
+      "FPR_1_minus_precision": 0.3744,
+      "FPR_photo": 0.02,
+      "images_with_predictions": 10
+    },
+    "max_recall_at_1_minus_precision_le_2pct": {
+      "threshold": 1.9571,
+      "recall": 0.0093,
+      "precision": 1.0,
+      "FPR_1_minus_precision": 0.0,
+      "FPR_photo": 0.0,
+      "images_with_predictions": 0
+    },
+    "t130": {
+      "threshold": 1.301,
+      "recall": 0.4725,
+      "precision": 0.554,
+      "FPR_1_minus_precision": 0.446,
+      "FPR_photo": 0.034,
+      "images_with_predictions": 17
+    },
+    "t150": {
+      "threshold": 1.502,
+      "recall": 0.4167,
+      "precision": 0.6626,
+      "FPR_1_minus_precision": 0.3374,
+      "FPR_photo": 0.01,
+      "images_with_predictions": 5
+    }
+  }
+}

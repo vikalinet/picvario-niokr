@@ -1,0 +1,16 @@
+/* Полоса прикреплена к низу окна и видна при любой прокрутке. */
+.bar {
+  position: fixed;
+  /* Отступ слева — на ширину бокового меню: без него полоса заезжала под
+     меню и обрезала начало текста. Переменную задаёт AppShell; на узком
+     экране, где меню свёрнуто, она нулевая. */
+  left: calc(var(--app-shell-navbar-offset, 0rem) + var(--mantine-spacing-md));
+  right: var(--mantine-spacing-md);
+  bottom: var(--mantine-spacing-md);
+  z-index: 100;
+  padding: var(--mantine-spacing-xs) var(--mantine-spacing-md);
+}
+
+.text {
+  min-width: 0;
+}

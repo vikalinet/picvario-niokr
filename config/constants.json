@@ -1,0 +1,212 @@
+{
+  "_description": "Замороженные константы домена «логотипы». Единственный источник правды для всех прогонов: код обязан читать эти значения (или совпадать с ними по умолчанию). Проверка соответствия — scripts/research/check_constants.py.",
+  "protocol_version": "v1",
+  "seeds": {
+    "split": 7,
+    "sampling": 7,
+    "brand_sample": 7,
+    "mining": 47,
+    "training": [
+      7,
+      8,
+      9
+    ]
+  },
+  "datasets": {
+    "qmul_p": {
+      "name": "QMUL-OpenLogo (продуктовый протокол)",
+      "source": "https://qmul-openlogo.github.io/",
+      "license": "только некоммерческое исследование",
+      "brand_set": "data/brand_descriptions.json (48 имён, 47 базовых)",
+      "frame_selection_rule": "только кадры, где все размеченные логотипы принадлежат набору зачёта; выборка сидом",
+      "eval_frames": 600,
+      "brands": 47,
+      "brand_name_variants": 62,
+      "objects": 1190,
+      "frames_with_exemplars": 235,
+      "frames_train": 26483,
+      "frames_total": 27083,
+      "dev_frames": 200,
+      "split_mode": "finetune"
+    },
+    "flickr47": {
+      "name": "FlickrLogos-47",
+      "source": "https://www.cvl.iis.u-tokyo.ac.jp/projects/logo_classification/",
+      "license": "проверить условия перед публикацией артефактов",
+      "test_frames": 1402,
+      "brands": 47,
+      "split": "официальный train/test"
+    },
+    "logodet3k": {
+      "name": "LogoDet-3K",
+      "source": "https://github.com/Wangjing1551/LogoDet-3K-Dataset",
+      "license": "не указана; в поставку не идёт",
+      "brands": 48,
+      "split": "md5(relative_path)[0] % 2 -> test",
+      "test_limit": 1000
+    },
+    "osld": {
+      "name": "OSLD (Open Set Logo Detection)",
+      "source": "https://github.com/mubastan/osld",
+      "license": "CC BY-NC 4.0; только некоммерческое исследование",
+      "brands": 500,
+      "test_images": 2433,
+      "logo_classes": 12140,
+      "canonical_logo_files": 20849,
+      "split": "официальные train/val/test; тестовые бренды не видены в train",
+      "test_train_brand_overlap": 0,
+      "role": "галерея unseen-классов для эксперимента по масштабу (L11); оценка ведётся на qmul_p"
+    },
+    "negatives": {
+      "name": "кадры без целевых логотипов",
+      "frames": 500,
+      "same_for_all_runs": true
+    }
+  },
+  "models": {
+    "detectors": {
+      "D0": "google/owlvit-base-patch32",
+      "D1": "google/owlv2-base-patch16-ensemble",
+      "D2": "Faster R-CNN R50-FPN, дообученный на QMUL (скрипты/finetune_detector.py)",
+      "D3": "WBF(D0 + D2) с калибровкой",
+      "D4": "Faster R-CNN, обучение на широком корпусе",
+      "D5": "Grounding DINO tiny (сторонний, zero-shot)",
+      "D6": "YOLO-World v2 (сторонний, zero-shot)",
+      "D7": "Faster R-CNN R50-FPN с весами COCO, без дообучения (контроль)"
+    },
+    "encoders": {
+      "E0": "openai/clip-vit-base-patch32",
+      "E1": "google/siglip-base-patch16-224",
+      "E2": "SigLIP, дообученный на брендах зачёта",
+      "E3": "SigLIP, дообученный на других брендах (бренды зачёта исключены)",
+      "E4": "E3 + текстовые прототипы",
+      "E5": "google/siglip2-base-patch16-224 (сторонний, zero-shot)",
+      "E6": "facebook/dinov2-base (сторонний, только изображения)",
+      "E7": "openai/clip-vit-large-patch14 (сторонний, zero-shot)",
+      "E8": "google/siglip2-so400m-patch14-384 (сторонний, zero-shot)",
+      "E9": "MobileCLIP-S1 / datacompdr (сторонний, быстрый)"
+    },
+    "text_modes": {
+      "T0": "без текста",
+      "T1": "название бренда",
+      "T2": "описание логотипа",
+      "T3": "название + описание"
+    },
+    "scoring_rules": {
+      "S0": "только близость к эталону",
+      "S1": "близость + уверенность детектора + текстовый фильтр"
+    },
+    "synth": {
+      "SY0": "нет",
+      "SY1": "чистые вклейки",
+      "SY2": "вклейки с искажениями"
+    }
+  },
+  "measurement": {
+    "top_k": 10,
+    "iou_threshold": 0.5,
+    "min_side_fraction": 0.02,
+    "max_area_fraction": 0.9,
+    "degraded_max_height": 64,
+    "pad_to_square": true,
+    "crop_margin": 0.0,
+    "tta_scales": [],
+    "tta_agreement": 0.75,
+    "min_exemplar_side_px": 8,
+    "min_negative_side_px": 24
+  },
+  "scoring": {
+    "rule": "S1",
+    "text_threshold": 0.06,
+    "min_final_score": 1.3,
+    "detector_confidence_weight": 1.0,
+    "suppress_nested_boxes": true
+  },
+  "gallery": {
+    "exemplars_per_class": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "background_prototypes": 40,
+    "hard_negatives": 120
+  },
+  "text": {
+    "weights": [
+      1.0,
+      3.0
+    ],
+    "default_mode": "name",
+    "descriptions": "data/brand_descriptions.json",
+    "name_queries": [
+      "{brand}",
+      "{brand} logo",
+      "the {brand} logo on a product"
+    ],
+    "description_template": [
+      "a logo: {description}",
+      "{description}"
+    ]
+  },
+  "detector_text_queries": {
+    "active": [
+      "a logo",
+      "a brand logo",
+      "a company emblem"
+    ],
+    "ensemble_prompts": false
+  },
+  "logoness": {
+    "positive_queries": [
+      "a brand logo",
+      "a company logo on a product",
+      "a photo of a brand logo"
+    ],
+    "negative_queries": [
+      "a photo of a plain background",
+      "a texture without any text or symbol"
+    ]
+  },
+  "metrics": {
+    "primary": "mAP@0.5 (VOC)",
+    "coco_thresholds": [
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95
+    ],
+    "sizes": {
+      "small": "<32^2",
+      "medium": "32^2-96^2",
+      "large": ">96^2"
+    },
+    "fpr_interpretation": [
+      "доля кадров без логотипов, на которых нашлась хотя бы одна находка",
+      "1 - precision по всем находкам"
+    ]
+  },
+  "statistics": {
+    "bootstrap_resamples": 10000,
+    "bootstrap_resamples_final": 50000,
+    "ci": 0.95,
+    "cluster": "кадр",
+    "noise_threshold_pp_trained": 1.0,
+    "noise_threshold_pp_eval_only": 0.5,
+    "multiple_comparisons": "Holm-Bonferroni внутри семейства",
+    "training_seeds": 3
+  },
+  "artifacts": {
+    "freeze": "freeze.json",
+    "results": "runs/<run_id>/",
+    "aggregate": "summary.json"
+  }
+}

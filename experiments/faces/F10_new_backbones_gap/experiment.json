@@ -1,0 +1,55 @@
+{
+  "id": "F10",
+  "protocol_version": "v1",
+  "domain": "faces",
+  "slug": "new_backbones_gap",
+  "status": "draft",
+  "question": "Снижают ли современные архитектуры (IR-152/WebFace42M, GhostFaceNFS, ViT) разрыв между подгруппами по сравнению с текущим стеком",
+  "hypotheses": [
+    "H10: IR-152 на WebFace42M (M5) даёт разрыв по подгруппам меньше, чем ResNet50 на WebFace600K (M1), минимум на 3 п.п.",
+    "H10: GhostFaceNFS (M6) при сопоставимом TAR имеет разрыв не больше, чем MobileFaceNet (M0) — то есть лёгкая модель может быть равномерной",
+    "H10: ViT-архитектура (M7) не ухудшает разрыв относительно свёрточной при том же TAR",
+    "H10-alt: разрыв определяется не архитектурой, а составом обучающей выборки — тогда M5/M6/M7 покажут тот же порядок разрыва, что M0/M1/M2"
+  ],
+  "estimand": "TAR@FAR=1e-3 и разрыв по 8 подгруппам BFW для трёх новых моделей против текущего стека",
+  "unit_of_analysis": "человек (identity); для пар — пара",
+  "datasets": [
+    "bfw"
+  ],
+  "models": [
+    "M1+DET0+A0+C0",
+    "M5+DET0+A0+C0",
+    "M6+DET0+A0+C0",
+    "M7+DET0+A0+C0"
+  ],
+  "metrics": [
+    "TAR@FAR=1e-3",
+    "TAR@FAR=1e-4",
+    "Recall@5",
+    "subgroup_gap_pp",
+    "sec_per_image"
+  ],
+  "seeds": [
+    7,
+    8,
+    9
+  ],
+  "statistics": {
+    "bootstrap_samples": 10000,
+    "ci": 0.95,
+    "cluster": "человек",
+    "multiple_comparisons": "Holm-Bonferroni внутри семейства четырёх моделей"
+  },
+  "outputs": [
+    "summary.json",
+    "figures/"
+  ],
+  "notes": "Проверяет главный открытый вопрос (п. 4 HANDOFF): закрывается ли разрыв выбором модели, или он унаследован от данных. Ключевой контроль — пара «архитектура vs датасет»: M5 обучен на WebFace42M против M1 на WebFace600K при близкой ёмкости. Если разрыв M5 не лучше M1, гипотеза «поможет более крупная модель» опровергается и переходить нужно к дообучению (F13). Новые веса скачиваются отдельно и в репозиторий не кладутся (лицензии).",
+  "code_include": [
+    "src/face_service/__init__.py",
+    "src/face_service/metrics.py",
+    "scripts/measure_faces.py",
+    "scripts/embed_bfw.py",
+    "config/faces/constants.json"
+  ]
+}

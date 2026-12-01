@@ -1,0 +1,90 @@
+{
+  "experiment_id": "F07",
+  "embeddings": "emb_buffalo_s_int8_pc.npz",
+  "images": 20000,
+  "people": 800,
+  "subgroups_present": [
+    "asian_females",
+    "asian_males",
+    "black_females",
+    "black_males",
+    "indian_females",
+    "indian_males",
+    "white_females",
+    "white_males"
+  ],
+  "pairs_used": 923898,
+  "pairs_skipped": 0,
+  "verification": {
+    "TAR@FAR": 0.7982,
+    "FAR": 0.001,
+    "threshold": 0.30251,
+    "genuine_pairs": 242519,
+    "impostor_pairs": 681379,
+    "per_fold": [
+      {
+        "fold": 1,
+        "tar": 0.7979
+      },
+      {
+        "fold": 2,
+        "tar": 0.809
+      },
+      {
+        "fold": 3,
+        "tar": 0.795
+      },
+      {
+        "fold": 4,
+        "tar": 0.8062
+      },
+      {
+        "fold": 5,
+        "tar": 0.7825
+      }
+    ],
+    "per_subgroup": {
+      "asian_females": 0.6671,
+      "asian_males": 0.7544,
+      "black_females": 0.8135,
+      "black_males": 0.7841,
+      "indian_females": 0.8284,
+      "indian_males": 0.8384,
+      "white_females": 0.8204,
+      "white_males": 0.8794
+    },
+    "subgroup_gap_pp": 21.23,
+    "folds_used": 5
+  },
+  "identification": {
+    "k=1": {
+      "Recall@1": 0.828,
+      "Recall@5": 0.8906,
+      "gallery": 800,
+      "queries": 19200,
+      "people": 800
+    },
+    "k=3": {
+      "Recall@1": 0.9223,
+      "Recall@5": 0.9521,
+      "gallery": 2400,
+      "queries": 17600,
+      "people": 800
+    },
+    "k=5": {
+      "Recall@1": 0.9362,
+      "Recall@5": 0.9585,
+      "gallery": 4000,
+      "queries": 16000,
+      "people": 800
+    }
+  },
+  "TAR@FAR=1e-3": 0.7982,
+  "subgroup_gap_pp": 21.23,
+  "Recall@1 (k=1)": 0.828,
+  "Recall@5 (k=1)": 0.8906,
+  "Recall@1 (k=3)": 0.9223,
+  "Recall@5 (k=3)": 0.9521,
+  "Recall@1 (k=5)": 0.9362,
+  "Recall@5 (k=5)": 0.9585
+}

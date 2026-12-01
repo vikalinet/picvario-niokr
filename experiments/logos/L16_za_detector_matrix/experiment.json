@@ -1,0 +1,72 @@
+{
+  "id": "L16",
+  "protocol_version": "v1",
+  "domain": "logos",
+  "slug": "za_detector_matrix",
+  "status": "done",
+  "question": "Какой детектор лучше находит южноафриканские логотипы на синтетических уличных сценах, если кодировщик и эталоны зафиксированы",
+  "hypotheses": [
+    "H1: дообученный Faster R-CNN без брендов зачёта выше OWL-ViT и OWLv2 по полноте предложений@0,5 на za_synth",
+    "H1: Faster R-CNN только с весами COCO резко проигрывает дообученному — обучение на логотипах переносится на южноафриканские бренды",
+    "H1: Grounding DINO и YOLO-World ниже нашего детектора и дороже по времени",
+    "H0: различия между детекторами не превышают 1,0 п.п."
+  ],
+  "estimand": "полнота предложений@0,5 и средний AP@0,5 (VOC) на 517 кадрах za_synth test для 130 брендов при одном логотипе-эталоне на бренд",
+  "unit_of_analysis": "кадр (кластер), иерархически бренд",
+  "datasets": [
+    "za_synth"
+  ],
+  "pipeline": {
+    "detector": "D0 OWL-ViT | D1 OWLv2 | D2 Faster R-CNN без брендов | D7 только COCO | D5 Grounding DINO | D6 YOLO-World",
+    "encoder": "E3 SigLIP без брендов зачёта",
+    "text": null,
+    "scoring": "S0, без порогов",
+    "calibration": null,
+    "synthetic": "SY2 (готовые кадры za_synth)",
+    "max_area_fraction": 0.9
+  },
+  "exemplars": [
+    1
+  ],
+  "shots": [],
+  "gallery_sizes": [],
+  "k_values": [],
+  "subgroups": [],
+  "seeds": [
+    7
+  ],
+  "metrics": [
+    "proposal recall@0.5",
+    "mAP@0.5 (VOC)",
+    "classification accuracy on hits",
+    "Recall@1 (GT)",
+    "sec_per_image"
+  ],
+  "statistics": {
+    "bootstrap_samples": 1000,
+    "ci": 0.95,
+    "cluster": "кадр"
+  },
+  "outputs": [
+    "summary.json",
+    "matrix.md"
+  ],
+  "notes": "za_synth — синтетика: логотипы из Wikimedia Commons вклеены на уличные фоны. Это проверка узнавания знака и сравнение детекторов, а не замена реальным южноафриканским фотографиям. Эталон — один чистый логотип на бренд, поэтому абсолютные значения ниже, чем при 5 эталонах; сравнение детекторов от этого не страдает. Строка «все бренды QMUL» не является потолком: южноафриканские бренды не входят в QMUL, их не видела ни одна из наших моделей. Набор african_brands_dataset не используется: он ещё собирается и манифеста нет.",
+  "conditions": {
+    "dataset": "za_synth, 517 test frames, 130 brands",
+    "overlap_qmul": "0 брендов za_synth в разметке QMUL",
+    "detector_training": "QMUL, 4 000 кадров; южноафриканские бренды не видел",
+    "encoder_training": "SigLIP на QMUL train (258 брендов); эти бренды не видел",
+    "external_models": "предобучение публичное, пересечение исключить нельзя",
+    "hardware": "NVIDIA A10, torch 2.14.0+cu130, transformers 5.17",
+    "seed": 7
+  },
+  "models": [
+    "D0+E3+S0",
+    "D1+E3+S0",
+    "D2+E3+S0",
+    "D7+E3+S0",
+    "D5+E3+S0",
+    "D6+E3+S0"
+  ]
+}

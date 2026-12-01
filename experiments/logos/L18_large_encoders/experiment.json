@@ -1,0 +1,67 @@
+{
+  "id": "L18",
+  "protocol_version": "v1",
+  "domain": "logos",
+  "slug": "large_encoders",
+  "status": "done",
+  "question": "Дают ли крупные и быстрые кодировщики выигрыш против дообученного SigLIP при одном детекторе и одних эталонах",
+  "hypotheses": [
+    "H1: CLIP ViT-L/14 и SigLIP2 so400m выше своих base-версий по mAP@0,5 (VOC)",
+    "H1: дообученный SigLIP остаётся выше крупных zero-shot моделей",
+    "H1: MobileCLIP проигрывает по качеству, но выигрывает по времени на кадр",
+    "H0: различия не превышают 1,0 п.п."
+  ],
+  "estimand": "средний AP@0,5 (VOC) по 600 кадрам QMUL-P для 47 брендов при 5 эталонах; детектор фиксирован (detector_new)",
+  "unit_of_analysis": "кадр (кластер), иерархически бренд",
+  "datasets": [
+    "qmul_p_new"
+  ],
+  "pipeline": {
+    "detector": "D2 (detector_new)",
+    "encoder": "E3 наш SigLIP | E7 CLIP ViT-L/14 | E8 SigLIP2 so400m | E9 MobileCLIP-S1",
+    "text": null,
+    "scoring": "S0, без порогов",
+    "calibration": null,
+    "synthetic": null,
+    "max_area_fraction": 0.9
+  },
+  "exemplars": [
+    5
+  ],
+  "shots": [],
+  "gallery_sizes": [],
+  "k_values": [],
+  "subgroups": [],
+  "seeds": [
+    7
+  ],
+  "metrics": [
+    "mAP@0.5 (VOC)",
+    "Recall@1 (GT)",
+    "sec_per_image"
+  ],
+  "statistics": {
+    "bootstrap_samples": 1000,
+    "ci": 0.95,
+    "cluster": "кадр"
+  },
+  "outputs": [
+    "summary.json",
+    "matrix.md"
+  ],
+  "notes": "OpenCLIP ViT-L/14 (LAION) не включён: на сервере оставалось 5,6 ГБ, а четыре модели требуют около 5,1 ГБ загрузок. CLIP ViT-L/14 уже мерили в прошлом проекте на 1 200 кадрах (mAP 0,399 при 0,591 с/кадр), здесь он повторяется в текущем протоколе. MobileCLIP — проверка дешёвой модели для поставки, а не кандидат на максимум качества.",
+  "conditions": {
+    "dataset": "QMUL-P, 600 кадров, 47 брендов / 56 вариантов",
+    "exemplars": 5,
+    "detector": "detector_new (QMUL, 4 000 кадров без брендов зачёта)",
+    "overlap": "бренды зачёта исключены из обучения детектора и кодировщика",
+    "hardware": "NVIDIA A10, torch 2.14.0+cu130, transformers 5.17",
+    "seed": 7
+  },
+  "models": [
+    "D2+E3+S0",
+    "D2+E7+S0",
+    "D2+E8+S0",
+    "D2+E9+S0"
+  ]
+}

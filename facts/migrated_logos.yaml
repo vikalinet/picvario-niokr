@@ -1,0 +1,311 @@
+# Перенесённые факты по логотипам.
+#
+# Числа взяты из `docs/report/_fragments/NTO_logos.md` и `НТО_1_этап.docx`
+# раннего контура этого проекта. Они нужны, чтобы перенести текст и таблицы в единый
+# отчёт без ручных чисел. Это результаты раннего контура этого проекта, а не текущие прогоны
+# этого репозитория: после полного перепрогона L01 они заменяются на
+# confirmed-факты из summary.json.
+#
+# Для компактности одна запись может содержать строку таблицы целиком
+# (`format: raw`). Это осознанный компромисс для перенесённого слоя: отдельные
+# confirmed-метрики будут заведены по одному значению.
+
+- id: LOG-LEG-100
+  kind: measurement
+  statement: "Полнота предложений OWL-ViT на контрольной выборке QMUL"
+  value: "68,7 %"
+  unit: text
+  format: raw
+  source: "docs/report/_fragments/NTO_logos.md, таблица 2"
+  status: migrated
+  scope: "QMUL, 1 200 изображений, K=10, IoU ≥ 0,5"
+  limitations: ["из раннего контура этого проекта", "не подтверждено L01"]
+  report_sections: ["4.2"]
+
+- id: LOG-LEG-101
+  kind: measurement
+  statement: "Полнота предложений дообученного Faster R-CNN и OWL-ViT по размерам"
+  value: "86,3 %; до 32 px — 70,4 %; у OWL-ViT до 32 px — 41,5 %"
+  unit: text
+  format: raw
+  source: "docs/report/_fragments/NTO_logos.md, таблица 2"
+  status: migrated
+  scope: "QMUL, 1 200 изображений, K=10, IoU ≥ 0,5"
+  limitations: ["из раннего контура этого проекта", "не подтверждено L01"]
+  report_sections: ["4.2"]
+
+- id: LOG-LEG-102
+  kind: measurement
+  statement: "Сквозная базовая схема на QMUL"
+  value: "mAP@0,5 (VOC) 45,5 %"
+  unit: text
+  format: raw
+  source: "docs/report/_fragments/NTO_logos.md, таблица 2"
+  status: migrated
+  scope: "QMUL, 600 изображений, 48 брендов, 3 эталона; run u_owlvit"
+  limitations: ["из раннего контура этого проекта", "не подтверждено L01"]
+  report_sections: ["4.2"]
+
+- id: LOG-LEG-103
+  kind: measurement
+  statement: "WBF и фиксированное правило оценки на QMUL"
+  value: "mAP@0,5 (VOC) 52,6 %"
+  unit: text
+  format: raw
+  source: "docs/report/_fragments/NTO_logos.md, таблица 2"
+  status: migrated
+  scope: "QMUL, 600 изображений, 48 брендов, 3 эталона; u_ens_wbf"
+  limitations: ["из раннего контура этого проекта", "не подтверждено L01"]
+  report_sections: ["4.2"]
+
+- id: LOG-LEG-104
+  kind: measurement
+  statement: "Лучшая исследовательская схема на отложенных брендах"
+  value: "mAP@0,5 (VOC) 62,9 %; Recall@1 по истинным рамкам 88,7 %"
+  unit: text
+  format: raw
+  source: "docs/report/_fragments/NTO_logos.md, таблица 2"
+  status: migrated
+  scope: "WBF + дообученный SigLIP на 258 других брендах, QMUL 600 изображений, 3 эталона"
+  limitations: ["не поставочная конфигурация", "из раннего контура этого проекта", "не подтверждено L01"]
+  report_sections: ["4.2"]
+
+- id: LOG-LEG-105
+  kind: measurement
+  statement: "Знакомые бренды в исследовательской конфигурации"
+  value: "mAP@0,5 79,3 %; при пересчёте как в сервисе — 78,3 %"
+  unit: text
+  format: raw
+  source: "docs/report/_fragments/NTO_logos.md, таблица 2"
+  status: migrated
+  scope: "детектор + дообученный SigLIP, 5 эталонов; знакомые бренды"
+  limitations: ["не полевой результат", "из раннего контура этого проекта", "не подтверждено L01"]
+  report_sections: ["4.2"]
+
+- id: LOG-LEG-106
+  kind: measurement
+  statement: "LogoDet-3K, 45 новых брендов"
+  value: "mAP@0,5 (VOC) 61,47 %"
+  unit: text
+  format: raw
+  source: "docs/report/_fragments/NTO_logos.md, таблица 2"
+  status: migrated
+  scope: "WBF + дообученные детектор и SigLIP, 3 эталона; 45 новых брендов"
+  limitations: ["ниже цели 0,78", "из раннего контура этого проекта", "не подтверждено L06"]
+  report_sections: ["4.2"]
+
+- id: LOG-LEG-110
+  kind: measurement
+  statement: "QMUL: одноступенчатый поиск по эталону"
+  value: "mAP@0,5 3,19 %; AP@0,75 2,38 %; COCO mAP 2,22 %; точность/полнота 0,45 %/58,86 %; FPR 1−P 99,55 %; доля кадров с ложной находкой 95% (19/20); ложных на кадр 205,98"
+  unit: text
+  format: raw
+  source: "docs/report/_fragments/NTO_logos.md, таблица 3"
+  status: migrated
+  scope: "QMUL, 100 кадров, 41 бренд, 1 эталон, 20 негативов; порог 0,05, top-K 10"
+  limitations: ["диагностическая постановка", "бренды выбраны по тестовой подвыборке", "20 негативов недостаточно для FPR"]
+  report_sections: ["4.2"]
+
+- id: LOG-LEG-111
+  kind: measurement
+  statement: "QMUL: двухступенчатая схема"
+  value: "mAP@0,5 32,41 %; AP@0,75 23,63 %; COCO mAP 20,81 %; точность/полнота 45,52 %/41,77 %; FPR 1−P 54,48 %; доля кадров с ложной находкой 0 % (0/20); ложных на кадр 0,79"
+  unit: text
+  format: raw
+  source: "docs/report/_fragments/NTO_logos.md, таблица 3"
+  status: migrated
+  scope: "QMUL, 100 кадров, 41 бренд, 1 эталон, 20 негативов; margin 0,10, logoness 0,015, top-K 10; max_area_fraction 0,6"
+  limitations: ["диагностическая постановка", "20 негативов недостаточно для FPR", "не production preset 0,9"]
+  report_sections: ["4.2"]
+
+- id: LOG-LEG-112
+  kind: measurement
+  statement: "FlickrLogos-47: одноступенчатый поиск по эталону"
+  value: "mAP@0,5 5,64 %; AP@0,75 4,74 %; COCO mAP 4,07 %; точность/полнота 0,44 %/39,85 %; FPR 1−P 99,56 %; доля кадров с ложной находкой 95% (19/20); ложных на кадр 234,03"
+  unit: text
+  format: raw
+  source: "docs/report/_fragments/NTO_logos.md, таблица 3"
+  status: migrated
+  scope: "FlickrLogos-47, 100 кадров, 45 брендов, 1 эталон, 20 негативов; порог 0,05, top-K 10"
+  limitations: ["диагностическая постановка", "бренды выбраны по тестовой подвыборке", "20 негативов недостаточно для FPR"]
+  report_sections: ["4.2"]
+
+- id: LOG-LEG-113
+  kind: measurement
+  statement: "FlickrLogos-47: двухступенчатая схема"
+  value: "mAP@0,5 40,43 %; AP@0,75 29,50 %; COCO mAP 25,70 %; точность/полнота 47,46 %/32,18 %; FPR 1−P 52,54 %; доля кадров с ложной находкой 0 % (0/20); ложных на кадр 0,93"
+  unit: text
+  format: raw
+  source: "docs/report/_fragments/NTO_logos.md, таблица 3"
+  status: migrated
+  scope: "FlickrLogos-47, 100 кадров, 45 брендов, 1 эталон, 20 негативов; margin 0,10, logoness 0,015, top-K 10; max_area_fraction 0,6"
+  limitations: ["диагностическая постановка", "20 негативов недостаточно для FPR", "не production preset 0,9"]
+  report_sections: ["4.2"]
+
+- id: LOG-LEG-120
+  kind: measurement
+  statement: "Внешняя проверка WBF на QMUL (контроль)"
+  value: "600 кадров / 1 011 объектов; 48 брендов / 3 эталона; mAP@0,5 79,27 %; точность/полнота 31,58 %/83,78 %; FPR 1−P 68,42 %; доля кадров с ложной находкой 37,98 %"
+  unit: text
+  format: raw
+  source: "docs/report/_fragments/NTO_logos.md, таблица 4"
+  status: migrated
+  scope: "серия 2026-10-27, max_area_fraction 0,6"
+  limitations: ["из раннего контура этого проекта", "не L06"]
+  report_sections: ["4.2"]
+
+- id: LOG-LEG-121
+  kind: measurement
+  statement: "Внешняя проверка WBF на FlickrLogos-47"
+  value: "1 402 кадра / 3 705 объектов; 47 брендов / 3 эталона; mAP@0,5 59,04 %; точность/полнота 35,07 %/67,02 %; FPR 1−P 64,93 %; доля кадров с ложной находкой 42,80 %"
+  unit: text
+  format: raw
+  source: "docs/report/_fragments/NTO_logos.md, таблица 4"
+  status: migrated
+  scope: "серия 2026-10-27, max_area_fraction 0,6"
+  limitations: ["из раннего контура этого проекта", "не L06"]
+  report_sections: ["4.2"]
+
+- id: LOG-LEG-122
+  kind: measurement
+  statement: "Внешняя проверка WBF на LogoDet-3K"
+  value: "1 000 кадров / 1 248 объектов; 48 брендов / 3 эталона (45 новых); mAP@0,5 61,76 %; точность/полнота 26,21 %/76,44 %; FPR 1−P 73,79 %; доля кадров с ложной находкой 19,19 %"
+  unit: text
+  format: raw
+  source: "docs/report/_fragments/NTO_logos.md, таблица 4"
+  status: migrated
+  scope: "серия 2026-10-27, max_area_fraction 0,6"
+  limitations: ["из раннего контура этого проекта", "не L06", "разметка набора неполна"]
+  report_sections: ["4.2"]
+
+- id: LOG-LEG-123
+  kind: measurement
+  statement: "LogoDet-3K, 45 новых брендов: WBF против базовой схемы"
+  value: "WBF: mAP 61,47 %, precision 24,81 %, recall 77,19 %, 1−P 75,19 %; базовая схема: mAP 53,25 %"
+  unit: text
+  format: raw
+  source: "docs/report/_fragments/NTO_logos.md, раздел 4.4"
+  status: migrated
+  scope: "45 новых брендов LogoDet-3K"
+  limitations: ["из раннего контура этого проекта", "не L06"]
+  report_sections: ["4.2"]
+
+- id: LOG-LEG-130
+  kind: measurement
+  statement: "FPR в трактовке «доля негативных кадров с ложной находкой»"
+  value: "1,8 % при полноте 69,8 %; проверено 495 фото без логотипов"
+  unit: text
+  format: raw
+  source: "docs/report/_fragments/NTO_logos.md, таблица 5"
+  status: migrated
+  scope: "контрольная постановка QMUL, негативы Unsplash"
+  limitations: ["негативы могут быть проще полевых", "из раннего контура этого проекта"]
+  report_sections: ["4.2", "4.8"]
+
+- id: LOG-LEG-131
+  kind: measurement
+  statement: "FPR в трактовке «1 − precision»"
+  value: "56,0 % при полноте 69,8 %"
+  unit: text
+  format: raw
+  source: "docs/report/_fragments/NTO_logos.md, таблица 5"
+  status: migrated
+  scope: "положительная контрольная выборка QMUL"
+  limitations: ["знаменатель FPR в ТЗ не определён", "из раннего контура этого проекта"]
+  report_sections: ["4.2", "4.8"]
+
+- id: LOG-LEG-132
+  kind: measurement
+  statement: "FPR на внешних наборах и при max_area_fraction 0,9"
+  value: "Flickr доля кадров с ложной находкой 42,80 %; LogoDet доля кадров с ложной находкой 19,19 %; LogoDet при 0,9: доля кадров с ложной находкой 19,19 %, 1−P 74,31 %"
+  unit: text
+  format: raw
+  source: "docs/report/_fragments/NTO_logos.md, раздел 4.4"
+  status: migrated
+  scope: "внешние наборы, серия 2026-10-27 и отдельный тест 0,9"
+  limitations: ["точки не сопоставимы напрямую", "из раннего контура этого проекта"]
+  report_sections: ["4.2", "4.8"]
+
+- id: LOG-LEG-140
+  kind: measurement
+  statement: "Статусы кадров и состав ошибок на QMUL"
+  value: "1 095 кадров; все объекты верно 40; часть верно 530; ничего не найдено 30; ложный тег на кадре без логотипа 188; чистый кадр без ложных тегов 307"
+  unit: text
+  format: raw
+  source: "docs/report/_fragments/NTO_logos.md, таблица 6"
+  status: migrated
+  scope: "сохранённые предсказания серии 2026-10-27"
+  limitations: ["из раннего контура этого проекта", "не L01"]
+  report_sections: ["4.5"]
+
+- id: LOG-LEG-141
+  kind: measurement
+  statement: "Статусы кадров и состав ошибок на FlickrLogos-47"
+  value: "1 902 кадра; все объекты верно 44; часть верно 1 327; ничего не найдено 31; ложный тег 214; чистый кадр 286"
+  unit: text
+  format: raw
+  source: "docs/report/_fragments/NTO_logos.md, таблица 6"
+  status: migrated
+  scope: "сохранённые предсказания серии 2026-10-27"
+  limitations: ["из раннего контура этого проекта", "не L01"]
+  report_sections: ["4.5"]
+
+- id: LOG-LEG-142
+  kind: measurement
+  statement: "Статусы кадров и состав ошибок на LogoDet-3K"
+  value: "1 495 кадров; все объекты верно 42; часть верно 790; ничего не найдено 168; ложный тег 95; чистый кадр 400"
+  unit: text
+  format: raw
+  source: "docs/report/_fragments/NTO_logos.md, таблица 6"
+  status: migrated
+  scope: "сохранённые предсказания серии 2026-10-27"
+  limitations: ["из раннего контура этого проекта", "не L01", "разметка неполна"]
+  report_sections: ["4.5"]
+
+- id: LOG-LEG-150
+  kind: measurement
+  statement: "Синтетические вклейки: внутренний и внешний эффект"
+  value: "AR@10 на QMUL 64,9 % → 72,6 %; на LogoDet-3K −2,6 п.п. для отдельного детектора и −1,4 п.п. в WBF"
+  unit: text
+  format: raw
+  source: "docs/report/_fragments/NTO_logos.md, раздел 4.4"
+  status: migrated
+  scope: "исследовательские конфигурации"
+  limitations: ["из раннего контура этого проекта", "не L09"]
+  report_sections: ["4.2"]
+
+- id: LOG-LEG-151
+  kind: measurement
+  statement: "Проба повышения разрешения фрагмента (не полноценный SAHI)"
+  value: "полнота 68,66 % → 78,78 %; <32 px 41,78 % → 69,46 %; 0,553 с на фрагмент"
+  unit: text
+  format: raw
+  source: "docs/report/_fragments/NTO_logos.md, раздел 4.4"
+  status: migrated
+  scope: "oracle-проба, объект гарантированно целиком в одном фрагменте"
+  limitations: ["оптимистичная верхняя оценка", "не end-to-end tiling", "устройство не зафиксировано"]
+  report_sections: ["4.2"]
+
+- id: LOG-LEG-152
+  kind: measurement
+  statement: "Скорость OWL-ViT в сквозном сервисном замере"
+  value: "0,18 с на кадр"
+  unit: text
+  format: raw
+  source: "docs/report/_fragments/NTO_logos.md, раздел 4.4"
+  status: migrated
+  scope: "A10, CUDA, 600 изображений"
+  limitations: ["не полная система на целевом оборудовании", "значение 0,208 с не подтверждено summary"]
+  report_sections: ["4.2"]
+
+- id: LOG-LEG-153
+  kind: measurement
+  statement: "Опубликованные значения на QMUL-OpenLogo для контекста"
+  value: "13,1 % open-set; 48,3 % closed-set; 61,9 % closed-set в обзоре"
+  unit: text
+  format: raw
+  source: "docs/report/_fragments/NTO_logos.md, раздел 4.3"
+  status: migrated
+  scope: "другие разбиения и протоколы"
+  limitations: ["не прямое сравнение с результатами проекта", "литературный контекст"]
+  report_sections: ["4.2"]

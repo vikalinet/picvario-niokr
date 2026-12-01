@@ -1,0 +1,47 @@
+{
+  "id": "L01",
+  "protocol_version": "v1",
+  "slug": "known_vs_new",
+  "status": "done",
+  "question": "Достигается ли целевая метрика mAP@0,5 >= 0,78 на знакомых брендах и каков разрыв на новых",
+  "hypotheses": [
+    "H1: known > new по mAP@0,5 (VOC) на одних и тех же кадрах",
+    "H1: разрыв между сценариями объясняется первой ступенью — предложениями областей"
+  ],
+  "estimand": "средний AP@0,5 (VOC) по 600 кадрам QMUL-P для 47 базовых брендов при регистрации по 5 эталонам",
+  "unit_of_analysis": "кадр (кластер), иерархически бренд",
+  "datasets": [
+    "qmul_p_known",
+    "qmul_p_new"
+  ],
+  "models": [
+    "D2+E2+S1",
+    "D2+E3+S1"
+  ],
+  "exemplars": [
+    5
+  ],
+  "seeds": [
+    7,
+    8
+  ],
+  "metrics": [
+    "mAP@0.5 (VOC)",
+    "precision",
+    "recall",
+    "FPPI",
+    "FPR",
+    "proposal_recall@0.5"
+  ],
+  "statistics": {
+    "bootstrap_samples": 10000,
+    "ci": 0.95,
+    "cluster": "кадр"
+  },
+  "outputs": [
+    "summary.json",
+    "figures/"
+  ],
+  "notes": "known: обе ступени видят бренды зачёта. new: бренды зачёта исключены из обучения обеих ступеней. Повтор на сиде 8: другие 600 кадров и эталоны; результаты в results/seed8, сводка в summary.json -> seeds.",
+  "domain": "logos"
+}

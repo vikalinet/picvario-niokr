@@ -1,0 +1,107 @@
+{
+  "experiment": "F04_rfw_transfer",
+  "domain": "faces",
+  "created_at": "2026-11-26T02:00:44+00:00",
+  "dataset": "RFW",
+  "protocol": "4 расы × 6 000 пар, 10 разбиений, FAR=1e-3",
+  "by_model": {
+    "M0": {
+      "label": "MobileFaceNet (buffalo_s)",
+      "pack": "buffalo_s",
+      "by_race": {
+        "African": {
+          "tar": 0.6813,
+          "far": 0.001,
+          "pairs": 6000,
+          "missing_faces": 0
+        },
+        "Asian": {
+          "tar": 0.6847,
+          "far": 0.001333,
+          "pairs": 6000,
+          "missing_faces": 0
+        },
+        "Caucasian": {
+          "tar": 0.845,
+          "far": 0.001,
+          "pairs": 6000,
+          "missing_faces": 0
+        },
+        "Indian": {
+          "tar": 0.8073,
+          "far": 0.001,
+          "pairs": 6000,
+          "missing_faces": 0
+        }
+      },
+      "tar_gap_pp": 16.37,
+      "tar_mean": 0.7546
+    },
+    "M1": {
+      "label": "ResNet50 (buffalo_l)",
+      "pack": "buffalo_l",
+      "by_race": {
+        "African": {
+          "tar": 0.9403,
+          "far": 0.001333,
+          "pairs": 6000,
+          "missing_faces": 0
+        },
+        "Asian": {
+          "tar": 0.947,
+          "far": 0.001,
+          "pairs": 6000,
+          "missing_faces": 0
+        },
+        "Caucasian": {
+          "tar": 0.9847,
+          "far": 0.001,
+          "pairs": 6000,
+          "missing_faces": 0
+        },
+        "Indian": {
+          "tar": 0.9437,
+          "far": 0.001,
+          "pairs": 6000,
+          "missing_faces": 0
+        }
+      },
+      "tar_gap_pp": 4.43,
+      "tar_mean": 0.9539
+    },
+    "M2": {
+      "label": "ResNet100 (antelopev2)",
+      "pack": "antelopev2",
+      "by_race": {
+        "African": {
+          "tar": 0.974,
+          "far": 0.001,
+          "pairs": 6000,
+          "missing_faces": 0
+        },
+        "Asian": {
+          "tar": 0.9617,
+          "far": 0.001,
+          "pairs": 6000,
+          "missing_faces": 0
+        },
+        "Caucasian": {
+          "tar": 0.9917,
+          "far": 0.001333,
+          "pairs": 6000,
+          "missing_faces": 0
+        },
+        "Indian": {
+          "tar": 0.9733,
+          "far": 0.001,
+          "pairs": 6000,
+          "missing_faces": 0
+        }
+      },
+      "tar_gap_pp": 3.0,
+      "tar_mean": 0.9752
+    }
+  },
+  "source": "experiments/faces/F04_rfw_transfer/results/rfw_results_a10.json",
+  "note": "предварительная независимая проверка: прямой прогон eval_rfw.py без run.py, поэтому run_id не присвоен. RFW размечает только расу, без пола. Абсолютную величину разрыва с BFW не сравнивать — сравнивается направление."
+}

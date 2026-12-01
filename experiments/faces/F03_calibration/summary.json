@@ -1,0 +1,90 @@
+{
+  "experiment": "F03_calibration",
+  "domain": "faces",
+  "created_at": "2026-11-23T18:47:41+00:00",
+  "primary_metric": "TAR@FAR=1e-3",
+  "by_model": {
+    "M0": {
+      "label": "MobileFaceNet (buffalo_s)",
+      "embedding": "emb_buffalo_s.npz",
+      "people": 800,
+      "by_mode": {
+        "global": {
+          "TAR": 0.8438,
+          "gap_pp": 18.05,
+          "FAR_ratio": 29.17
+        },
+        "calibrated": {
+          "TAR": 0.8229,
+          "gap_pp": 26.19,
+          "FAR_ratio": 1.23
+        },
+        "calibrated_anyneg": {
+          "TAR": 0.8492,
+          "gap_pp": 21.84,
+          "FAR_ratio": null
+        },
+        "fsn": {
+          "TAR": 0.8526,
+          "gap_pp": 19.37,
+          "FAR_ratio": 4.36
+        }
+      }
+    },
+    "M1": {
+      "label": "ResNet50 (buffalo_l)",
+      "embedding": "emb_buffalo_l.npz",
+      "people": 800,
+      "by_mode": {
+        "global": {
+          "TAR": 0.8976,
+          "gap_pp": 12.49,
+          "FAR_ratio": 21.37
+        },
+        "calibrated": {
+          "TAR": 0.8891,
+          "gap_pp": 15.74,
+          "FAR_ratio": 1.29
+        },
+        "calibrated_anyneg": {
+          "TAR": 0.8972,
+          "gap_pp": 14.14,
+          "FAR_ratio": null
+        },
+        "fsn": {
+          "TAR": 0.899,
+          "gap_pp": 12.63,
+          "FAR_ratio": 6.61
+        }
+      }
+    },
+    "M2": {
+      "label": "ResNet100 (antelopev2)",
+      "embedding": "emb_antelopev2.npz",
+      "people": 800,
+      "by_mode": {
+        "global": {
+          "TAR": 0.9056,
+          "gap_pp": 11.0,
+          "FAR_ratio": 27.55
+        },
+        "calibrated": {
+          "TAR": 0.902,
+          "gap_pp": 12.66,
+          "FAR_ratio": 1.23
+        },
+        "calibrated_anyneg": {
+          "TAR": 0.9062,
+          "gap_pp": 12.04,
+          "FAR_ratio": null
+        },
+        "fsn": {
+          "TAR": 0.9064,
+          "gap_pp": 11.13,
+          "FAR_ratio": 17.31
+        }
+      }
+    }
+  },
+  "note": "Калибровка не меняет эмбеддинги: сравниваются правила выбора порога. Общий порог — как в протоколе; порог на подгруппу выравнивает FAR, но может увеличить разрыв TAR; FSN — нормализация без меток групп."
+}

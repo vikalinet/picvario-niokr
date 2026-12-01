@@ -1,0 +1,42 @@
+{
+  "id": "F03",
+  "protocol_version": "v1",
+  "domain": "faces",
+  "slug": "calibration",
+  "status": "done",
+  "question": "Закрывает ли разрыв калибровка порога и нормализация оценок",
+  "hypotheses": [
+    "H3: порог на подгруппу (C1) снижает разрыв, но не до нуля",
+    "H3: Fair Score Normalization (C2) без меток группы даёт разрыв не больше, чем C1",
+    "H3: калибровка не роняет общий TAR больше, чем на 1 п.п."
+  ],
+  "estimand": "TAR@FAR=1e-3 и разрыв по подгруппам при трёх правилах калибровки",
+  "unit_of_analysis": "человек",
+  "datasets": [
+    "bfw"
+  ],
+  "models": [
+    "M1+DET0+A0+C0",
+    "M1+DET0+A0+C1",
+    "M1+DET0+A0+C2"
+  ],
+  "metrics": [
+    "TAR@FAR=1e-3",
+    "subgroup_gap_pp"
+  ],
+  "seeds": [
+    7,
+    8,
+    9
+  ],
+  "statistics": {
+    "bootstrap_samples": 10000,
+    "ci": 0.95,
+    "cluster": "человек"
+  },
+  "outputs": [
+    "summary.json",
+    "figures/"
+  ],
+  "notes": "Дорогой прогон: FSN требует кластеризации эмбеддингов. Запускать после F02."
+}

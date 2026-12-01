@@ -1,0 +1,54 @@
+{
+  "run_id": "20261120T090016Z_m0",
+  "experiment": "F02_subgroup_gap",
+  "experiment_id": "F02",
+  "domain": "faces",
+  "started_at": "2026-11-20T09:00:28+00:00",
+  "note": "F02_M0",
+  "command": [
+    "python",
+    "scripts/measure_faces.py",
+    "--experiment",
+    "experiments/faces/F02_subgroup_gap",
+    "--emb",
+    "work/bfw/emb_buffalo_s.npz",
+    "--pairs",
+    "data/raw/bfw/bfw-datatable.csv",
+    "--tag",
+    "f02_m0",
+    "--seed",
+    "7"
+  ],
+  "cwd": "/root/picvario-niokr",
+  "experiment_sha256": "d90fc2facf29863dc8016507817cab23e7e9a861d032534544757ab2edf87886",
+  "git": {
+    "git_commit": null,
+    "git_dirty": null,
+    "git_branch": null
+  },
+  "env": {
+    "python": "3.12.3",
+    "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cuda_visible_devices": null,
+    "torch": null,
+    "transformers": null,
+    "numpy": "2.5.4",
+    "PIL": "13.0.0",
+    "torch_cuda": null,
+    "gpu": null
+  },
+  "weights": [],
+  "status": "done",
+  "finished_at": "2026-11-20T09:00:40+00:00",
+  "exit_code": 0,
+  "artifacts": [
+    {
+      "file": "summary_f02_m0.json",
+      "bytes": 1784,
+      "sha256": "ea6b67102a83b072e0cb9443fd08fba0aa8893f0865722fadaa7311b654453f7",
+      "source": "summary_f02_m0.json"
+    }
+  ],
+  "log_sha256": "b992767a634c1f17aa8cd4ae3bb460dbf0ad50252825bbd7dd69312e44daac10"
+}

@@ -1,0 +1,973 @@
+{
+  "experiment": "L15_multimodal_search",
+  "domain": "logos",
+  "encoder": "models/siglip_ft_itii",
+  "frames": 596,
+  "regions": 4143,
+  "queries": 35,
+  "top_frame": 10,
+  "by_group": {
+    "visual": {
+      "queries": 27,
+      "text": {
+        "region_recall@10": 0.5926,
+        "region_recall@50": 0.8519,
+        "frame_recall@10": 0.8889,
+        "mrr@10": 0.3141
+      },
+      "visual": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 0.9259
+      },
+      "combined": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 0.9074
+      },
+      "random_frame_recall@10": 0.2828
+    },
+    "name": {
+      "queries": 8,
+      "text": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 0.7708
+      },
+      "visual": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 0.9375
+      },
+      "combined": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 0.9375
+      },
+      "random_frame_recall@10": 0.4111
+    }
+  },
+  "query_overlap": {
+    "mean": 0.2,
+    "max": 0.4
+  },
+  "skipped_queries": [],
+  "rows": [
+    {
+      "id": "v_adidas",
+      "brand": "adidas",
+      "type": "visual",
+      "text": {
+        "region_recall@10": 0.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 0.0,
+        "first_hit_rank": null
+      },
+      "visual": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      },
+      "combined": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      }
+    },
+    {
+      "id": "v_apple",
+      "brand": "apple",
+      "type": "visual",
+      "text": {
+        "region_recall@10": 0.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 0.0,
+        "first_hit_rank": null
+      },
+      "visual": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      },
+      "combined": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 0.5,
+        "first_hit_rank": 2
+      }
+    },
+    {
+      "id": "v_bmw",
+      "brand": "bmw",
+      "type": "visual",
+      "text": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 0.1,
+        "first_hit_rank": 10
+      },
+      "visual": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      },
+      "combined": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      }
+    },
+    {
+      "id": "v_cocacola",
+      "brand": "cocacola",
+      "type": "visual",
+      "text": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 0.5,
+        "first_hit_rank": 2
+      },
+      "visual": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      },
+      "combined": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      }
+    },
+    {
+      "id": "v_pepsi",
+      "brand": "pepsi",
+      "type": "visual",
+      "text": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      },
+      "visual": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 0.5,
+        "first_hit_rank": 2
+      },
+      "combined": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      }
+    },
+    {
+      "id": "v_mcdonalds",
+      "brand": "mcdonalds",
+      "type": "visual",
+      "text": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      },
+      "visual": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      },
+      "combined": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      }
+    },
+    {
+      "id": "v_starbucks",
+      "brand": "starbucks",
+      "type": "visual",
+      "text": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 0.5,
+        "first_hit_rank": 2
+      },
+      "visual": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      },
+      "combined": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      }
+    },
+    {
+      "id": "v_shell",
+      "brand": "shell",
+      "type": "visual",
+      "text": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 0.5,
+        "first_hit_rank": 2
+      },
+      "visual": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      },
+      "combined": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      }
+    },
+    {
+      "id": "v_dhl",
+      "brand": "dhl",
+      "type": "visual",
+      "text": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      },
+      "visual": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      },
+      "combined": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      }
+    },
+    {
+      "id": "v_fedex",
+      "brand": "fedex",
+      "type": "visual",
+      "text": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 0.5,
+        "first_hit_rank": 2
+      },
+      "visual": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      },
+      "combined": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      }
+    },
+    {
+      "id": "v_ups",
+      "brand": "ups",
+      "type": "visual",
+      "text": {
+        "region_recall@10": 0.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 0.0,
+        "first_hit_rank": null
+      },
+      "visual": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      },
+      "combined": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      }
+    },
+    {
+      "id": "v_ferrari",
+      "brand": "ferrari",
+      "type": "visual",
+      "text": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 0.125,
+        "first_hit_rank": 8
+      },
+      "visual": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      },
+      "combined": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      }
+    },
+    {
+      "id": "v_lacoste",
+      "brand": "lacoste",
+      "type": "visual",
+      "text": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 0.2,
+        "first_hit_rank": 5
+      },
+      "visual": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 0.5,
+        "first_hit_rank": 2
+      },
+      "combined": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 0.5,
+        "first_hit_rank": 2
+      }
+    },
+    {
+      "id": "v_chanel",
+      "brand": "chanel",
+      "type": "visual",
+      "text": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 0.1111111111111111,
+        "first_hit_rank": 9
+      },
+      "visual": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      },
+      "combined": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      }
+    },
+    {
+      "id": "v_guinness",
+      "brand": "guinness",
+      "type": "visual",
+      "text": {
+        "region_recall@10": 0.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 0.0,
+        "first_hit_rank": null
+      },
+      "visual": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 0.5,
+        "first_hit_rank": 2
+      },
+      "combined": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 0.5,
+        "first_hit_rank": 2
+      }
+    },
+    {
+      "id": "v_heineken",
+      "brand": "heineken",
+      "type": "visual",
+      "text": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 0.1111111111111111,
+        "first_hit_rank": 9
+      },
+      "visual": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      },
+      "combined": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      }
+    },
+    {
+      "id": "v_corona",
+      "brand": "corona",
+      "type": "visual",
+      "text": {
+        "region_recall@10": 0.0,
+        "region_recall@50": 0.0,
+        "frame_recall@10": 0.0,
+        "mrr@10": 0.0,
+        "first_hit_rank": null
+      },
+      "visual": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      },
+      "combined": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      }
+    },
+    {
+      "id": "v_stellaartois",
+      "brand": "stellaartois",
+      "type": "visual",
+      "text": {
+        "region_recall@10": 0.0,
+        "region_recall@50": 0.0,
+        "frame_recall@10": 0.0,
+        "mrr@10": 0.0,
+        "first_hit_rank": null
+      },
+      "visual": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      },
+      "combined": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      }
+    },
+    {
+      "id": "v_paulaner",
+      "brand": "paulaner",
+      "type": "visual",
+      "text": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 0.5,
+        "first_hit_rank": 2
+      },
+      "visual": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      },
+      "combined": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      }
+    },
+    {
+      "id": "v_milka",
+      "brand": "milka",
+      "type": "visual",
+      "text": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      },
+      "visual": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      },
+      "combined": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      }
+    },
+    {
+      "id": "v_rittersport",
+      "brand": "rittersport",
+      "type": "visual",
+      "text": {
+        "region_recall@10": 0.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 0.0,
+        "first_hit_rank": null
+      },
+      "visual": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      },
+      "combined": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      }
+    },
+    {
+      "id": "v_aldi",
+      "brand": "aldi",
+      "type": "visual",
+      "text": {
+        "region_recall@10": 0.0,
+        "region_recall@50": 0.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 0.0,
+        "first_hit_rank": null
+      },
+      "visual": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      },
+      "combined": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      }
+    },
+    {
+      "id": "v_texaco",
+      "brand": "texaco",
+      "type": "visual",
+      "text": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      },
+      "visual": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      },
+      "combined": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      }
+    },
+    {
+      "id": "v_kia",
+      "brand": "kia",
+      "type": "visual",
+      "text": {
+        "region_recall@10": 0.0,
+        "region_recall@50": 0.0,
+        "frame_recall@10": 0.0,
+        "mrr@10": 0.0,
+        "first_hit_rank": null
+      },
+      "visual": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      },
+      "combined": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 0.5,
+        "first_hit_rank": 2
+      }
+    },
+    {
+      "id": "v_hyundai",
+      "brand": "hyundai",
+      "type": "visual",
+      "text": {
+        "region_recall@10": 0.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 0.0,
+        "first_hit_rank": null
+      },
+      "visual": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      },
+      "combined": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      }
+    },
+    {
+      "id": "v_colgate",
+      "brand": "colgate",
+      "type": "visual",
+      "text": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 0.3333333333333333,
+        "first_hit_rank": 3
+      },
+      "visual": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      },
+      "combined": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      }
+    },
+    {
+      "id": "v_fosters",
+      "brand": "fosters",
+      "type": "visual",
+      "text": {
+        "region_recall@10": 0.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 0.0,
+        "first_hit_rank": null
+      },
+      "visual": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 0.5,
+        "first_hit_rank": 2
+      },
+      "combined": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 0.5,
+        "first_hit_rank": 2
+      }
+    },
+    {
+      "id": "n_cocacola",
+      "brand": "cocacola",
+      "type": "name",
+      "text": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      },
+      "visual": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      },
+      "combined": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      }
+    },
+    {
+      "id": "n_bmw",
+      "brand": "bmw",
+      "type": "name",
+      "text": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      },
+      "visual": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      },
+      "combined": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      }
+    },
+    {
+      "id": "n_starbucks",
+      "brand": "starbucks",
+      "type": "name",
+      "text": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 0.5,
+        "first_hit_rank": 2
+      },
+      "visual": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      },
+      "combined": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      }
+    },
+    {
+      "id": "n_adidas",
+      "brand": "adidas",
+      "type": "name",
+      "text": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      },
+      "visual": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      },
+      "combined": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      }
+    },
+    {
+      "id": "n_shell",
+      "brand": "shell",
+      "type": "name",
+      "text": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      },
+      "visual": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      },
+      "combined": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      }
+    },
+    {
+      "id": "n_ferrari",
+      "brand": "ferrari",
+      "type": "name",
+      "text": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      },
+      "visual": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      },
+      "combined": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      }
+    },
+    {
+      "id": "n_pepsi",
+      "brand": "pepsi",
+      "type": "name",
+      "text": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 0.5,
+        "first_hit_rank": 2
+      },
+      "visual": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 0.5,
+        "first_hit_rank": 2
+      },
+      "combined": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 0.5,
+        "first_hit_rank": 2
+      }
+    },
+    {
+      "id": "n_dhl",
+      "brand": "dhl",
+      "type": "name",
+      "text": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 0.16666666666666666,
+        "first_hit_rank": 6
+      },
+      "visual": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      },
+      "combined": {
+        "region_recall@10": 1.0,
+        "region_recall@50": 1.0,
+        "frame_recall@10": 1.0,
+        "mrr@10": 1.0,
+        "first_hit_rank": 1
+      }
+    }
+  ],
+  "note": "Попадание — область перекрывает рамку нужного бренда при IoU≥0,5. Потолок ограничен полнотой предложений первой ступени."
+}

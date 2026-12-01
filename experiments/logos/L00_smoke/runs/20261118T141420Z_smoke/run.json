@@ -1,0 +1,46 @@
+{
+  "run_id": "20261118T141420Z_smoke",
+  "experiment": "L00_smoke",
+  "experiment_id": "L00",
+  "domain": "logos",
+  "started_at": "2026-11-18T14:14:21+00:00",
+  "note": "дымовой тест, 20 кадров",
+  "command": [
+    "python",
+    "scripts/run_experiment_real.py",
+    "--top-k",
+    "10",
+    "--exemplars",
+    "1",
+    "--limit",
+    "20",
+    "--tag",
+    "smoke"
+  ],
+  "cwd": "D:\\luita\\Projects\\picvario-niokr",
+  "code_sha256": "8c83bb29bb11bf234217fa4c2df0d012fc8a439dfd347377a73cd789358123a1",
+  "experiment_sha256": "87e2de1e2902175dc93f01bdc05a4235a6ab7965b9648c0a6001de16f73fa4b3",
+  "git": {
+    "git_commit": null,
+    "git_dirty": null,
+    "git_branch": null
+  },
+  "env": {
+    "python": "3.13.7",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "cuda_visible_devices": null,
+    "torch": null,
+    "transformers": null,
+    "numpy": "2.3.4",
+    "PIL": "12.0.0",
+    "torch_cuda": null,
+    "gpu": null
+  },
+  "weights": [],
+  "status": "failed",
+  "finished_at": "2026-11-18T14:14:21+00:00",
+  "exit_code": 1,
+  "artifacts": [],
+  "log_sha256": "6815d561af8c62e5affe5c8763ad595765ea27e66abbc5ad1b35ef2afe378423"
+}

@@ -1,0 +1,72 @@
+/* Общие стили поверх Mantine. Компонентные стили — в CSS-модулях рядом с
+   компонентами; сюда только то, что касается всей страницы. */
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+kbd {
+  font-family: var(--mantine-font-family-monospace);
+  font-size: 0.8em;
+  padding: 1px 5px;
+  border: 1px solid var(--mantine-color-default-border);
+  border-radius: 3px;
+}
+
+/* Рамки детекции лиц — HTML/CSS поверх <img>, не впечатаны в картинку: не едут
+   при любом масштабе, подпись (имя) обновляется мгновенно. См. FrameBox.tsx. */
+.framebox {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+}
+.framebox img {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  border-radius: 8px;
+  border: 1px solid var(--mantine-color-default-border);
+  background: #111;
+  cursor: zoom-in;
+}
+.framebox .bbox {
+  position: absolute;
+  border: 2px solid var(--mantine-color-brand-6);
+  border-radius: 3px;
+  box-sizing: border-box;
+}
+.framebox .bbox.unmatched {
+  border-color: var(--mantine-color-red-6);
+}
+.framebox .bbox .tag {
+  display: none;
+  position: absolute;
+  left: 0;
+  top: -20px;
+  background: var(--mantine-color-brand-6);
+  color: #04201f;
+  font-size: 11px;
+  line-height: 1.4;
+  padding: 1px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.framebox .bbox.unmatched .tag {
+  background: var(--mantine-color-red-6);
+  color: #2a0a0a;
+}
+.framebox .bbox:hover {
+  z-index: 2;
+}
+.framebox .bbox:hover .tag {
+  display: block;
+}
+.framebox.zoomed img {
+  max-width: min(94vw, 1200px);
+  max-height: 85vh;
+  width: auto;
+  cursor: zoom-out;
+}

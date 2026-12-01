@@ -1,0 +1,64 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Обёртка области и панели выбранной рамки: панель лежит поверх области, но
+   вне её — чтобы щелчки по панели не рисовали и не выбирали рамки. */
+.viewport {
+  position: relative;
+}
+
+.panel {
+  position: absolute;
+  z-index: 2;
+}
+
+/* Видимая область: кадр внутри неё увеличивается и сдвигается, сама область
+   остаётся на месте. Высота задана, чтобы при увеличении не росла страница. */
+.area {
+  position: relative;
+  overflow: hidden;
+  height: 72vh;
+  min-height: 360px;
+  border-radius: var(--mantine-radius-sm);
+  background:
+    repeating-conic-gradient(var(--mantine-color-default-hover) 0 25%, transparent 0 50%) 0 0 / 20px 20px;
+  user-select: none;
+  touch-action: none;
+}
+
+/* Размер и положение картинки задаются из кода; transform-origin в левом
+   верхнем углу, чтобы сдвиг совпадал с расчётом координат. */
+.image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none;
+  transform-origin: 0 0;
+  image-rendering: auto;
+  pointer-events: none;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Пока новый кадр не загрузился: вместо старой картинки с чужими рамками —
+   спиннер по центру области. */
+.loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.hud {
+  font-size: var(--mantine-font-size-xs);
+  color: var(--mantine-color-dimmed);
+}

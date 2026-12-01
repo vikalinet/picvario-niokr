@@ -1,0 +1,54 @@
+{
+  "run_id": "20261120T090556Z_f07_m0_pc",
+  "experiment": "F07_quantization",
+  "experiment_id": "F07",
+  "domain": "faces",
+  "started_at": "2026-11-20T09:05:56+00:00",
+  "note": "F07_f07_m0_pc",
+  "command": [
+    "python",
+    "scripts/measure_faces.py",
+    "--experiment",
+    "experiments/faces/F07_quantization",
+    "--emb",
+    "work/bfw/emb_buffalo_s_int8_pc.npz",
+    "--pairs",
+    "data/raw/bfw/bfw-datatable.csv",
+    "--tag",
+    "f07_m0_pc",
+    "--seed",
+    "7"
+  ],
+  "cwd": "/root/picvario-niokr",
+  "experiment_sha256": "ebf91ba5fef767dbc8f1cc93d6766ab1955b5cca7eded94ac870d49a72e022f9",
+  "git": {
+    "git_commit": null,
+    "git_dirty": null,
+    "git_branch": null
+  },
+  "env": {
+    "python": "3.12.3",
+    "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cuda_visible_devices": null,
+    "torch": null,
+    "transformers": null,
+    "numpy": "2.5.4",
+    "PIL": "13.0.0",
+    "torch_cuda": null,
+    "gpu": null
+  },
+  "weights": [],
+  "status": "done",
+  "finished_at": "2026-11-20T09:06:07+00:00",
+  "exit_code": 0,
+  "artifacts": [
+    {
+      "file": "summary_f07_m0_pc.json",
+      "bytes": 1792,
+      "sha256": "ad0eb1563a230176aa2ed35a8a3032e6c2b0d29455799b819417a80e4eb718f7",
+      "source": "summary_f07_m0_pc.json"
+    }
+  ],
+  "log_sha256": "1c913201f16db128be0fc75e6b9ae01375205c20e603daf61289c2d835b879ef"
+}

@@ -1,0 +1,201 @@
+{
+  "_description": "Тип и короткое описание вида логотипа для 48 брендов контрольной выборки. Составлено 09.10.2026 по трём эталонам каждого бренда (subset_manifest.json, exemplars) — так, как описал бы логотип оператор при регистрации бренда: форма, цвет, видимые надписи. Тип: symbol — знак без слов; text — надпись (словесный знак); combo — знак вместе с надписью. Описания — по-английски: на английском обучен текстовый кодировщик SigLIP. Используется в экспериментах с текстовым признаком бренда.",
+  "brands": {
+    "adidas": {
+      "type": "combo",
+      "description": "three-leaf trefoil with three horizontal stripes above the lowercase word adidas"
+    },
+    "aldi": {
+      "type": "combo",
+      "description": "blue square with a stylized letter A of diagonal stripes, orange and yellow border, white word ALDI"
+    },
+    "apple": {
+      "type": "symbol",
+      "description": "solid apple silhouette with a bite taken out of the right side and a leaf on top"
+    },
+    "becks": {
+      "type": "combo",
+      "description": "beer bottle label with a red key shield above the bold word BECK'S on a white band, green or silver label"
+    },
+    "bmw": {
+      "type": "symbol",
+      "description": "round black ring badge with a circle quartered in blue and white"
+    },
+    "canon": {
+      "type": "text",
+      "description": "the word Canon in heavy red or white serif letters"
+    },
+    "carlsberg": {
+      "type": "text",
+      "description": "green flowing script word Carlsberg with a small crown above, on white or green"
+    },
+    "caterpillar": {
+      "type": "text",
+      "description": "bold black letters CAT with a yellow triangle under the A"
+    },
+    "chanel": {
+      "type": "symbol",
+      "description": "interlocked double C letters, black on white or white on black"
+    },
+    "chanel_text": {
+      "type": "text",
+      "description": "the word CHANEL in wide black sans-serif capital letters"
+    },
+    "chimay": {
+      "type": "combo",
+      "description": "beer label with a small shield crest above the bold white word CHIMAY on red or blue"
+    },
+    "cocacola": {
+      "type": "text",
+      "description": "white flowing cursive script Coca-Cola on a red background"
+    },
+    "colgate": {
+      "type": "text",
+      "description": "white italic word Colgate on a red background"
+    },
+    "corona": {
+      "type": "combo",
+      "description": "beer label with a crown, dark blue serif word Corona Extra and a yellow badge"
+    },
+    "dhl": {
+      "type": "text",
+      "description": "red italic letters DHL with red speed lines on a yellow background"
+    },
+    "erdinger": {
+      "type": "combo",
+      "description": "round crest with a wheat sheaf and red ring, the word ERDINGER in blue capitals"
+    },
+    "esso": {
+      "type": "text",
+      "description": "red word Esso inside a blue oval outline on white"
+    },
+    "fedex": {
+      "type": "text",
+      "description": "bold word FedEx with Fed in purple and Ex in orange"
+    },
+    "ferrari": {
+      "type": "symbol",
+      "description": "black prancing horse on a yellow shield with green white red stripes on top"
+    },
+    "ford": {
+      "type": "text",
+      "description": "white cursive word Ford inside a blue oval with a silver border"
+    },
+    "fosters": {
+      "type": "symbol",
+      "description": "large red letter F inside a gold oval ring on a blue background"
+    },
+    "google": {
+      "type": "text",
+      "description": "the word Google in serif letters, blue red yellow green or grey"
+    },
+    "guinness": {
+      "type": "combo",
+      "description": "golden harp above the word GUINNESS in tall white or cream letters on black"
+    },
+    "heineken": {
+      "type": "combo",
+      "description": "beer label with a small red star and the word Heineken in a white banner, green label"
+    },
+    "heineken_text": {
+      "type": "text",
+      "description": "the word Heineken in white bold letters with a slight smile curve, on green or dark red"
+    },
+    "hp": {
+      "type": "text",
+      "description": "white circle with slanted lowercase letters hp on a blue background"
+    },
+    "hyundai": {
+      "type": "symbol",
+      "description": "small silver chrome oval with a slanted italic letter H"
+    },
+    "intel": {
+      "type": "text",
+      "description": "lowercase word intel inside a blue swoosh oval"
+    },
+    "kia": {
+      "type": "text",
+      "description": "the letters KIA in bold capitals inside a black or red oval"
+    },
+    "lacoste": {
+      "type": "symbol",
+      "description": "small green crocodile with open red mouth, sometimes above the word LACOSTE"
+    },
+    "mcdonalds": {
+      "type": "symbol",
+      "description": "golden yellow double arch letter M, on red or on a building"
+    },
+    "mercedesbenz": {
+      "type": "symbol",
+      "description": "silver three-pointed star inside a circle"
+    },
+    "milka": {
+      "type": "text",
+      "description": "white rounded script word Milka on a purple background, sometimes with a lilac cow"
+    },
+    "nike": {
+      "type": "symbol",
+      "description": "single curved swoosh checkmark, white on a dark color or pink"
+    },
+    "nivea": {
+      "type": "text",
+      "description": "white word NIVEA in bold capitals on a dark blue circle"
+    },
+    "nvidia": {
+      "type": "symbol",
+      "description": "green square with a white spiral eye shape"
+    },
+    "paulaner": {
+      "type": "combo",
+      "description": "round badge with a bearded monk portrait on red, ring with the words PAULANER MUNCHEN in gold"
+    },
+    "pepsi": {
+      "type": "symbol",
+      "description": "round globe split into red top and blue bottom by a white wave"
+    },
+    "puma": {
+      "type": "symbol",
+      "description": "silhouette of a leaping puma cat, black or white on red"
+    },
+    "rittersport": {
+      "type": "combo",
+      "description": "square label with blue script Ritter above blue capitals SPORT, white or yellow"
+    },
+    "shell": {
+      "type": "symbol",
+      "description": "yellow scallop seashell with a red outline"
+    },
+    "singha": {
+      "type": "combo",
+      "description": "beer label with a golden mythical lion and the word SINGHA in gold capitals"
+    },
+    "starbucks": {
+      "type": "combo",
+      "description": "green or black circle with a crowned two-tailed siren and the words STARBUCKS COFFEE around it"
+    },
+    "stellaartois": {
+      "type": "combo",
+      "description": "red and gold ornate label with a horn on top and white capitals STELLA ARTOIS"
+    },
+    "t-mobile": {
+      "type": "combo",
+      "description": "magenta letter T with small magenta squares and the word Mobile"
+    },
+    "texaco": {
+      "type": "symbol",
+      "description": "red star with a white letter T inside a white circle, sometimes with the word TEXACO"
+    },
+    "tsingtao": {
+      "type": "combo",
+      "description": "round red and blue badge with a pavilion over waves, red banner with the word TSINGTAO"
+    },
+    "ups": {
+      "type": "combo",
+      "description": "brown shield with gold lowercase letters ups"
+    },
+    "volkswagen": {
+      "type": "symbol",
+      "description": "round badge with the letter V above the letter W, blue and white or chrome"
+    }
+  }
+}

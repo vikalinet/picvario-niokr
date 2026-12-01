@@ -1,0 +1,52 @@
+{
+  "experiment": "L11_gallery_scale",
+  "domain": "logos",
+  "created_at": "2026-11-24T00:48:17Z",
+  "seed": 8,
+  "frames": 600,
+  "scenario": "new",
+  "by_size": {
+    "47": {
+      "brands": 47,
+      "mAP@0.5": 0.5571,
+      "predictions": 4169,
+      "findings_per_frame": 6.948,
+      "sec_per_image_detection_and_embedding": 0.0972,
+      "sec_matching": 0.07
+    },
+    "500": {
+      "brands": 500,
+      "mAP@0.5": 0.555,
+      "predictions": 4169,
+      "findings_per_frame": 6.948,
+      "sec_per_image_detection_and_embedding": 0.0972,
+      "sec_matching": 0.12
+    },
+    "2000": {
+      "brands": 2000,
+      "mAP@0.5": 0.5528,
+      "predictions": 4169,
+      "findings_per_frame": 6.948,
+      "sec_per_image_detection_and_embedding": 0.0972,
+      "sec_matching": 0.13
+    },
+    "12140": {
+      "brands": 12140,
+      "mAP@0.5": 0.5445,
+      "predictions": 4169,
+      "findings_per_frame": 6.948,
+      "sec_per_image_detection_and_embedding": 0.0972,
+      "sec_matching": 0.79
+    }
+  },
+  "note": "Запросы — одни и те же кадры QMUL; меняется только число брендов в галерее. Текстовые признаки не подключены; mAP@0,5 по брендам QMUL, классы OSLD — отвлекающие.",
+  "bootstrap_first_vs_last": {
+    "first_size": 47,
+    "last_size": 12140,
+    "samples": 1000,
+    "mean": -0.0129,
+    "p2_5": -0.024,
+    "p97_5": -0.0038,
+    "share_better": 0.004
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "id": "L08",
+  "protocol_version": "v1",
+  "domain": "logos",
+  "slug": "operations",
+  "status": "done",
+  "question": "FPR, верхний предел площади и скорость в рабочей точке",
+  "hypotheses": [
+    "H1: FPR в толковании «доля чистых фото с находкой» не выше 2 %",
+    "H1: FPR = 1 − precision заметно выше и не укладывается в 2 %",
+    "H1: max_area 0,9 повышает mAP, не увеличивая FPR_photo выше 2 %"
+  ],
+  "estimand": "FPR_photo и FPR=1−precision, mAP@0,5 и секунды на кадр на 600 кадрах QMUL-P и 501 чистом фото",
+  "unit_of_analysis": "кадр",
+  "datasets": [
+    "qmul_p",
+    "negatives_500"
+  ],
+  "pipeline": {
+    "detector": "D2 Faster R-CNN без брендов зачёта",
+    "encoder": "E3ft SigLIP без брендов зачёта",
+    "text": "T1 название бренда как текстовый признак",
+    "scoring": "S1: близость + уверенность детектора + текстовый фильтр",
+    "calibration": "C1: порог 1,3 из L01",
+    "synthetic": null,
+    "max_area_fraction": 0.9
+  },
+  "exemplars": [
+    5
+  ],
+  "shots": [
+    1,
+    3,
+    5
+  ],
+  "gallery_sizes": [],
+  "k_values": [],
+  "subgroups": [],
+  "seeds": [
+    7,
+    8,
+    9
+  ],
+  "metrics": [
+    "mAP@0.5 (VOC)",
+    "FPR_photo",
+    "FPR_1_minus_precision",
+    "sec_per_image"
+  ],
+  "statistics": {
+    "bootstrap_samples": 10000,
+    "ci": 0.95,
+    "cluster": "кадр"
+  },
+  "outputs": [
+    "summary.json",
+    "figures/"
+  ],
+  "notes": "Два толкования FPR: 1−precision на QMUL и доля чистых фото с находкой на picsum. max_area 0,6 и 0,9.",
+  "models": [
+    "D2+E3+S1"
+  ],
+  "factors": {
+    "max_area_fraction": [
+      0.6,
+      0.9
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "run_id": "20261120T085335Z_seed7",
+  "experiment": "F02_subgroup_gap",
+  "experiment_id": "F02",
+  "domain": "faces",
+  "started_at": "2026-11-20T08:53:35+00:00",
+  "note": "F02: subgroup_gap",
+  "command": [
+    "python",
+    "scripts/measure_faces.py",
+    "--experiment",
+    "experiments/faces/F02_subgroup_gap",
+    "--seed",
+    "7"
+  ],
+  "cwd": "/root/picvario-niokr",
+  "experiment_sha256": "d90fc2facf29863dc8016507817cab23e7e9a861d032534544757ab2edf87886",
+  "git": {
+    "git_commit": null,
+    "git_dirty": null,
+    "git_branch": null
+  },
+  "env": {
+    "python": "3.12.3",
+    "platform": "Linux-6.8.0-147-generic-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cuda_visible_devices": null,
+    "torch": null,
+    "transformers": null,
+    "numpy": "2.5.4",
+    "PIL": "13.0.0",
+    "torch_cuda": null,
+    "gpu": null
+  },
+  "weights": [],
+  "status": "done",
+  "finished_at": "2026-11-20T08:53:47+00:00",
+  "exit_code": 0,
+  "artifacts": [
+    {
+      "file": "summary_f02.json",
+      "bytes": 1787,
+      "sha256": "53ce141826aa03ec56a519e8aac05181e87dbd72e03594289549f0da63b1cff3",
+      "source": "summary_f02.json"
+    }
+  ],
+  "log_sha256": "9a7d77d3dec310418d27bfba409d6c45f99c4b915fee7a96ec8a27f48b20d1d2"
+}

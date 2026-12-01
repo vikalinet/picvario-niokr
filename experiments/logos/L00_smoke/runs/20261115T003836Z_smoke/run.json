@@ -1,0 +1,70 @@
+{
+  "run_id": "20261115T003836Z_smoke",
+  "experiment": "E00_smoke",
+  "experiment_id": "E00",
+  "started_at": "2026-11-15T00:38:36+00:00",
+  "note": "дымовой тест, 20 кадров",
+  "command": [
+    "python",
+    "scripts/run_experiment_real.py",
+    "--top-k",
+    "10",
+    "--exemplars",
+    "1",
+    "--limit",
+    "20",
+    "--tag",
+    "smoke"
+  ],
+  "cwd": "/root/projects/picvario-logo-niokr",
+  "code_sha256": "8c83bb29bb11bf234217fa4c2df0d012fc8a439dfd347377a73cd789358123a1",
+  "experiment_sha256": "14e7bcdd1e11b3cb650c4cbbc3e031fea91a7fac4c065411349f58cb7f9b4a3e",
+  "git": {
+    "git_commit": null,
+    "git_dirty": null,
+    "git_branch": null
+  },
+  "env": {
+    "python": "3.12.3",
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cuda_visible_devices": null,
+    "torch": "2.4.1+cpu",
+    "transformers": "4.44.2",
+    "numpy": "2.1.3",
+    "PIL": "11.0.0",
+    "torch_cuda": null,
+    "gpu": null
+  },
+  "weights": [],
+  "status": "done",
+  "finished_at": "2026-11-15T00:39:24+00:00",
+  "exit_code": 0,
+  "artifacts": [
+    {
+      "file": "summary_smoke.json",
+      "bytes": 7487,
+      "sha256": "8959527a3c8a4d08424c993ab280cd2cdd02c9c6af849980d8defe7eb5c44ec6",
+      "source": "summary_smoke.json"
+    },
+    {
+      "file": "predictions_smoke.json",
+      "bytes": 20347,
+      "sha256": "72cb804af76ad345de0995c6197af57a83996bcda51079d17dfa0052c3c9ea35",
+      "source": "predictions_smoke.json"
+    },
+    {
+      "file": "diagnostics_smoke.json",
+      "bytes": 13688,
+      "sha256": "dae432a3431080d5776481cb4d8ab6f1acec56fcac8bc0debd817efb5a232ef6",
+      "source": "diagnostics_smoke.json"
+    },
+    {
+      "file": "truth_smoke.json",
+      "bytes": 3166,
+      "sha256": "b4b0b6e2d7eb02458906db3e0477f8ecc1ab4ecc006b9f302a39c661cd135405",
+      "source": "truth_smoke.json"
+    }
+  ],
+  "log_sha256": "b381e426e95f9fd75973c5c580007064c01bc0402c1a50df486df55f8728dc06"
+}
