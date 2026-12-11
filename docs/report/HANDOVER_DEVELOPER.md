@@ -61,7 +61,8 @@ FlickrLogos-47, LogoDet-3K, OSLD, BFW, RFW и синтетике ЮАР. Пол�
 Исходники отчёта:
 
 - `docs/report/NTO.md` — основной текст НТО;
-- `docs/report/PMI_TEMPLATE.md` — ПМИ;
+- `docs/report/PROGRAM_AND_METHOD.md` — ПМИ;
+- `docs/report/PMI_TEMPLATE.md` — шаблон для отдельной сборки `build_pmi_from_template.py`;
 - `docs/reproducibility/REPRO_PROTOCOL.md` — параметры воспроизведения;
 - `docs/report/GLOSSARY.md` — термины и сокращения;
 - `facts/*.yaml` — реестр фактов; новые абляции в `facts/ablations.yaml`;
@@ -157,7 +158,9 @@ python scripts/report/build.py
 
 ## 7. Как дорабатывать отчёт
 
-1. Правка текста — `docs/report/NTO.md` или `PMI_TEMPLATE.md`.
+Краткая памятка для правки формулировок и стиля — `docs/report/EDITING.md`.
+
+1. Правка текста — `docs/report/NTO.md` или `PROGRAM_AND_METHOD.md` (ПМИ).
 2. Новое число — факт в `facts/*.yaml` + `sync.py` + `render.py`.
 3. Новый график — функция в `make_figures.py`, запуск, затем `[[CAPTION]]` и
    `![...](figures/...)` в НТО.
