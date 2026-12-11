@@ -1,0 +1,31 @@
+# В контекст сборки образа не отдаём ничего, что сервис не читает: данные,
+# веса, окружения и артефакты сборки. Образ собирается из src/, config/,
+# scripts/ (часть) и frontend/.
+.git
+.github
+.gitignore
+.pre-commit-config.yaml
+.opencode
+.pytest_cache
+.venv
+.venv_demo
+**/__pycache__
+**/*.pyc
+
+# Интерфейс: node_modules и промежуточные артефакты Next в образ не входят,
+# этап сборки regenerate'ит out/ сам.
+frontend/node_modules
+frontend/.next
+frontend/out
+
+# Данные и веса: датасеты (data/raw ~десятки ГБ), дообученные веса и рабочие
+# каталоги монтируются или подтягиваются в рантайме, в образе им не место.
+data/*
+!data/manifests
+models/
+work/
+experiments/
+reports/
+docs/
+_bs/
+tools/

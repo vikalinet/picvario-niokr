@@ -73,6 +73,7 @@ function Shell({ children }: { children: React.ReactNode }) {
         <Divider my="xs" />
         {/* Лица — второй домен того же приложения, отдельный раздел. */}
         <NavLink component={Link} href="/faces" label="Лица" description="модуль B: галерея, поиск, видео" onClick={close} />
+        <NavLink component={Link} href="/search" label="Объединённый поиск" description="лица и логотипы на одном кадре" onClick={close} />
         <NavLink component={Link} href="/" label="Все разделы" onClick={close} />
       </AppShell.Navbar>
 

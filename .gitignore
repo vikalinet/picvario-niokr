@@ -69,6 +69,15 @@ docs/report/**/COMMENTS*.md
 # Рабочие TODO-списки ведутся локально, не публикуются.
 TODO_*.md
 
+# Личные материалы и черновики — только локально (work/), не в репозитории.
+REPO_REVIEW*.md
+docs/**/APPLICATION_MA*
+docs/**/one_pager*.md
+
+# Секреты стенда: .env создаётся из .env.example и не коммитится.
+deploy/cvlab/.env
+**/.env
+
 # Служебное
 _tmp_*
 *.log

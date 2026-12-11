@@ -1,0 +1,116 @@
+# Стенд cvlab.kalinet.tech: сервис (логотипы + лица) и база PostgreSQL.
+#
+#   cp deploy/cvlab/.env.example deploy/cvlab/.env   # и задать пароль
+#   docker compose -f deploy/cvlab/docker-compose.yml up -d --build
+#
+# Сервис — http://127.0.0.1:8078/app/ ; наружу его выдаёт общий nginx-прокси
+# (см. scripts/deploy/cvlab-nginx.sh), порты привязаны к 127.0.0.1.
+
+name: cvlab
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    # Локальный alias для подключения приложения. Короткое имя `postgres`
+    # может столкнуться с сервисом другого проекта в общей сети, поэтому имя
+    # проекта используется и в адресе базы, и здесь.
+    networks:
+      default:
+        aliases:
+          - cvlab-postgres
+    environment:
+      POSTGRES_DB: cvlab
+      POSTGRES_USER: cvlab
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?задайте POSTGRES_PASSWORD в deploy/cvlab/.env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    # Наружу — только на локальный адрес машины: для резервных копий (pg_dump)
+    # и для доступа с сервера без Docker. Из сети ни сервис, ни база не видны.
+    ports:
+      - "127.0.0.1:${POSTGRES_HOST_PORT:-5434}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cvlab -d cvlab"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build:
+      context: ../..
+      dockerfile: deploy/cvlab/Dockerfile
+    restart: unless-stopped
+    # Сервер общий с другим проектом и без GPU, и без запаса по памяти:
+    # с загруженными детектором и энкодером приложение занимает ~1.6 ГиБ.
+    # Потолок страхует соседа от OOM, если модель разовьётся, и оставляет
+    # ядро прокси и postgres под другие задачи.
+    mem_limit: 2g
+    cpus: 3.0
+    depends_on:
+      postgres:
+        condition: service_healthy
+    # proxy-net — общая сеть с nginx-прокси (создаётся один раз на сервере:
+    # `docker network create proxy-net`). Прокси ходит к сервису по имени
+    # cvlab-app, а не через 127.0.0.1: контейнер видит шлюз, а не localhost.
+    networks:
+      default:
+      proxy-net:
+        aliases:
+          - cvlab-app
+    environment:
+      LOGO_DATABASE_URL: postgresql+psycopg://cvlab:${POSTGRES_PASSWORD}@cvlab-postgres:5432/cvlab
+      # База демо-сервиса (зарегистрированные бренды, результаты проверки) по
+      # умолчанию живёт в SQLite — на стенде это потеря данных при пересборке
+      # образа, поэтому переводим её на тот же Postgres.
+      LOGO_GALLERY_DATABASE_URL: postgresql+psycopg://cvlab:${POSTGRES_PASSWORD}@cvlab-postgres:5432/cvlab
+      LOGO_DATASET_DIR: /data
+      # Локальное хранение файлов набора; S3 (Beget Object Storage) включается
+      # ниже, если решим вынести файлы из контейнера.
+      LOGO_STORAGE: ${LOGO_STORAGE:-local}
+      LOGO_S3_BUCKET: ${LOGO_S3_BUCKET:-}
+      LOGO_S3_PREFIX: ${LOGO_S3_PREFIX:-}
+      LOGO_S3_ENDPOINT: ${LOGO_S3_ENDPOINT:-}
+      LOGO_S3_REGION: ${LOGO_S3_REGION:-}
+      AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID:-}
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY:-}
+      # Первая ступень — дообученный на QMUL Faster R-CNN и дообученный SigLIP.
+      # Оба сняты с поставки по лицензиям (у QMUL-OpenLogo некоммерческое
+      # использование) и включаются только для показа, через .env.
+      LOGO_STAGE1_WEIGHTS: ${LOGO_STAGE1_WEIGHTS:-}
+      LOGO_ENCODER: ${LOGO_ENCODER:-}
+      LOGO_FINETUNED_ENCODER: ${LOGO_FINETUNED_ENCODER:-}
+      LOGO_CALIBRATION_DIR: ${LOGO_CALIBRATION_DIR:-}
+      LOGO_PRESET: ${LOGO_PRESET:-}
+      # Детектор. По умолчанию owlvit: на CPU (на стенде видеокарты нет) он
+      # втрое быстрее OWLv2 при потере ~5 п.п. полноты — см. config/presets.json.
+      # Для показа качества точность важнее: LOGO_DETECTOR=owlv2.
+      LOGO_DETECTOR: ${LOGO_DETECTOR:-owlvit}
+    volumes:
+      # Файлы набора при LOGO_STORAGE=local: originals, thumbs, work.
+      - dataset:/data
+      - hf-cache:/cache
+      # Галерея брендов (gallery_db.py): без тома она лежит в слое контейнера и
+      # теряется при каждой пересборке.
+      - gallery:/app/data/gallery
+      # Галерея лиц и демо-ассеты: путь захардкожен в face_service/gallery.py
+      # как ROOT/work/gallery, отдельной переменной окружения у него нет.
+      - faces-work:/app/work
+      # ONNX-веса лиц (det_10g, w600k_r50, w600k_mbf). Только чтение: скачивать
+      # их при каждом запуске некуда, пакет insightface в образе нет.
+      - ${FACES_MODELS_DIR:-./faces-models}:/home/niokr/.insightface/models:ro
+      # Дообученные веса для показа (LOGO_STAGE1_WEIGHTS, LOGO_ENCODER).
+      - ${LOGO_MODELS_DIR:-models-empty}:/models:ro
+    ports:
+      - "127.0.0.1:${APP_HOST_PORT:-8078}:8000"
+
+volumes:
+  pgdata:
+  dataset:
+  hf-cache:
+  gallery:
+  faces-work:
+  models-empty:
+
+networks:
+  proxy-net:
+    external: true

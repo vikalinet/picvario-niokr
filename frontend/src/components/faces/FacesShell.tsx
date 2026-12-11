@@ -71,6 +71,7 @@ export function FacesShell({ children }: { children: React.ReactNode }) {
         <Divider my="xs" />
         {/* Логотипы — первый домен того же приложения. */}
         <NavLink component={Link} href="/detect" label="Логотипы" description="модуль А: распознавание" onClick={close} />
+        <NavLink component={Link} href="/search" label="Объединённый поиск" description="лица и логотипы на одном кадре" onClick={close} />
         <NavLink component={Link} href="/dataset" label="Сбор набора" description="дообучение логотипов" onClick={close} />
         <NavLink component={Link} href="/" label="Все разделы" onClick={close} />
       </AppShell.Navbar>

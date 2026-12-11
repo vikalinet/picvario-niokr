@@ -32,6 +32,13 @@ export default function Home() {
               Модуль B заявки: детекция SCRFD, сходство по MobileFaceNet/ResNet50, поиск и группировка.
             </Text>
           </Card>
+          {/* Оба домена сразу: один кадр — люди, логотипы и бренды по описанию. */}
+          <Card component={Link} href="/search" withBorder padding="lg">
+            <Text fw={600}>Объединённый поиск</Text>
+            <Text size="sm" c="dimmed" mt={4}>
+              Одна галерея для двух доменов: на кадр — люди и логотипы на нём, по описанию — похожие бренды.
+            </Text>
+          </Card>
         </SimpleGrid>
       </Container>
     </>

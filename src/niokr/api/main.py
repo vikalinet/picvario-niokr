@@ -31,6 +31,9 @@ from logo_service.api.routes_video_checks import router as video_checks_router
 from logo_service.api.routes_web import router as web_router
 from sqlalchemy import text
 
+# ── объединённый поиск ──────────────────────────────────────────────────────
+from niokr.api.routes_combined import router as combined_router
+
 # ── лица ────────────────────────────────────────────────────────────────────
 from face_service.api.routes_demo import router as face_demo_router
 from face_service.api.routes_gallery import router as face_gallery_router
@@ -78,6 +81,9 @@ app.include_router(face_gallery_router, prefix=_FACES)
 app.include_router(face_search_router, prefix=_FACES)
 app.include_router(face_group_router, prefix=_FACES)
 app.include_router(face_video_router, prefix=_FACES)
+
+# ── объединённый поиск: в корне, обращается к обоим доменам сразу ───────────
+app.include_router(combined_router)
 
 # Демо-ассеты лиц (work/demo) — только если каталог существует.
 _DEMO_ASSETS = Path(__file__).resolve().parents[3] / "work" / "demo"

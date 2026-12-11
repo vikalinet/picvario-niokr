@@ -941,6 +941,42 @@ class LogoPipeline:
         gallery.set_text_prototypes(prototypes, weight)
         return len(prototypes)
 
+    def search_text(self, query: str, limit: int = 10) -> list[tuple[str, float]]:
+        """Поиск брендов по текстовому описанию — объединённый интерфейс, сцена L15.
+
+        Запрос кодируется тем же кодировщиком, что и эталоны, и сравнивается с
+        галереей напрямую (кросс-модально: текст → изображения эталонов). Это НЕ
+        то же самое, что текстовое правило в режимах сравнения: там близость к
+        названию лишь прибавляется к близости по эталонам и откалибрована весами,
+        здесь же текст — единственный запрос, пороги под него не перекалиброваны.
+        Поэтому ответ отдаётся ранжированным списком без заключения «найдено»,
+        а число показывается оператору как есть.
+
+        Близость к классу — максимум по его записям, как в match(); фоновый
+        псевдокласс исключается. Возвращает (имя класса, близость) по убыванию.
+        """
+        with self._lock:
+            gallery = self.gallery
+            if gallery.image_only:
+                raise RuntimeError(
+                    f"Кодировщик «{self.encoder_name}» без текстовой башни — поиск по описанию недоступен"
+                )
+            names = [name for name in gallery.entries if name != BACKGROUND_CLASS]
+            if not names:
+                return []
+            vector = gallery.embed_text([query])[0]
+            scored = []
+            for name in names:
+                entry = gallery.entries[name]
+                # Два сигнала: сходство с эталонами (форма, цвет) и сходство с
+                # названием бренда (слово). Берём лучший — бренд может быть найден
+                # и тем и другим независимо.
+                visual = float((entry.embeddings @ vector).max())
+                textual = float(self._text_vector(name) @ vector)
+                scored.append((name, round(max(visual, textual), 4)))
+            scored.sort(key=lambda item: item[1], reverse=True)
+            return scored[:limit]
+
     def _comparison_gallery_key(self, encoder_name: str, mode: str) -> tuple:
         classes = tuple(
             sorted(

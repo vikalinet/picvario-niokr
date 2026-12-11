@@ -40,6 +40,14 @@ kbd {
 .framebox .bbox.unmatched {
   border-color: var(--mantine-color-red-6);
 }
+/* Логотипы в объединённом поиске — свой цвет, чтобы не путать с лицами. */
+.framebox .bbox.logo {
+  border-color: var(--mantine-color-yellow-7);
+}
+.framebox .bbox.logo .tag {
+  background: var(--mantine-color-yellow-7);
+  color: #1a1a00;
+}
 .framebox .bbox .tag {
   display: none;
   position: absolute;

@@ -13,6 +13,9 @@ export interface FrameBoxItem {
   bbox_frac: Bbox;
   label?: string;
   unmatched?: boolean;
+  /** Домен находки. Нужен объединённому поиску, где на одном кадре рисуются
+   * и лица, и логотипы: без разного цвета рамки не отличить друг от друга. */
+  kind?: "face" | "logo";
 }
 
 function Frame({ frameB64, boxes, zoomed }: { frameB64: string; boxes: FrameBoxItem[]; zoomed?: boolean }) {
@@ -24,7 +27,7 @@ function Frame({ frameB64, boxes, zoomed }: { frameB64: string; boxes: FrameBoxI
         return (
           <div
             key={i}
-            className={`bbox${b.unmatched ? " unmatched" : ""}`}
+            className={`bbox${b.unmatched ? " unmatched" : ""}${b.kind === "logo" ? " logo" : ""}`}
             style={{ left: `${x1 * 100}%`, top: `${y1 * 100}%`, width: `${(x2 - x1) * 100}%`, height: `${(y2 - y1) * 100}%` }}
           >
             {b.label && <div className="tag">{b.label}</div>}
