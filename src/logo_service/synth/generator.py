@@ -252,6 +252,20 @@ def apply_noise(image: Image.Image, rng: random.Random) -> Image.Image:
     return image
 
 
+def rotate_logo(logo: Image.Image, rotation: float) -> Image.Image:
+    """Поворот логотипа в плоскости кадра на заданный угол (градусы).
+
+    Ноль — без изменений: прежние измерения без поворотов должны
+    воспроизводиться. expand=True: повёрнутый логотип не обрезается по краям
+    исходного прямоугольника, прозрачные углы закрываются там же, где и
+    остальные прозрачные зоны (compose — сценой, augment_exemplar — средним
+    цветом эталона).
+    """
+    if not rotation:
+        return logo
+    return logo.rotate(rotation, resample=Image.Resampling.BICUBIC, expand=True)
+
+
 def compose(
     background: Image.Image,
     logo: Image.Image,
@@ -259,12 +273,16 @@ def compose(
     rng: random.Random,
     scale_range: tuple[float, float] = (0.10, 0.30),
     realistic: bool = True,
+    rotation: float = 0.0,
 ) -> SyntheticSample:
     """Собирает один синтетический кадр и возвращает его вместе с точной разметкой.
 
     realistic включает согласование логотипа со сценой: подгонку цвета под
     освещение, смягчение границы, частичное перекрытие и смаз от движения.
     Выключается, чтобы воспроизвести прежние измерения без изменений.
+
+    rotation — угол поворота логотипа в плоскости кадра (градусы); ноль
+    оставляет прежнее поведение.
     """
     background = background.convert("RGB")
     logo = logo.convert("RGBA")
@@ -272,6 +290,7 @@ def compose(
     material = rng.choice(MATERIALS)
     logo = apply_material(logo, material, rng)
     logo = apply_lighting(logo, rng)
+    logo = rotate_logo(logo, rotation)
     logo = apply_perspective(logo, rng)
 
     occluded = False
@@ -367,7 +386,12 @@ def apply_resolution_loss(
     return small.resize((width, height), Image.Resampling.BICUBIC)
 
 
-def augment_exemplar(crop: Image.Image, rng: random.Random, resolution_loss: float = 0.0) -> Image.Image:
+def augment_exemplar(
+    crop: Image.Image,
+    rng: random.Random,
+    resolution_loss: float = 0.0,
+    rotation: float = 0.0,
+) -> Image.Image:
     """Синтетический вариант эталона, вырезанного из реального кадра.
 
     Отличается от compose тем, что сцену не собирает: эталон уже снят в реальных
@@ -380,10 +404,14 @@ def augment_exemplar(crop: Image.Image, rng: random.Random, resolution_loss: flo
     resolution_loss — доля вариантов, к которым дополнительно применяется потеря
     разрешения. По умолчанию ноль: прежние измерения выполнены без неё и должны
     воспроизводиться без изменений.
+
+    rotation — угол поворота фрагмента в плоскости кадра (градусы); ноль
+    оставляет прежнее поведение.
     """
     logo = crop.convert("RGBA")
     logo = apply_material(logo, rng.choice(MATERIALS), rng)
     logo = apply_lighting(logo, rng)
+    logo = rotate_logo(logo, rotation)
     logo = apply_perspective(logo, rng, strength=0.10)
 
     mean_color = tuple(int(c) for c in np.asarray(crop.convert("RGB")).reshape(-1, 3).mean(axis=0))
