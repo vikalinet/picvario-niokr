@@ -1,0 +1,802 @@
+{
+  "source": "Wikimedia Commons",
+  "назначение": "Фоны для синтетических вариантов эталона при регистрации бренда",
+  "оговорка": "На этих фонах присутствуют чужие логотипы. Для контрольной выборки с разметкой они непригодны: неразмеченный логотип превратил бы верную детекцию в ложную. Измерения выполняются на data/backgrounds.",
+  "лицензии": "Указаны по каждому файлу; условия — на его странице Викисклада.",
+  "categories": {
+    "витрины": [
+      {
+        "title": "File:Bread on display in Belfast.jpg",
+        "width": 1536,
+        "height": 2048,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Bread_on_display_in_Belfast.jpg/1280px-Bread_on_display_in_Belfast.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Bread_on_display_in_Belfast.jpg",
+        "license": "CC BY-SA 4.0",
+        "file": "витрины_Bread_on_display_in_Belfast.jpg",
+        "сюжет": "витрины"
+      },
+      {
+        "title": "File:Bookstore after riots.jpg",
+        "width": 3264,
+        "height": 2448,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Bookstore_after_riots.jpg/1280px-Bookstore_after_riots.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Bookstore_after_riots.jpg",
+        "license": "Public domain",
+        "file": "витрины_Bookstore_after_riots.jpg",
+        "сюжет": "витрины"
+      },
+      {
+        "title": "File:Cassidys Ballymote Ireland.JPG",
+        "width": 4000,
+        "height": 3000,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Cassidys_Ballymote_Ireland.JPG/1280px-Cassidys_Ballymote_Ireland.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Cassidys_Ballymote_Ireland.JPG",
+        "license": "CC BY-SA 2.5",
+        "file": "витрины_Cassidys_Ballymote_Ireland.JPG",
+        "сюжет": "витрины"
+      },
+      {
+        "title": "File:Bershka-Tarragona.jpg",
+        "width": 3264,
+        "height": 2448,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Bershka-Tarragona.jpg/1280px-Bershka-Tarragona.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Bershka-Tarragona.jpg",
+        "license": "Public domain",
+        "file": "витрины_Bershka-Tarragona.jpg",
+        "сюжет": "витрины"
+      },
+      {
+        "title": "File:Aizone autunno 2010.jpg",
+        "width": 3100,
+        "height": 2480,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Aizone_autunno_2010.jpg/1280px-Aizone_autunno_2010.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Aizone_autunno_2010.jpg",
+        "license": "CC BY-SA 3.0",
+        "file": "витрины_Aizone_autunno_2010.jpg",
+        "сюжет": "витрины"
+      },
+      {
+        "title": "File:Anker House. Gate. Monument ID 12151 - Budapest 6th. district. Anker lane 2-4.JPG",
+        "width": 4608,
+        "height": 3456,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Anker_House._Gate._Monument_ID_12151_-_Budapest_6th._district._Anker_lane_2-4.JPG/1280px-Anker_House._Gate._Monument_ID_12151_-_Budapest_6th._district._Anker_lane_2-4.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Anker_House._Gate._Monument_ID_12151_-_Budapest_6th._district._Anker_lane_2-4.JPG",
+        "license": "CC BY-SA 3.0",
+        "file": "витрины_Anker_House._Gate._Monument_ID_12151_-_Budapest_6th._district._Anker_lane_2-4.JPG",
+        "сюжет": "витрины"
+      },
+      {
+        "title": "File:Art Nouveau business and residential building. Copper facade (partly) and lion heads. Monument ID 452 - Budapest, 5th. district. Deák Ferenc St., 17.JPG",
+        "width": 4608,
+        "height": 3456,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Art_Nouveau_business_and_residential_building._Copper_facade_%28partly%29_and_lion_heads._Monument_ID_452_-_Budapest%2C_5th._district._De%C3%A1k_Ferenc_St.%2C_17.JPG/1280px-Art_Nouveau_business_and_residential_building._Copper_facade_%28partly%29_and_lion_heads._Monument_ID_452_-_Budapest%2C_5th._district._De%C3%A1k_Ferenc_St.%2C_17.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Art_Nouveau_business_and_residential_building._Copper_facade_(partly)_and_lion_heads._Monument_ID_452_-_Budapest,_5th._district._De%C3%A1k_Ferenc_St.,_17.JPG",
+        "license": "CC BY-SA 3.0",
+        "file": "витрины_Art_Nouveau_business_and_residential_building._Copper_facade_(partly)_and_lion_heads._Monument_ID_452_-_Budapest,_5th._district._Deák_Ferenc_St.,_17.JPG",
+        "сюжет": "витрины"
+      },
+      {
+        "title": "File:20090620120DR Dresden Neumarkt 4 Juwelier Wempe.jpg",
+        "width": 1814,
+        "height": 2391,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/20090620120DR_Dresden_Neumarkt_4_Juwelier_Wempe.jpg/1280px-20090620120DR_Dresden_Neumarkt_4_Juwelier_Wempe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:20090620120DR_Dresden_Neumarkt_4_Juwelier_Wempe.jpg",
+        "license": "CC BY-SA 4.0",
+        "file": "витрины_20090620120DR_Dresden_Neumarkt_4_Juwelier_Wempe.jpg",
+        "сюжет": "витрины"
+      },
+      {
+        "title": "File:28.12.16 Stradun Dubrovnik 12 (31575906350).jpg",
+        "width": 3648,
+        "height": 5472,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/28.12.16_Stradun_Dubrovnik_12_%2831575906350%29.jpg/1280px-28.12.16_Stradun_Dubrovnik_12_%2831575906350%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:28.12.16_Stradun_Dubrovnik_12_(31575906350).jpg",
+        "license": "CC BY 2.0",
+        "file": "витрины_28.12.16_Stradun_Dubrovnik_12_(31575906350).jpg",
+        "сюжет": "витрины"
+      },
+      {
+        "title": "File:Art in downtown Walla Walla, 2005. (10488918075).jpg",
+        "width": 1536,
+        "height": 2048,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Art_in_downtown_Walla_Walla%2C_2005._%2810488918075%29.jpg/1280px-Art_in_downtown_Walla_Walla%2C_2005._%2810488918075%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Art_in_downtown_Walla_Walla,_2005._(10488918075).jpg",
+        "license": "CC BY 2.0",
+        "file": "витрины_Art_in_downtown_Walla_Walla,_2005._(10488918075).jpg",
+        "сюжет": "витрины"
+      },
+      {
+        "title": "File:Action Paint window dressing.jpg",
+        "width": 4640,
+        "height": 2610,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Action_Paint_window_dressing.jpg/1280px-Action_Paint_window_dressing.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Action_Paint_window_dressing.jpg",
+        "license": "CC BY-SA 4.0",
+        "file": "витрины_Action_Paint_window_dressing.jpg",
+        "сюжет": "витрины"
+      }
+    ],
+    "вывески": [
+      {
+        "title": "File:2008 listeriosis outbreak.jpg",
+        "width": 1600,
+        "height": 1200,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/2008_listeriosis_outbreak.jpg/1280px-2008_listeriosis_outbreak.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:2008_listeriosis_outbreak.jpg",
+        "license": "CC BY-SA 3.0",
+        "file": "вывески_2008_listeriosis_outbreak.jpg",
+        "сюжет": "вывески"
+      },
+      {
+        "title": "File:Arrière Panneau NF SP 09 59.jpg",
+        "width": 2592,
+        "height": 1944,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Arri%C3%A8re_Panneau_NF_SP_09_59.jpg/1280px-Arri%C3%A8re_Panneau_NF_SP_09_59.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Arri%C3%A8re_Panneau_NF_SP_09_59.jpg",
+        "license": "CC BY-SA 3.0",
+        "file": "вывески_Arrière_Panneau_NF_SP_09_59.jpg",
+        "сюжет": "вывески"
+      },
+      {
+        "title": "File:American Plumbing and Steam Supply Co. (Tacoma, Washington).JPG",
+        "width": 4608,
+        "height": 3072,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/American_Plumbing_and_Steam_Supply_Co._%28Tacoma%2C_Washington%29.JPG/1280px-American_Plumbing_and_Steam_Supply_Co._%28Tacoma%2C_Washington%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:American_Plumbing_and_Steam_Supply_Co._(Tacoma,_Washington).JPG",
+        "license": "CC BY-SA 3.0",
+        "file": "вывески_American_Plumbing_and_Steam_Supply_Co._(Tacoma,_Washington).JPG",
+        "сюжет": "вывески"
+      },
+      {
+        "title": "File:Albanian barber (4993352734).jpg",
+        "width": 2448,
+        "height": 2448,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Albanian_barber_%284993352734%29.jpg/1280px-Albanian_barber_%284993352734%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Albanian_barber_(4993352734).jpg",
+        "license": "CC BY-SA 2.0",
+        "file": "вывески_Albanian_barber_(4993352734).jpg",
+        "сюжет": "вывески"
+      },
+      {
+        "title": "File:20141218 Casa Guatapara entrada.jpg",
+        "width": 2560,
+        "height": 1920,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/20141218_Casa_Guatapara_entrada.jpg/1280px-20141218_Casa_Guatapara_entrada.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:20141218_Casa_Guatapara_entrada.jpg",
+        "license": "CC BY-SA 4.0",
+        "file": "вывески_20141218_Casa_Guatapara_entrada.jpg",
+        "сюжет": "вывески"
+      },
+      {
+        "title": "File:Acuatic Paradise-TheSign.jpg",
+        "width": 3168,
+        "height": 4752,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Acuatic_Paradise-TheSign.jpg/1280px-Acuatic_Paradise-TheSign.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Acuatic_Paradise-TheSign.jpg",
+        "license": "CC BY-SA 4.0",
+        "file": "вывески_Acuatic_Paradise-TheSign.jpg",
+        "сюжет": "вывески"
+      },
+      {
+        "title": "File:Angra 3-Greenpeace (7345546404).jpg",
+        "width": 2012,
+        "height": 1342,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Angra_3-Greenpeace_%287345546404%29.jpg/1280px-Angra_3-Greenpeace_%287345546404%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Angra_3-Greenpeace_(7345546404).jpg",
+        "license": "CC BY-SA 2.0",
+        "file": "вывески_Angra_3-Greenpeace_(7345546404).jpg",
+        "сюжет": "вывески"
+      },
+      {
+        "title": "File:Archäologisches Schaufenster - panoramio.jpg",
+        "width": 1661,
+        "height": 1664,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Arch%C3%A4ologisches_Schaufenster_-_panoramio.jpg/1280px-Arch%C3%A4ologisches_Schaufenster_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Arch%C3%A4ologisches_Schaufenster_-_panoramio.jpg",
+        "license": "CC BY 3.0",
+        "file": "вывески_Archäologisches_Schaufenster_-_panoramio.jpg",
+        "сюжет": "вывески"
+      },
+      {
+        "title": "File:Archäologisches Schaufenster - panoramio (1).jpg",
+        "width": 1850,
+        "height": 1804,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Arch%C3%A4ologisches_Schaufenster_-_panoramio_%281%29.jpg/1280px-Arch%C3%A4ologisches_Schaufenster_-_panoramio_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Arch%C3%A4ologisches_Schaufenster_-_panoramio_(1).jpg",
+        "license": "CC BY 3.0",
+        "file": "вывески_Archäologisches_Schaufenster_-_panoramio_(1).jpg",
+        "сюжет": "вывески"
+      },
+      {
+        "title": "File:Al-Abbas Mosque Karbala.jpg",
+        "width": 1238,
+        "height": 716,
+        "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Al-Abbas_Mosque_Karbala.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Al-Abbas_Mosque_Karbala.jpg",
+        "license": "CC BY-SA 4.0",
+        "file": "вывески_Al-Abbas_Mosque_Karbala.jpg",
+        "сюжет": "вывески"
+      },
+      {
+        "title": "File:And everything in between... (4755081198).jpg",
+        "width": 1575,
+        "height": 1050,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/And_everything_in_between..._%284755081198%29.jpg/1280px-And_everything_in_between..._%284755081198%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:And_everything_in_between..._(4755081198).jpg",
+        "license": "CC BY 2.0",
+        "file": "вывески_And_everything_in_between..._(4755081198).jpg",
+        "сюжет": "вывески"
+      },
+      {
+        "title": "File:2018-08-11 153330 Ulaanbaatar Peace Street anagoria.jpg",
+        "width": 4032,
+        "height": 1960,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/2018-08-11_153330_Ulaanbaatar_Peace_Street_anagoria.jpg/1280px-2018-08-11_153330_Ulaanbaatar_Peace_Street_anagoria.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:2018-08-11_153330_Ulaanbaatar_Peace_Street_anagoria.jpg",
+        "license": "CC BY 3.0",
+        "file": "вывески_2018-08-11_153330_Ulaanbaatar_Peace_Street_anagoria.jpg",
+        "сюжет": "вывески"
+      }
+    ],
+    "билборды": [
+      {
+        "title": "File:BaghdadWindshield.jpg",
+        "width": 1363,
+        "height": 1022,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/BaghdadWindshield.jpg/1280px-BaghdadWindshield.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:BaghdadWindshield.jpg",
+        "license": "Public domain",
+        "file": "билборды_BaghdadWindshield.jpg",
+        "сюжет": "билборды"
+      },
+      {
+        "title": "File:Affissione scritta dagli attacchini romani.JPG",
+        "width": 1712,
+        "height": 2288,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Affissione_scritta_dagli_attacchini_romani.JPG/1280px-Affissione_scritta_dagli_attacchini_romani.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Affissione_scritta_dagli_attacchini_romani.JPG",
+        "license": "Public domain",
+        "file": "билборды_Affissione_scritta_dagli_attacchini_romani.JPG",
+        "сюжет": "билборды"
+      },
+      {
+        "title": "File:Billboard Lake Malaren Shanghai Masters 2011.jpg",
+        "width": 3264,
+        "height": 2448,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Billboard_Lake_Malaren_Shanghai_Masters_2011.jpg/1280px-Billboard_Lake_Malaren_Shanghai_Masters_2011.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Billboard_Lake_Malaren_Shanghai_Masters_2011.jpg",
+        "license": "CC BY-SA 3.0",
+        "file": "билборды_Billboard_Lake_Malaren_Shanghai_Masters_2011.jpg",
+        "сюжет": "билборды"
+      },
+      {
+        "title": "File:AlbisstrAdliswilI.jpg",
+        "width": 2816,
+        "height": 2112,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/AlbisstrAdliswilI.jpg/1280px-AlbisstrAdliswilI.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:AlbisstrAdliswilI.jpg",
+        "license": "CC BY 3.0",
+        "file": "билборды_AlbisstrAdliswilI.jpg",
+        "сюжет": "билборды"
+      },
+      {
+        "title": "File:Billboard advertising gas refrigerators.jpg",
+        "width": 1024,
+        "height": 749,
+        "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Billboard_advertising_gas_refrigerators.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Billboard_advertising_gas_refrigerators.jpg",
+        "license": "Public domain",
+        "file": "билборды_Billboard_advertising_gas_refrigerators.jpg",
+        "сюжет": "билборды"
+      },
+      {
+        "title": "File:Billboard advertising gas ovens.jpg",
+        "width": 1024,
+        "height": 754,
+        "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Billboard_advertising_gas_ovens.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Billboard_advertising_gas_ovens.jpg",
+        "license": "Public domain",
+        "file": "билборды_Billboard_advertising_gas_ovens.jpg",
+        "сюжет": "билборды"
+      },
+      {
+        "title": "File:Australian aid billboard in Honiara, Solomon Islands, 2012. Photo- Yvonne Green - DFAT (12783782273).jpg",
+        "width": 5184,
+        "height": 3456,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Australian_aid_billboard_in_Honiara%2C_Solomon_Islands%2C_2012._Photo-_Yvonne_Green_-_DFAT_%2812783782273%29.jpg/1280px-Australian_aid_billboard_in_Honiara%2C_Solomon_Islands%2C_2012._Photo-_Yvonne_Green_-_DFAT_%2812783782273%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Australian_aid_billboard_in_Honiara,_Solomon_Islands,_2012._Photo-_Yvonne_Green_-_DFAT_(12783782273).jpg",
+        "license": "CC BY 2.0",
+        "file": "билборды_Australian_aid_billboard_in_Honiara,_Solomon_Islands,_2012._Photo-_Yvonne_Green_-_DFAT_(12783782273).jpg",
+        "сюжет": "билборды"
+      },
+      {
+        "title": "File:6 million jobs 2.jpg",
+        "width": 4746,
+        "height": 3390,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/6_million_jobs_2.jpg/1280px-6_million_jobs_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:6_million_jobs_2.jpg",
+        "license": "Public domain",
+        "file": "билборды_6_million_jobs_2.jpg",
+        "сюжет": "билборды"
+      },
+      {
+        "title": "File:Billboard Structure 1.jpg",
+        "width": 2048,
+        "height": 1367,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Billboard_Structure_1.jpg/1280px-Billboard_Structure_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Billboard_Structure_1.jpg",
+        "license": "CC BY 4.0",
+        "file": "билборды_Billboard_Structure_1.jpg",
+        "сюжет": "билборды"
+      },
+      {
+        "title": "File:Billboard Structure 2.jpg",
+        "width": 2048,
+        "height": 1370,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Billboard_Structure_2.jpg/1280px-Billboard_Structure_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Billboard_Structure_2.jpg",
+        "license": "CC BY 4.0",
+        "file": "билборды_Billboard_Structure_2.jpg",
+        "сюжет": "билборды"
+      },
+      {
+        "title": "File:2013 01 15 Somali Artists Shoot II e (8405112870).jpg",
+        "width": 3316,
+        "height": 2370,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/2013_01_15_Somali_Artists_Shoot_II_e_%288405112870%29.jpg/1280px-2013_01_15_Somali_Artists_Shoot_II_e_%288405112870%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:2013_01_15_Somali_Artists_Shoot_II_e_(8405112870).jpg",
+        "license": "CC0",
+        "file": "билборды_2013_01_15_Somali_Artists_Shoot_II_e_(8405112870).jpg",
+        "сюжет": "билборды"
+      }
+    ],
+    "упаковка": [
+      {
+        "title": "File:20080825 stadion dziesieciolecia IMG 3719.jpg",
+        "width": 4272,
+        "height": 2848,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/20080825_stadion_dziesieciolecia_IMG_3719.jpg/1280px-20080825_stadion_dziesieciolecia_IMG_3719.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:20080825_stadion_dziesieciolecia_IMG_3719.jpg",
+        "license": "Public domain",
+        "file": "упаковка_20080825_stadion_dziesieciolecia_IMG_3719.jpg",
+        "сюжет": "упаковка"
+      },
+      {
+        "title": "File:Anti-tank tracer with box.jpg",
+        "width": 1536,
+        "height": 2048,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Anti-tank_tracer_with_box.jpg/1280px-Anti-tank_tracer_with_box.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Anti-tank_tracer_with_box.jpg",
+        "license": "CC BY-SA 4.0",
+        "file": "упаковка_Anti-tank_tracer_with_box.jpg",
+        "сюжет": "упаковка"
+      },
+      {
+        "title": "File:African Hunting Dog (3847991437).jpg",
+        "width": 3006,
+        "height": 2419,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/African_Hunting_Dog_%283847991437%29.jpg/1280px-African_Hunting_Dog_%283847991437%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:African_Hunting_Dog_(3847991437).jpg",
+        "license": "CC BY 2.0",
+        "file": "упаковка_African_Hunting_Dog_(3847991437).jpg",
+        "сюжет": "упаковка"
+      },
+      {
+        "title": "File:1890 Musterkarton einer Drahtfabrik anagoria.JPG",
+        "width": 4277,
+        "height": 3168,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/1890_Musterkarton_einer_Drahtfabrik_anagoria.JPG/1280px-1890_Musterkarton_einer_Drahtfabrik_anagoria.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:1890_Musterkarton_einer_Drahtfabrik_anagoria.JPG",
+        "license": "CC BY 3.0",
+        "file": "упаковка_1890_Musterkarton_einer_Drahtfabrik_anagoria.JPG",
+        "сюжет": "упаковка"
+      },
+      {
+        "title": "File:1 Satz Unterbrecherkontakte, SahiFa Braunschweig, AP3Q0084 edit.jpg",
+        "width": 5157,
+        "height": 3438,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/1_Satz_Unterbrecherkontakte%2C_SahiFa_Braunschweig%2C_AP3Q0084_edit.jpg/1280px-1_Satz_Unterbrecherkontakte%2C_SahiFa_Braunschweig%2C_AP3Q0084_edit.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:1_Satz_Unterbrecherkontakte,_SahiFa_Braunschweig,_AP3Q0084_edit.jpg",
+        "license": "CC0",
+        "file": "упаковка_1_Satz_Unterbrecherkontakte,_SahiFa_Braunschweig,_AP3Q0084_edit.jpg",
+        "сюжет": "упаковка"
+      },
+      {
+        "title": "File:20140301-IMG 2328 (12885651623).jpg",
+        "width": 1024,
+        "height": 683,
+        "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/8/8c/20140301-IMG_2328_%2812885651623%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "description_url": "https://commons.wikimedia.org/wiki/File:20140301-IMG_2328_(12885651623).jpg",
+        "license": "CC BY 2.0",
+        "file": "упаковка_20140301-IMG_2328_(12885651623).jpg",
+        "сюжет": "упаковка"
+      },
+      {
+        "title": "File:FOURNEL(1887) p078 Fig.42.jpg",
+        "width": 1085,
+        "height": 1263,
+        "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/4/4b/FOURNEL%281887%29_p078_Fig.42.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "description_url": "https://commons.wikimedia.org/wiki/File:FOURNEL(1887)_p078_Fig.42.jpg",
+        "license": "Public domain",
+        "file": "упаковка_FOURNEL(1887)_p078_Fig.42.jpg",
+        "сюжет": "упаковка"
+      },
+      {
+        "title": "File:300mm (429991992).jpg",
+        "width": 3456,
+        "height": 2304,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/300mm_%28429991992%29.jpg/1280px-300mm_%28429991992%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:300mm_(429991992).jpg",
+        "license": "CC BY-SA 2.0",
+        "file": "упаковка_300mm_(429991992).jpg",
+        "сюжет": "упаковка"
+      },
+      {
+        "title": "File:2015-07-18 11.06.13 박스 서랍 등.jpg",
+        "width": 3264,
+        "height": 2448,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/2015-07-18_11.06.13_%EB%B0%95%EC%8A%A4_%EC%84%9C%EB%9E%8D_%EB%93%B1.jpg/1280px-2015-07-18_11.06.13_%EB%B0%95%EC%8A%A4_%EC%84%9C%EB%9E%8D_%EB%93%B1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:2015-07-18_11.06.13_%EB%B0%95%EC%8A%A4_%EC%84%9C%EB%9E%8D_%EB%93%B1.jpg",
+        "license": "CC0",
+        "file": "упаковка_2015-07-18_11.06.13_박스_서랍_등.jpg",
+        "сюжет": "упаковка"
+      },
+      {
+        "title": "File:A mysterious box... (4253114519).jpg",
+        "width": 1920,
+        "height": 2560,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/A_mysterious_box..._%284253114519%29.jpg/1280px-A_mysterious_box..._%284253114519%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:A_mysterious_box..._(4253114519).jpg",
+        "license": "CC BY 2.0",
+        "file": "упаковка_A_mysterious_box..._(4253114519).jpg",
+        "сюжет": "упаковка"
+      },
+      {
+        "title": "File:African Wild Dog Enrichment (4764111591).jpg",
+        "width": 1000,
+        "height": 625,
+        "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/6/6f/African_Wild_Dog_Enrichment_%284764111591%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "description_url": "https://commons.wikimedia.org/wiki/File:African_Wild_Dog_Enrichment_(4764111591).jpg",
+        "license": "CC BY 2.0",
+        "file": "упаковка_African_Wild_Dog_Enrichment_(4764111591).jpg",
+        "сюжет": "упаковка"
+      }
+    ],
+    "одежда": [
+      {
+        "title": "File:Axel Rose's guitar, Munich's Hard Rock Cafè.jpg",
+        "width": 1024,
+        "height": 768,
+        "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Axel_Rose%27s_guitar%2C_Munich%27s_Hard_Rock_Caf%C3%A8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Axel_Rose%27s_guitar,_Munich%27s_Hard_Rock_Caf%C3%A8.jpg",
+        "license": "CC BY-SA 2.0",
+        "file": "одежда_Axel_Rose's_guitar,_Munich's_Hard_Rock_Cafè.jpg",
+        "сюжет": "одежда"
+      },
+      {
+        "title": "File:A87382 27.jpg",
+        "width": 2043,
+        "height": 1370,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/A87382_27.jpg/1280px-A87382_27.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:A87382_27.jpg",
+        "license": "CC BY-SA 3.0",
+        "file": "одежда_A87382_27.jpg",
+        "сюжет": "одежда"
+      },
+      {
+        "title": "File:Auto Printing Machine.JPG",
+        "width": 3264,
+        "height": 2448,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Auto_Printing_Machine.JPG/1280px-Auto_Printing_Machine.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Auto_Printing_Machine.JPG",
+        "license": "CC BY-SA 4.0",
+        "file": "одежда_Auto_Printing_Machine.JPG",
+        "сюжет": "одежда"
+      },
+      {
+        "title": "File:12a.DCCenter.WDC.26June2015 (19187985982).jpg",
+        "width": 4183,
+        "height": 2848,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/12a.DCCenter.WDC.26June2015_%2819187985982%29.jpg/1280px-12a.DCCenter.WDC.26June2015_%2819187985982%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:12a.DCCenter.WDC.26June2015_(19187985982).jpg",
+        "license": "CC BY-SA 2.0",
+        "file": "одежда_12a.DCCenter.WDC.26June2015_(19187985982).jpg",
+        "сюжет": "одежда"
+      },
+      {
+        "title": "File:A Polgár lányok fortepan 40708.jpg",
+        "width": 5317,
+        "height": 4224,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/A_Polg%C3%A1r_l%C3%A1nyok_fortepan_40708.jpg/1280px-A_Polg%C3%A1r_l%C3%A1nyok_fortepan_40708.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:A_Polg%C3%A1r_l%C3%A1nyok_fortepan_40708.jpg",
+        "license": "CC BY-SA 3.0",
+        "file": "одежда_A_Polgár_lányok_fortepan_40708.jpg",
+        "сюжет": "одежда"
+      },
+      {
+        "title": "File:ACLU Constitution Tee, 2016.jpg",
+        "width": 2448,
+        "height": 3264,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/ACLU_Constitution_Tee%2C_2016.jpg/1280px-ACLU_Constitution_Tee%2C_2016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:ACLU_Constitution_Tee,_2016.jpg",
+        "license": "CC BY-SA 4.0",
+        "file": "одежда_ACLU_Constitution_Tee,_2016.jpg",
+        "сюжет": "одежда"
+      },
+      {
+        "title": "File:02123jfClothes shirts pants in Philippinesfvf 05.jpg",
+        "width": 4608,
+        "height": 3456,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/02123jfClothes_shirts_pants_in_Philippinesfvf_05.jpg/1280px-02123jfClothes_shirts_pants_in_Philippinesfvf_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:02123jfClothes_shirts_pants_in_Philippinesfvf_05.jpg",
+        "license": "CC0",
+        "file": "одежда_02123jfClothes_shirts_pants_in_Philippinesfvf_05.jpg",
+        "сюжет": "одежда"
+      },
+      {
+        "title": "File:02123jfClothes shirts pants in Philippinesfvf 06.jpg",
+        "width": 4608,
+        "height": 3456,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/02123jfClothes_shirts_pants_in_Philippinesfvf_06.jpg/1280px-02123jfClothes_shirts_pants_in_Philippinesfvf_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:02123jfClothes_shirts_pants_in_Philippinesfvf_06.jpg",
+        "license": "CC0",
+        "file": "одежда_02123jfClothes_shirts_pants_in_Philippinesfvf_06.jpg",
+        "сюжет": "одежда"
+      },
+      {
+        "title": "File:2011 Wytheville Vendor Show (5518023741).jpg",
+        "width": 2048,
+        "height": 1536,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/2011_Wytheville_Vendor_Show_%285518023741%29.jpg/1280px-2011_Wytheville_Vendor_Show_%285518023741%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:2011_Wytheville_Vendor_Show_(5518023741).jpg",
+        "license": "CC BY 2.0",
+        "file": "одежда_2011_Wytheville_Vendor_Show_(5518023741).jpg",
+        "сюжет": "одежда"
+      },
+      {
+        "title": "File:Aporte estudiantes de 11°.jpg",
+        "width": 1184,
+        "height": 666,
+        "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/4/46/Aporte_estudiantes_de_11%C2%B0.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Aporte_estudiantes_de_11%C2%B0.jpg",
+        "license": "CC BY-SA 4.0",
+        "file": "одежда_Aporte_estudiantes_de_11°.jpg",
+        "сюжет": "одежда"
+      },
+      {
+        "title": "File:20181201 132610 meet me under the mistletoe.jpg",
+        "width": 2322,
+        "height": 3658,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/20181201_132610_meet_me_under_the_mistletoe.jpg/1280px-20181201_132610_meet_me_under_the_mistletoe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:20181201_132610_meet_me_under_the_mistletoe.jpg",
+        "license": "CC BY-SA 4.0",
+        "file": "одежда_20181201_132610_meet_me_under_the_mistletoe.jpg",
+        "сюжет": "одежда"
+      }
+    ],
+    "техника": [
+      {
+        "title": "File:20080908091426 - 5100西藏冰川矿泉水.jpg",
+        "width": 2592,
+        "height": 1944,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/20080908091426_-_5100%E8%A5%BF%E8%97%8F%E5%86%B0%E5%B7%9D%E7%9F%BF%E6%B3%89%E6%B0%B4.jpg/1280px-20080908091426_-_5100%E8%A5%BF%E8%97%8F%E5%86%B0%E5%B7%9D%E7%9F%BF%E6%B3%89%E6%B0%B4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:20080908091426_-_5100%E8%A5%BF%E8%97%8F%E5%86%B0%E5%B7%9D%E7%9F%BF%E6%B3%89%E6%B0%B4.jpg",
+        "license": "CC BY-SA 3.0",
+        "file": "техника_20080908091426_-_5100西藏冰川矿泉水.jpg",
+        "сюжет": "техника"
+      },
+      {
+        "title": "File:A quiet, productive evening. (43199265951).jpg",
+        "width": 4896,
+        "height": 3264,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/A_quiet%2C_productive_evening._%2843199265951%29.jpg/1280px-A_quiet%2C_productive_evening._%2843199265951%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:A_quiet,_productive_evening._(43199265951).jpg",
+        "license": "CC BY 2.0",
+        "file": "техника_A_quiet,_productive_evening._(43199265951).jpg",
+        "сюжет": "техника"
+      },
+      {
+        "title": "File:Computer At Gnome Asia Summit (73253341).jpeg",
+        "width": 2048,
+        "height": 1362,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Computer_At_Gnome_Asia_Summit_%2873253341%29.jpeg/1280px-Computer_At_Gnome_Asia_Summit_%2873253341%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Computer_At_Gnome_Asia_Summit_(73253341).jpeg",
+        "license": "CC BY-SA 3.0",
+        "file": "техника_Computer_At_Gnome_Asia_Summit_(73253341).jpeg",
+        "сюжет": "техника"
+      },
+      {
+        "title": "File:Computer keyboard from July 2022.jpg",
+        "width": 3024,
+        "height": 4032,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Computer_keyboard_from_July_2022.jpg/1280px-Computer_keyboard_from_July_2022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Computer_keyboard_from_July_2022.jpg",
+        "license": "CC BY-SA 4.0",
+        "file": "техника_Computer_keyboard_from_July_2022.jpg",
+        "сюжет": "техника"
+      },
+      {
+        "title": "File:Back of the PC.jpg",
+        "width": 3096,
+        "height": 5504,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Back_of_the_PC.jpg/1280px-Back_of_the_PC.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Back_of_the_PC.jpg",
+        "license": "CC BY-SA 4.0",
+        "file": "техника_Back_of_the_PC.jpg",
+        "сюжет": "техника"
+      },
+      {
+        "title": "File:Autonomia de la educacion virtual.jpg",
+        "width": 1600,
+        "height": 1200,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Autonomia_de_la_educacion_virtual.jpg/1280px-Autonomia_de_la_educacion_virtual.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Autonomia_de_la_educacion_virtual.jpg",
+        "license": "CC BY-SA 4.0",
+        "file": "техника_Autonomia_de_la_educacion_virtual.jpg",
+        "сюжет": "техника"
+      },
+      {
+        "title": "File:Consultation communautaire Sénégal - présentiel 03.jpg",
+        "width": 3060,
+        "height": 4080,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Consultation_communautaire_S%C3%A9n%C3%A9gal_-_pr%C3%A9sentiel_03.jpg/1280px-Consultation_communautaire_S%C3%A9n%C3%A9gal_-_pr%C3%A9sentiel_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Consultation_communautaire_S%C3%A9n%C3%A9gal_-_pr%C3%A9sentiel_03.jpg",
+        "license": "CC BY-SA 4.0",
+        "file": "техника_Consultation_communautaire_Sénégal_-_présentiel_03.jpg",
+        "сюжет": "техника"
+      },
+      {
+        "title": "File:Asus vivobook.jpg",
+        "width": 1504,
+        "height": 3264,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Asus_vivobook.jpg/1280px-Asus_vivobook.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Asus_vivobook.jpg",
+        "license": "CC BY-SA 4.0",
+        "file": "техника_Asus_vivobook.jpg",
+        "сюжет": "техника"
+      },
+      {
+        "title": "File:Laptop computer.jpeg",
+        "width": 5472,
+        "height": 3648,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Laptop_computer.jpeg/1280px-Laptop_computer.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Laptop_computer.jpeg",
+        "license": "CC BY-SA 4.0",
+        "file": "техника_Laptop_computer.jpeg",
+        "сюжет": "техника"
+      },
+      {
+        "title": "File:Debian Swirl Logo coded for Debian Day 2025.jpg",
+        "width": 4284,
+        "height": 5712,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Debian_Swirl_Logo_coded_for_Debian_Day_2025.jpg/1280px-Debian_Swirl_Logo_coded_for_Debian_Day_2025.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Debian_Swirl_Logo_coded_for_Debian_Day_2025.jpg",
+        "license": "CC0",
+        "file": "техника_Debian_Swirl_Logo_coded_for_Debian_Day_2025.jpg",
+        "сюжет": "техника"
+      },
+      {
+        "title": "File:Dell Latitude 7400 Keyboard.jpg",
+        "width": 2976,
+        "height": 1984,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Dell_Latitude_7400_Keyboard.jpg/1280px-Dell_Latitude_7400_Keyboard.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Dell_Latitude_7400_Keyboard.jpg",
+        "license": "CC0",
+        "file": "техника_Dell_Latitude_7400_Keyboard.jpg",
+        "сюжет": "техника"
+      },
+      {
+        "title": "File:Dell technologies, Marthadam, kanyakumari District tamilnadu.jpg",
+        "width": 4096,
+        "height": 3072,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Dell_technologies%2C_Marthadam%2C_kanyakumari_District_tamilnadu.jpg/1280px-Dell_technologies%2C_Marthadam%2C_kanyakumari_District_tamilnadu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Dell_technologies,_Marthadam,_kanyakumari_District_tamilnadu.jpg",
+        "license": "CC BY-SA 4.0",
+        "file": "техника_Dell_technologies,_Marthadam,_kanyakumari_District_tamilnadu.jpg",
+        "сюжет": "техника"
+      }
+    ],
+    "посуда": [
+      {
+        "title": "File:Children's art about the MDGs.JPG",
+        "width": 3888,
+        "height": 2592,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Children%27s_art_about_the_MDGs.JPG/1280px-Children%27s_art_about_the_MDGs.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Children%27s_art_about_the_MDGs.JPG",
+        "license": "CC BY-SA 3.0",
+        "file": "посуда_Children's_art_about_the_MDGs.JPG",
+        "сюжет": "посуда"
+      },
+      {
+        "title": "File:Children's art relating to the 8th MDG.JPG",
+        "width": 3888,
+        "height": 2592,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Children%27s_art_relating_to_the_8th_MDG.JPG/1280px-Children%27s_art_relating_to_the_8th_MDG.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Children%27s_art_relating_to_the_8th_MDG.JPG",
+        "license": "CC BY-SA 3.0",
+        "file": "посуда_Children's_art_relating_to_the_8th_MDG.JPG",
+        "сюжет": "посуда"
+      },
+      {
+        "title": "File:Children's art relation to the MDGs.JPG",
+        "width": 3888,
+        "height": 2592,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Children%27s_art_relation_to_the_MDGs.JPG/1280px-Children%27s_art_relation_to_the_MDGs.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Children%27s_art_relation_to_the_MDGs.JPG",
+        "license": "CC BY-SA 3.0",
+        "file": "посуда_Children's_art_relation_to_the_MDGs.JPG",
+        "сюжет": "посуда"
+      },
+      {
+        "title": "File:Coco Puffs (2650456248).jpg",
+        "width": 1024,
+        "height": 639,
+        "thumb_url": "https://upload.wikimedia.org/wikipedia/commons/2/29/Coco_Puffs_%282650456248%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Coco_Puffs_(2650456248).jpg",
+        "license": "CC BY 2.0",
+        "file": "посуда_Coco_Puffs_(2650456248).jpg",
+        "сюжет": "посуда"
+      },
+      {
+        "title": "File:1842 Preston Guild mug, Harris Museum (2).JPG",
+        "width": 3000,
+        "height": 4000,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/1842_Preston_Guild_mug%2C_Harris_Museum_%282%29.JPG/1280px-1842_Preston_Guild_mug%2C_Harris_Museum_%282%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:1842_Preston_Guild_mug,_Harris_Museum_(2).JPG",
+        "license": "CC BY-SA 3.0",
+        "file": "посуда_1842_Preston_Guild_mug,_Harris_Museum_(2).JPG",
+        "сюжет": "посуда"
+      },
+      {
+        "title": "File:1842 Preston Guild mug, Harris Museum (1).JPG",
+        "width": 3000,
+        "height": 4000,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/1842_Preston_Guild_mug%2C_Harris_Museum_%281%29.JPG/1280px-1842_Preston_Guild_mug%2C_Harris_Museum_%281%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:1842_Preston_Guild_mug,_Harris_Museum_(1).JPG",
+        "license": "CC BY-SA 3.0",
+        "file": "посуда_1842_Preston_Guild_mug,_Harris_Museum_(1).JPG",
+        "сюжет": "посуда"
+      },
+      {
+        "title": "File:1862 Preston Guild mug, Harris Museum.JPG",
+        "width": 4000,
+        "height": 3000,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/1862_Preston_Guild_mug%2C_Harris_Museum.JPG/1280px-1862_Preston_Guild_mug%2C_Harris_Museum.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:1862_Preston_Guild_mug,_Harris_Museum.JPG",
+        "license": "CC BY-SA 3.0",
+        "file": "посуда_1862_Preston_Guild_mug,_Harris_Museum.JPG",
+        "сюжет": "посуда"
+      },
+      {
+        "title": "File:2015 Madeira Samsung (56).jpg",
+        "width": 2988,
+        "height": 5312,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/2015_Madeira_Samsung_%2856%29.jpg/1280px-2015_Madeira_Samsung_%2856%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:2015_Madeira_Samsung_(56).jpg",
+        "license": "CC BY-SA 4.0",
+        "file": "посуда_2015_Madeira_Samsung_(56).jpg",
+        "сюжет": "посуда"
+      },
+      {
+        "title": "File:Cluttered writer's table.jpeg",
+        "width": 4112,
+        "height": 5488,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Cluttered_writer%27s_table.jpeg/1280px-Cluttered_writer%27s_table.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Cluttered_writer%27s_table.jpeg",
+        "license": "CC BY-SA 4.0",
+        "file": "посуда_Cluttered_writer's_table.jpeg",
+        "сюжет": "посуда"
+      },
+      {
+        "title": "File:Aliis Sinisalu 2016-03-03 (Unsplash 5S8G5 N RpQ).jpg",
+        "width": 2300,
+        "height": 1549,
+        "thumb_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Aliis_Sinisalu_2016-03-03_%28Unsplash_5S8G5_N_RpQ%29.jpg/1280px-Aliis_Sinisalu_2016-03-03_%28Unsplash_5S8G5_N_RpQ%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "description_url": "https://commons.wikimedia.org/wiki/File:Aliis_Sinisalu_2016-03-03_(Unsplash_5S8G5_N_RpQ).jpg",
+        "license": "CC0",
+        "file": "посуда_Aliis_Sinisalu_2016-03-03_(Unsplash_5S8G5_N_RpQ).jpg",
+        "сюжет": "посуда"
+      }
+    ]
+  }
+}

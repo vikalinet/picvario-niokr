@@ -186,14 +186,27 @@ def load_backgrounds() -> tuple[list[Path], str]:
     Сюжетные предпочитаются нейтральным: вариант эталона тем полезнее, чем ближе
     его окружение к тому, где логотип встретится на самом деле.
     """
-    context = sorted(CONTEXT_BACKGROUNDS_DIR.glob("*.jpg")) if CONTEXT_BACKGROUNDS_DIR.exists() else []
+    context = _image_files(CONTEXT_BACKGROUNDS_DIR)
     if context:
         return context, "сюжетные — витрины, вывески, упаковка, одежда, техника"
 
-    neutral = sorted(BACKGROUNDS_DIR.glob("*.jpg")) if BACKGROUNDS_DIR.exists() else []
+    neutral = _image_files(BACKGROUNDS_DIR)
     if neutral:
         return neutral, ("нейтральные пейзажи; сюжетные не загружены — python scripts/fetch_backgrounds.py")
     return [], "фонов нет"
+
+
+def _image_files(directory: Path) -> list[Path]:
+    """Файлы фонов в каталоге, расширение без учёта регистра.
+
+    В наборе сюжетных фонов встречаются .JPG и .jpeg, а на Linux glob("*.jpg")
+    регистрозависим: такие файлы иначе молча терялись бы.
+    """
+    if not directory.exists():
+        return []
+    return sorted(
+        path for path in directory.iterdir() if path.is_file() and path.suffix.lower() in (".jpg", ".jpeg")
+    )
 
 
 def prepare_for_composition(exemplars: list[Image.Image]) -> tuple[list[Image.Image], int]:

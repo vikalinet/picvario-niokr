@@ -48,6 +48,10 @@ COPY src ./src
 COPY config ./config
 # Набор манифестов фактов (data/manifests) — читается src/niokr/domains.py.
 COPY data/manifests ./data/manifests
+# Сюжетные фоны для синтетики при регистрации бренда (synth/onboarding.py:
+# data/backgrounds_context). Без них генерируются только искажения фрагмента,
+# а не композиция на фотографии.
+COPY data/backgrounds_context ./data/backgrounds_context
 # Домен «лица» работает не через пакет insightface (он ломается при сборке без
 # Visual Studio), а гоняет ONNX-веса напрямую кодом scripts/live_demo.py —
 # face_service/pipeline.py добавляет scripts/ в sys.path и импортирует его.
